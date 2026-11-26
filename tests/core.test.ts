@@ -217,6 +217,6 @@ describe("data helpers", () => {
 
   it("has no em or en dashes in any data file", () => {
     const all = JSON.stringify(data);
-    expect(/[–—]/.test(all)).toBe(false);
+    expect(/[\u2013\u2014]/.test(all)).toBe(false);
   });
 });
