@@ -1,0 +1,25 @@
+{
+  "name": "pickcheck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A second check at the hospital medicine cabinet. Stops a wrong-drug pick before the drawer opens.",
+  "license": "MIT",
+  "author": "Kushagra Chaudhary",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data": "tsx scripts/build-data.mjs",
+    "gap": "tsx scripts/gap.ts",
+    "eval": "tsx scripts/eval.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
