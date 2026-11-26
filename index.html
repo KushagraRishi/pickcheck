@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A second check at the hospital medicine cabinet. Stops a wrong-drug pick before the drawer opens." />
+    <meta name="theme-color" content="#0FA58F" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>PickCheck</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="32" height="32" />
+        <span class="brand-name">PickCheck</span>
+      </div>
+      <div class="mode" role="radiogroup" aria-label="Cabinet mode">
+        <button type="button" class="mode-btn" role="radio" data-mode="today" aria-checked="true">Today</button>
+        <button type="button" class="mode-btn" role="radio" data-mode="pickcheck" aria-checked="false">With PickCheck</button>
+        <span class="mode-thumb" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <main class="screen">
+      <section class="col-left">
+        <article class="card order" aria-label="Order">
+          <div class="order-top">
+            <span class="eyebrow">Order</span>
+            <span class="patient">Room 12 · Age 75</span>
+          </div>
+          <h1 class="order-drug">midazolam <span class="brand-hint">(Versed)</span></h1>
+          <p class="order-dose">2 mg IV</p>
+          <p class="order-why">For anxiety before a scan</p>
+        </article>
+
+        <section class="pull" id="pull" aria-live="polite">
+          <div class="banner" id="banner" hidden>
+            <span class="banner-icon" aria-hidden="true"></span>
+            <div>
+              <strong class="banner-title"></strong>
+              <span class="banner-sub"></span>
+            </div>
+          </div>
+          <div class="cabinet" aria-hidden="true">
+            <div class="drawer d1"></div>
+            <div class="drawer d2"></div>
+            <div class="drawer d3 target" id="drawer">
+              <div class="tray"><span class="vial"></span><span class="tray-label" id="tray-label"></span></div>
+              <div class="drawer-front"><span class="handle"></span></div>
+            </div>
+            <div class="drawer d4"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="card picker" aria-label="Cabinet search">
+        <div class="caption" id="caption" hidden></div>
+        <label class="search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Search drug" aria-label="Search drug" />
+          <span class="fake-caret" id="caret" hidden></span>
+        </label>
+        <div class="results" id="results"></div>
+        <div class="stop" id="stop" hidden role="alertdialog" aria-labelledby="stop-title">
+          <div class="stop-head">
+            <span class="stop-sign" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.2 2h7.6L22 8.2v7.6L15.8 22H8.2L2 15.8V8.2z" /><path class="bar" d="M7 12h10" /></svg></span>
+            <div>
+              <h2 id="stop-title">Stop</h2>
+              <p class="stop-sub" id="stop-sub"></p>
+            </div>
+          </div>
+          <ul class="reasons" id="reasons"></ul>
+          <div class="stop-actions">
+            <button type="button" class="btn btn-safe" id="pull-instead">Pull midazolam instead</button>
+            <button type="button" class="btn btn-quiet" id="override-open">Override</button>
+          </div>
+          <form class="override" id="override" hidden>
+            <input id="ov-reason" type="text" placeholder="Reason" aria-label="Override reason" autocomplete="off" />
+            <input id="ov-initials" type="text" placeholder="2nd initials" aria-label="Second person's initials" maxlength="3" autocomplete="off" />
+            <button type="submit" class="btn btn-danger" id="ov-submit" disabled>Override</button>
+            <p class="ov-error" id="ov-error" hidden></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div class="demo-cursor" id="cursor" hidden aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 2.5 19.5 13l-7 1.2 4 7.3-2.6 1.4-4-7.4L4.8 20z" /></svg>
+    </div>
+    <button type="button" class="demo-pause" id="demo-pause" hidden aria-label="Pause demo">Pause</button>
+
+    <script type="module" src="/src/web/main.ts"></script>
+  </body>
+</html>
