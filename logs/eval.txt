@@ -1,0 +1,45 @@
+PickCheck evaluation
+Data: 2241 generics, 121 look-alike pairs, 248 high-alert generics.
+
+Test cases
+  Wrong picks from look-alike pairs (both directions): 242
+  Wrong picks sharing the first 2 letters with a high-alert drug (both directions, not already counted): 11100
+  Wrong picks in total: 11342
+  Correct picks (salt form, tall man spelling or capitals of the ordered drug): 11342
+
+Results
+  Wrong picks stopped, all sets: 11342 / 11342 (100.0%)
+  Correct picks passed: 11342 / 11342 (100.0%)
+  False alarms: 0 / 11342
+  Misses: none
+
+Set A: look-alike pairs (FDA and ISMP lists)
+  Stopped: 242 / 242 (100.0%)
+  Reasons given (a stop can have several):
+    Not the drug ordered: 242 / 242
+    Known look-alike name: 242 / 242
+    Different drug class: 90 / 242
+    High-alert drug that was not ordered: 55 / 242
+    Only "not the drug ordered" (same class or no class data, not on either list): 0 / 242
+
+Set B: high-alert 2-letter collisions (NOT from the look-alike lists)
+  Stopped: 11100 / 11100 (100.0%)
+  Reasons given (a stop can have several):
+    Not the drug ordered: 11100 / 11100
+    Known look-alike name: 24 / 11100
+    Different drug class: 7954 / 11100
+    High-alert drug that was not ordered: 5883 / 11100
+    Only "not the drug ordered" (same class or no class data, not on either list): 1472 / 11100
+
+A name list alone (look-alike reason only) would flag 24 of the 11100 Set B wrong picks.
+The class or high-alert reason fires on 9622 of them (86.7%).
+
+The Vanderbilt case (on neither look-alike list, and the names do not even share 2 letters)
+  Order midazolam, pick vecuronium: STOP
+    not_ordered: You ordered midazolam. This is vecuronium.
+    class: You ordered a benzodiazepine. This is a neuromuscular blocker.
+    high_alert: High alert: paralytic. Stops breathing. Only with a ventilator.
+
+Note: the stop rule is "a different generic name than ordered", so every wrong pick that the data can name
+is stopped by design. The useful part of this test is the false alarm count, and how many stops come with a
+specific reason a nurse can act on.

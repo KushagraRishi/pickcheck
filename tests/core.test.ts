@@ -6,6 +6,18 @@ const fresh = () => createPickCheck(data, { now: fixedClock });
 const codes = (r: { reasons: { code: string }[] }) => r.reasons.map((x) => x.code);
 
 describe("the Vanderbilt case", () => {
+  it("is not on either look-alike list, so names alone would miss it", () => {
+    const names = new Set(data.lookalikes.names.map((n) => n.name));
+    expect(names.has("vecuronium")).toBe(false);
+    expect(names.has("midazolam")).toBe(false);
+  });
+
+  it("both drugs are on the ISMP high-alert list", () => {
+    expect(isHighAlert("vecuronium")?.id).toBe("neuromuscular-blockers");
+    expect(isHighAlert("midazolam")?.id).toBe("moderate-sedation-iv");
+  });
+
+  // The dose is only an example for the demo, not a detail of the real case.
   const order = { drug: "midazolam", dose: "2 mg", route: "IV", reason: "anxiety before a scan" };
 
   it("stops vecuronium when midazolam was ordered", () => {
@@ -13,6 +25,7 @@ describe("the Vanderbilt case", () => {
     expect(r.verdict).toBe("stop");
     expect(codes(r)).toContain("class");
     expect(codes(r)).toContain("high_alert");
+    expect(codes(r)).not.toContain("lookalike");
   });
 
   it("says why in plain words", () => {
@@ -61,8 +74,9 @@ describe("search", () => {
     expect(r[0]).toMatchObject({ name: "hydroxyzine", display: "hydrOXYzine", ordered: true });
     const hyd = r.find((x) => x.name === "hydralazine");
     expect(hyd).toMatchObject({ display: "hydrALAZINE", lookalike: true });
+    expect(r.find((x) => x.name === "hydrochlorothiazide")?.lookalike).toBe(true);
     const hm = r.find((x) => x.name === "hydromorphone");
-    expect(hm?.lookalike).toBe(true);
+    expect(hm?.lookalike).toBe(false);
     expect(hm?.highAlert?.id).toBe("opioids");
   });
 
@@ -181,6 +195,8 @@ describe("data helpers", () => {
     expect(isHighAlert("fentanyl")?.id).toBe("opioids");
     expect(isHighAlert("potassium chloride")).not.toBeNull();
     expect(isHighAlert("acetaminophen")).toBeNull();
+    expect(isHighAlert("loperamide")).toBeNull();
+    expect(isHighAlert("tranexamic acid")?.id).toBe("tranexamic-acid-injection");
   });
 
   it("only flags IV-only classes for drugs with an IV form", () => {

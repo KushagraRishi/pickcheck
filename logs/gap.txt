@@ -1,0 +1,146 @@
+PickCheck gap report
+Drugs: 2241 generic names from the FDA NDC directory (built 2026-11-26).
+Look-alike list: 121 pairs from FDA and ISMP Lists of Look-Alike Drug Names with Recommended Tall Man Letters.
+
+(a) Look-alike pairs that a first-letters search lists together
+  Context: Omnicell allowed 1 letter by default (2022), BD raised Pyxis to a 3-letter default in 2019,
+  and ISMP has recommended at least the first 5 letters since 2019.
+  2 letters: 84 of 121 pairs (69.4%)
+  3 letters: 65 of 121 pairs (53.7%)
+  4 letters: 31 of 121 pairs (25.6%)
+  5 letters: 17 of 121 pairs (14.0%)
+  Pairs where both names are generics in drugs.json: 97 of 121. Checked with the real search:
+  2 letters: 67 of 97 pairs (69.1%)
+  3 letters: 50 of 97 pairs (51.5%)
+  4 letters: 21 of 97 pairs (21.6%)
+  5 letters: 12 of 97 pairs (12.4%)
+  Pairs still listed together at 5 letters:
+    chlor: chlordiazePOXIDE / chlorproMAZINE
+    chlor: chlorproMAZINE / chlorproPAMIDE
+    clomi: clomiPHENE / clomiPRAMINE
+    cyclo: cycloPHOSphamide / cycloSERINE
+    cyclo: cycloPHOSphamide / cycloSPORINE
+    cyclo: cycloSERINE / cycloSPORINE
+    hydro: hydroCHLOROthiazide / hydrOXYzine
+    idaru: IDArubicin / idaruCIZUmab
+    methy: methylPREDNISolone / methylTESTOSTERone
+    metyr: metyraPONE / metyroSINE
+    novol: NovoLIN / NovoLOG
+    oxyco: oxyCODONE / OxyCONTIN
+    penic: penicillAMINE / penicillin
+    predn: prednisoLONE / predniSONE
+    quini: quiNIDine / quiNINE
+    solu-: Solu-CORTEF / SOLU-Medrol
+    sulfa: sulfADIAZINE / sulfaSALAzine
+  Vanderbilt pair on the look-alike lists? vecuronium: no, midazolam: no.
+  Both are on the ISMP 2024 high-alert list (neuromuscular blocking agents; moderate sedation agents, IV),
+  but neither is on the FDA or ISMP look-alike lists. A name list alone misses this case,
+  which is why checkPick also compares the drug class.
+
+(b) Typing "ve" (today's cabinet search, A to Z)
+   1. vecuronium   [ISMP high alert: Paralytic]
+   2. vedolizumab
+   3. velaglucerase alfa
+   4. veligrotug
+   5. velmanase alfa-tycv
+   6. vemurafenib   [ISMP high alert: Chemotherapy]
+   7. venetoclax   [ISMP high alert: Chemotherapy]
+   8. venglustat
+   9. venlafaxine
+  10. vepdegestrant
+  11. verapamil
+  12. vericiguat
+  13. verteporfin
+  14. vestronidase alfa
+  Results: 14
+  vecuronium: position 1 of 14
+  midazolam: not in the results. "Versed" is a brand name; the generic starts with "mi", so "ve" cannot find it.
+
+(c) All 2-letter searches
+  2-letter prefixes that match at least one generic: 169 (of 676 possible)
+  Average generics returned: 13.24
+  Maximum generics returned: 61 (for "me")
+  Prefixes that return at least one ISMP high-alert drug: 101 of 169 (59.8%)
+  High-alert generics in drugs.json: 248
+  Busiest 10 prefixes:
+    me: 61 generics, 6 high alert
+    ca: 57 generics, 6 high alert
+    de: 56 generics, 5 high alert
+    be: 54 generics, 2 high alert
+    te: 47 generics, 3 high alert
+    tr: 47 generics, 5 high alert
+    am: 44 generics, 1 high alert
+    di: 43 generics, 2 high alert
+    fl: 41 generics, 3 high alert
+    et: 40 generics, 2 high alert
+
+(d) High-alert generics: other generics that share the first 5 letters
+  High-alert generics: 248
+  With at least one other generic sharing the first 5 letters: 64 of 248 (25.8%)
+  Average other generics sharing the first 5 letters: 1.83
+  Most: 29 (hydrocodone)
+  Every high-alert generic with company at 5 letters:
+    abiraterone and niraparib: 1 (abiraterone)
+    acetaminophen and caffeine and dihydrocodeine: 10 (acetaminophen, acetaminophen and benzhydrocodone, acetaminophen and butalbital, acetaminophen and butalbital and caffeine, acetaminophen and codeine, acetaminophen and hydrocodone, acetaminophen and ibuprofen, acetaminophen and oxycodone, acetaminophen and tramadol, acetazolamide)
+    acetaminophen and codeine: 10 (acetaminophen, acetaminophen and benzhydrocodone, acetaminophen and butalbital, acetaminophen and butalbital and caffeine, acetaminophen and caffeine and dihydrocodeine, acetaminophen and hydrocodone, acetaminophen and ibuprofen, acetaminophen and oxycodone, acetaminophen and tramadol, acetazolamide)
+    acetaminophen and hydrocodone: 10 (acetaminophen, acetaminophen and benzhydrocodone, acetaminophen and butalbital, acetaminophen and butalbital and caffeine, acetaminophen and caffeine and dihydrocodeine, acetaminophen and codeine, acetaminophen and ibuprofen, acetaminophen and oxycodone, acetaminophen and tramadol, acetazolamide)
+    acetaminophen and oxycodone: 10 (acetaminophen, acetaminophen and benzhydrocodone, acetaminophen and butalbital, acetaminophen and butalbital and caffeine, acetaminophen and caffeine and dihydrocodeine, acetaminophen and codeine, acetaminophen and hydrocodone, acetaminophen and ibuprofen, acetaminophen and tramadol, acetazolamide)
+    acetaminophen and tramadol: 10 (acetaminophen, acetaminophen and benzhydrocodone, acetaminophen and butalbital, acetaminophen and butalbital and caffeine, acetaminophen and caffeine and dihydrocodeine, acetaminophen and codeine, acetaminophen and hydrocodone, acetaminophen and ibuprofen, acetaminophen and oxycodone, acetazolamide)
+    aspirin and oxycodone: 3 (aspirin and butalbital and caffeine, aspirin and caffeine and orphenadrine, aspirin and dipyridamole)
+    buprenorphine: 1 (buprenorphine and naloxone)
+    buprenorphine and naloxone: 1 (buprenorphine)
+    carboplatin: 3 (carbon dioxide, carbon dioxide and oxygen, carboprost)
+    chlorambucil: 14 (chloramphenicol, chlordiazepoxide, chlordiazepoxide and clidinium, chlorhexidine, chlorhexidine and clindamycin and ibuprofen, chlorhexidine gluconate surgical combo kit, chloroprocaine, chloroquine, chlorothiazide, chlorpheniramine and codeine, chlorpheniramine and hydrocodone, chlorpromazine, chlorthalidone, chlorzoxazone)
+    chlorpheniramine and codeine: 14 (chlorambucil, chloramphenicol, chlordiazepoxide, chlordiazepoxide and clidinium, chlorhexidine, chlorhexidine and clindamycin and ibuprofen, chlorhexidine gluconate surgical combo kit, chloroprocaine, chloroquine, chlorothiazide, chlorpheniramine and hydrocodone, chlorpromazine, chlorthalidone, chlorzoxazone)
+    chlorpheniramine and hydrocodone: 14 (chlorambucil, chloramphenicol, chlordiazepoxide, chlordiazepoxide and clidinium, chlorhexidine, chlorhexidine and clindamycin and ibuprofen, chlorhexidine gluconate surgical combo kit, chloroprocaine, chloroquine, chlorothiazide, chlorpheniramine and codeine, chlorpromazine, chlorthalidone, chlorzoxazone)
+    clofarabine: 1 (clofazimine)
+    codeine: 2 (codeine and phenylephrine and promethazine, codeine and promethazine)
+    codeine and phenylephrine and promethazine: 2 (codeine, codeine and promethazine)
+    codeine and promethazine: 2 (codeine, codeine and phenylephrine and promethazine)
+    cytarabine: 1 (cytarabine and daunorubicin)
+    cytarabine and daunorubicin: 1 (cytarabine)
+    dexmedetomidine: 2 (dexmethylphenidate, dexmethylphenidate and serdexmethylphenidate)
+    dextrose and heparin: 9 (dextran 40, dextroamphetamine, dextromethorphan and promethazine, dextromethorphan and quinidine, dextrose, dextrose and lidocaine, dextrose and potassium chloride, dextrose and potassium chloride and sodium chloride, dextrose and sodium chloride)
+    dextrose and lidocaine: 9 (dextran 40, dextroamphetamine, dextromethorphan and promethazine, dextromethorphan and quinidine, dextrose, dextrose and heparin, dextrose and potassium chloride, dextrose and potassium chloride and sodium chloride, dextrose and sodium chloride)
+    enoxaparin: 1 (enoxaparin and isopropyl alcohol)
+    epinephrine: 3 (epinephrine and isopropyl alcohol, epinephrine and lidocaine, epinephrine and prilocaine)
+    fluorouracil: 4 (fluorescein, fluorodopa f-18, fluoroestradiol f-18, fluorometholone)
+    glimepiride: 1 (glimepiride and pioglitazone)
+    glimepiride and pioglitazone: 1 (glimepiride)
+    glipizide: 1 (glipizide and metformin)
+    glipizide and metformin: 1 (glipizide)
+    glyburide: 1 (glyburide and metformin)
+    glyburide and metformin: 1 (glyburide)
+    heparin: 1 (heparin and taurolidine)
+    heparin and taurolidine: 1 (heparin)
+    hydrocodone: 29 (hydrochlorothiazide, hydrochlorothiazide and irbesartan, hydrochlorothiazide and lisinopril, hydrochlorothiazide and losartan, hydrochlorothiazide and metoprolol, hydrochlorothiazide and olmesartan medoxomil, hydrochlorothiazide and quinapril, hydrochlorothiazide and spironolactone, hydrochlorothiazide and telmisartan, hydrochlorothiazide and triamterene, hydrochlorothiazide and valsartan, hydrocodone and ibuprofen, hydrocortisone, hydrocortisone and iodoquinol, hydrocortisone and lidocaine, hydrocortisone and neomycin and polymyxin b, hydrocortisone and pramoxine, hydrocortisone and tolnaftate, hydrofluoric acid and sodium fluoride, hydromorphone, hydroquinone, hydroquinone and octinoxate and oxybenzone, hydroquinone and octisalate and zinc oxide, hydroxocobalamin, hydroxycarbamide, hydroxychloroquine, hydroxyprogesterone caproate, hydroxyurea, hydroxyzine)
+    hydrocodone and ibuprofen: 29 (hydrochlorothiazide, hydrochlorothiazide and irbesartan, hydrochlorothiazide and lisinopril, hydrochlorothiazide and losartan, hydrochlorothiazide and metoprolol, hydrochlorothiazide and olmesartan medoxomil, hydrochlorothiazide and quinapril, hydrochlorothiazide and spironolactone, hydrochlorothiazide and telmisartan, hydrochlorothiazide and triamterene, hydrochlorothiazide and valsartan, hydrocodone, hydrocortisone, hydrocortisone and iodoquinol, hydrocortisone and lidocaine, hydrocortisone and neomycin and polymyxin b, hydrocortisone and pramoxine, hydrocortisone and tolnaftate, hydrofluoric acid and sodium fluoride, hydromorphone, hydroquinone, hydroquinone and octinoxate and oxybenzone, hydroquinone and octisalate and zinc oxide, hydroxocobalamin, hydroxycarbamide, hydroxychloroquine, hydroxyprogesterone caproate, hydroxyurea, hydroxyzine)
+    hydromorphone: 29 (hydrochlorothiazide, hydrochlorothiazide and irbesartan, hydrochlorothiazide and lisinopril, hydrochlorothiazide and losartan, hydrochlorothiazide and metoprolol, hydrochlorothiazide and olmesartan medoxomil, hydrochlorothiazide and quinapril, hydrochlorothiazide and spironolactone, hydrochlorothiazide and telmisartan, hydrochlorothiazide and triamterene, hydrochlorothiazide and valsartan, hydrocodone, hydrocodone and ibuprofen, hydrocortisone, hydrocortisone and iodoquinol, hydrocortisone and lidocaine, hydrocortisone and neomycin and polymyxin b, hydrocortisone and pramoxine, hydrocortisone and tolnaftate, hydrofluoric acid and sodium fluoride, hydroquinone, hydroquinone and octinoxate and oxybenzone, hydroquinone and octisalate and zinc oxide, hydroxocobalamin, hydroxycarbamide, hydroxychloroquine, hydroxyprogesterone caproate, hydroxyurea, hydroxyzine)
+    hydroxycarbamide: 29 (hydrochlorothiazide, hydrochlorothiazide and irbesartan, hydrochlorothiazide and lisinopril, hydrochlorothiazide and losartan, hydrochlorothiazide and metoprolol, hydrochlorothiazide and olmesartan medoxomil, hydrochlorothiazide and quinapril, hydrochlorothiazide and spironolactone, hydrochlorothiazide and telmisartan, hydrochlorothiazide and triamterene, hydrochlorothiazide and valsartan, hydrocodone, hydrocodone and ibuprofen, hydrocortisone, hydrocortisone and iodoquinol, hydrocortisone and lidocaine, hydrocortisone and neomycin and polymyxin b, hydrocortisone and pramoxine, hydrocortisone and tolnaftate, hydrofluoric acid and sodium fluoride, hydromorphone, hydroquinone, hydroquinone and octinoxate and oxybenzone, hydroquinone and octisalate and zinc oxide, hydroxocobalamin, hydroxychloroquine, hydroxyprogesterone caproate, hydroxyurea, hydroxyzine)
+    hydroxyurea: 29 (hydrochlorothiazide, hydrochlorothiazide and irbesartan, hydrochlorothiazide and lisinopril, hydrochlorothiazide and losartan, hydrochlorothiazide and metoprolol, hydrochlorothiazide and olmesartan medoxomil, hydrochlorothiazide and quinapril, hydrochlorothiazide and spironolactone, hydrochlorothiazide and telmisartan, hydrochlorothiazide and triamterene, hydrochlorothiazide and valsartan, hydrocodone, hydrocodone and ibuprofen, hydrocortisone, hydrocortisone and iodoquinol, hydrocortisone and lidocaine, hydrocortisone and neomycin and polymyxin b, hydrocortisone and pramoxine, hydrocortisone and tolnaftate, hydrofluoric acid and sodium fluoride, hydromorphone, hydroquinone, hydroquinone and octinoxate and oxybenzone, hydroquinone and octisalate and zinc oxide, hydroxocobalamin, hydroxycarbamide, hydroxychloroquine, hydroxyprogesterone caproate, hydroxyzine)
+    idarubicin: 1 (idarucizumab)
+    insulin aspart: 10 (insulin degludec, insulin degludec and liraglutide, insulin detemir, insulin efsitora alfa, insulin glargine, insulin glargine and lixisenatide, insulin glulisine, insulin human, insulin icodec, insulin lispro)
+    insulin degludec: 10 (insulin aspart, insulin degludec and liraglutide, insulin detemir, insulin efsitora alfa, insulin glargine, insulin glargine and lixisenatide, insulin glulisine, insulin human, insulin icodec, insulin lispro)
+    insulin degludec and liraglutide: 10 (insulin aspart, insulin degludec, insulin detemir, insulin efsitora alfa, insulin glargine, insulin glargine and lixisenatide, insulin glulisine, insulin human, insulin icodec, insulin lispro)
+    insulin detemir: 10 (insulin aspart, insulin degludec, insulin degludec and liraglutide, insulin efsitora alfa, insulin glargine, insulin glargine and lixisenatide, insulin glulisine, insulin human, insulin icodec, insulin lispro)
+    insulin glargine: 10 (insulin aspart, insulin degludec, insulin degludec and liraglutide, insulin detemir, insulin efsitora alfa, insulin glargine and lixisenatide, insulin glulisine, insulin human, insulin icodec, insulin lispro)
+    insulin glargine and lixisenatide: 10 (insulin aspart, insulin degludec, insulin degludec and liraglutide, insulin detemir, insulin efsitora alfa, insulin glargine, insulin glulisine, insulin human, insulin icodec, insulin lispro)
+    insulin glulisine: 10 (insulin aspart, insulin degludec, insulin degludec and liraglutide, insulin detemir, insulin efsitora alfa, insulin glargine, insulin glargine and lixisenatide, insulin human, insulin icodec, insulin lispro)
+    insulin human: 10 (insulin aspart, insulin degludec, insulin degludec and liraglutide, insulin detemir, insulin efsitora alfa, insulin glargine, insulin glargine and lixisenatide, insulin glulisine, insulin icodec, insulin lispro)
+    insulin lispro: 10 (insulin aspart, insulin degludec, insulin degludec and liraglutide, insulin detemir, insulin efsitora alfa, insulin glargine, insulin glargine and lixisenatide, insulin glulisine, insulin human, insulin icodec)
+    isoproterenol: 2 (isopropyl alcohol and lidocaine, isopropyl alcohol and lidocaine and sodium hyaluronate)
+    lidocaine: 5 (lidocaine and marcaine and povidone iodine, lidocaine and menthol, lidocaine and povidone-iodine and triamcinolone acetonide, lidocaine and prilocaine, lidocaine and tetracaine)
+    magnesium sulfate: 3 (magnesium chloride, magnesium sulfate and potassium chloride and sodium sulfate, magnesium sulfate and potassium sulfate and sodium sulfate)
+    methadone: 4 (methacholine, methacholine chloride inhalation solution, methamphetamine, methazolamide)
+    methotrexate: 4 (methocarbamol, methohexital, methoxsalen, methoxy polyethylene glycol-epoetin beta)
+    naloxone and pentazocine: 2 (naloxegol, naloxone)
+    pentostatin: 3 (pentobarbital, pentosan polysulfate, pentoxifylline)
+    phenylephrine: 2 (phenylephrine and promethazine, phenytoin)
+    potassium chloride: 11 (potassium acetate, potassium bicarbonate, potassium chloride and sodium chloride, potassium citrate, potassium iodide, potassium nitrate and silver nitrate, potassium nitrate and sodium fluoride, potassium phosphate dibasic and potassium phosphate monobasic, potassium phosphate monobasic, potassium phosphate monobasic and sodium phosphate dibasic and sodium phosphate monobasic, potassium phosphate monobasic and sodium phosphate monobasic)
+    potassium phosphate dibasic and potassium phosphate monobasic: 11 (potassium acetate, potassium bicarbonate, potassium chloride, potassium chloride and sodium chloride, potassium citrate, potassium iodide, potassium nitrate and silver nitrate, potassium nitrate and sodium fluoride, potassium phosphate monobasic, potassium phosphate monobasic and sodium phosphate dibasic and sodium phosphate monobasic, potassium phosphate monobasic and sodium phosphate monobasic)
+    procainamide: 1 (procarbazine)
+    procarbazine: 1 (procainamide)
+    sodium nitroprusside: 20 (sodium acetate, sodium benzoate and sodium phenylacetate, sodium bicarbonate, sodium chloride, sodium ferric gluconate complex, sodium fluoride, sodium fluoride f-18, sodium glycerophosphate, sodium iodide i-123, sodium iodide i-131, sodium nitrite, sodium nitrite and sodium thiosulfate, sodium oxybate, sodium phenylbutyrate, sodium phosphate dibasic and sodium phosphate monobasic, sodium polystyrene sulfonate, sodium pyrophosphate and stannous, sodium tetradecyl sulfate, sodium thiosulfate, sodium zirconium cyclosilicate)
+    streptozocin: 1 (streptomycin)
+    succinylcholine: 1 (succimer)
+    thiotepa: 1 (thiothixene)

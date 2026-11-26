@@ -18,15 +18,18 @@ FDA also publishes the same directory as JSON through openFDA (https://download.
 ## lookalike-pairs.json
 
 - Source: FDA and ISMP Lists of Look-Alike Drug Names with Recommended Tall Man Letters.
-- PDF used: https://www.ismp.org/sites/default/files/attachments/2017-11/tallmanletters.pdf (the copy dated 2016 in its footer, as archived on 2025-01-08 at https://web.archive.org/web/20250108202420/https://www.ismp.org/sites/default/files/attachments/2017-11/tallmanletters.pdf).
-- Current page: https://home.ecri.org/blogs/guidance-insights-tools/look-alike-drug-names-with-recommended-tall-man-mixed-case-letters. It cites a 2023 edition, but the download sits behind a sign-up form, so we did not use it.
-- Transcribed on 2026-11-26 from Table 1 (FDA list) and Table 2 (ISMP list). Each row says "name: confused with". We turned each row into one pair per name it lists, and removed repeats. That gives 168 names and 114 pairs. Brand names are marked `"brand": true`.
+- FDA list: FDA Name Differentiation Project page, content current as of 2026-06-12. https://www.fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/fda-name-differentiation-project
+- ISMP list: Table 2 of "FDA and ISMP Lists of Look-Alike Drug Names with Recommended Tall Man (Mixed Case) Letters", 2023 edition (PDF code MS5087). https://online.ecri.org/hubfs/ISMP/Resources/ISMP_Look-Alike_Tallman_Letters.pdf
+- Accessed 2026-11-26. Transcribed by hand into `../research/lookalike-pairs.json` (23 FDA groups, 106 ISMP pairs), then converted by `scripts/import-lookalikes.mjs`. Every group becomes one pair per two names in it, so the file has 175 names and 121 pairs. Brand names are marked `"brand": true`.
+- FDA lists hydromorphone and mitoxantrone with no partner name. They are in `names` but in no pair.
+- Neither vecuronium nor midazolam is on either list. A name list alone would not catch the Vanderbilt mix-up. That is why the check also compares drug class and the high-alert list.
 
 ## high-alert.json
 
-- Source: ISMP List of High-Alert Medications in Acute Care Settings, 2018 edition.
-- PDF used: https://www.ismp.org/sites/default/files/attachments/2018-08/highAlert2018-Acute-Final.pdf (archived at https://web.archive.org/web/20250123114516/https://www.ismp.org/sites/default/files/attachments/2018-08/highAlert2018-Acute-Final.pdf).
-- Current page: https://home.ecri.org/blogs/guidance-insights-tools/high-alert-medications-in-acute-care-settings. It cites a 2024 edition, also behind a sign-up form.
-- Every class and specific drug on the list is in the file, in ISMP's words (`ismp`). We added a short label and a one-line danger in plain English.
-- Matching to drugs.json uses the FDA class names (`epc`), exact generic names (`names`), and routes (`routes`) for the classes ISMP limits to IV use. Entries marked `"mapped": false` depend on strength, volume or setting (hypertonic saline, dextrose 20% or more, sterile water 100 mL or more), which the NDC product file cannot tell apart, so they never match.
+- Source: ISMP List of High-Alert Medications in Acute Care Settings, 2024 edition (PDF code MS5760, dated 01/09/24).
+- PDF: https://www.ismp.org/system/files/resources/2024-01/ISMP_HighAlert_AcuteCare_List_010924_MS5760.pdf
+- Landing page: https://home.ecri.org/blogs/guidance-insights-tools/high-alert-medications-in-acute-care-settings
+- Every class and specific drug on the list is in the file, in ISMP's words (`ismp`). We added a short label and a one-line danger in plain English. Both drugs in the Vanderbilt case are on it: vecuronium (neuromuscular blocking agents) and midazolam (moderate sedation agents, IV).
+- Matching to drugs.json uses the FDA class names (`epc`), exact generic names (`names`), and routes (`routes`) for the entries ISMP limits to a route, like IV. Entries marked `"mapped": false` depend on strength, volume or setting (hypertonic saline, dextrose 20% or more, sterile water 100 mL or more), which the NDC product file cannot tell apart, so they never match.
 - Loperamide is left out of the opioid class: it has the FDA opioid agonist class, but it is an antidiarrheal that acts in the gut.
+- The FDA Kinase Inhibitor class also tags a few kinase inhibitors used outside cancer care (for example nintedanib). We kept them under chemotherapy.
