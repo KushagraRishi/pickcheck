@@ -4,3 +4,7 @@ data/.cache/
 .DS_Store
 *.log
 !logs/
+model/.venv/
+model/cache/
+__pycache__/
+.pytest_cache/

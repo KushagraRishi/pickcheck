@@ -1,0 +1,18 @@
+Vecuronium and Versed: what the model says (no FAERS data is used for this page)
+model trained 2026-11-26T23:19:29Z; universe 5205 names
+
+query "versed" (a brand that is no longer in the NDC file, so no product attributes): vecuronium is at rank 51 of 5205 by the model; rank 175 by the published COMBINED measure, 617 by the spelling+sound mean, 181 by edit distance
+query "versed", given the product attributes of midazolam: vecuronium is at rank 6 of 5203 by the model; rank 175 by the published COMBINED measure, 617 by the spelling+sound mean, 181 by edit distance
+query "midazolam": vecuronium is at rank 89 of 5203 by the model; rank 1606 by the published COMBINED measure, 2010 by the spelling+sound mean, 1438 by edit distance
+query "vecuronium", looking for midazolam: midazolam is at rank 50 of 5204 by the model; rank 1618 by the published COMBINED measure, 2035 by the spelling+sound mean, 1304 by edit distance
+
+top 10 neighbours of "versed": versacloz (0.98), verzenio (0.98), veregen (0.98), vermox (0.96), vepesid (0.95), verkazia (0.95), verquvo (0.94), velcade (0.92), vericiguat (0.91), viread (0.88)
+top 10 neighbours of "versed" (with the attributes of midazolam): verapamil (1.00), valtoco (0.99), velcade (0.99), versacloz (0.99), verzenio (0.99), vecuronium (0.99), emerphed (0.99), verkazia (0.99), verquvo (0.99), vfend (0.99)
+top 10 neighbours of "midazolam": estazolam (1.00), alprazolam (1.00), triazolam (1.00), diazepam (1.00), metronidazole (1.00), remimazolam (1.00), lorazepam (1.00), methazolamide (0.99), minocycline (0.99), acetazolamide (0.99)
+
+Riskiest neighbours of each neuromuscular blocker (FDA class 'Nondepolarizing Neuromuscular Blocker' or 'Depolarizing Neuromuscular Blocker'), other blockers left out:
+  atracurium: atropine (1.00), anticholium (0.99), dantrium (0.98), azathioprine (0.98), atralin (0.98)
+  cisatracurium: cisplatin (0.99), ciprofloxacin (0.99), cinqair (0.99), citric acid (0.98), cetirizine (0.98)
+  rocuronium: ramucirumab (0.99), retrovir (0.99), isavuconazonium (0.99), rituximab (0.98), ruxience (0.98)
+  succinylcholine: succimer (1.00), acetylcholine (0.99), doxycycline (0.98), nalbuphine (0.97), choline c-11 (0.96)
+  vecuronium: verapamil (0.98), selenium (0.98), vestronidase alfa (0.98), isavuconazonium (0.98), chromium (0.98)
