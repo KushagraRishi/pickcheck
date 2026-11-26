@@ -147,6 +147,13 @@ export class Scorer {
   private readonly nameCols: number[];
   /** Per feature (model order): does the full model give it a non-zero weight? */
   private readonly needFull: boolean[];
+  /**
+   * For the fast neighbour search, per feature in model order: weight, mean,
+   * scale, the largest contribution the feature can make (its value is always
+   * between 0 and 1), the slow features that carry weight, and the sum of
+   * their largest contributions.
+   */
+  private readonly plan: { w: number[]; mu: number[]; sd: number[]; best: number[]; slow: number[]; slowBestTotal: number };
   private readonly byKey = new Map<string, Rep>();
   private readonly repCache = new Map<string, Rep>();
 
@@ -163,6 +170,21 @@ export class Scorer {
       const i = model.full.features.indexOf(f);
       return i >= 0 && model.full.coef[i] !== 0;
     });
+    const w = model.feature_order.map((f) => {
+      const i = model.full.features.indexOf(f);
+      return i >= 0 ? model.full.coef[i] : 0;
+    });
+    const mu = model.feature_order.map((f) => {
+      const i = model.full.features.indexOf(f);
+      return i >= 0 ? model.full.mean[i] : 0;
+    });
+    const sd = model.feature_order.map((f) => {
+      const i = model.full.features.indexOf(f);
+      return i >= 0 ? model.full.scale[i] : 1;
+    });
+    const best = w.map((wf, f) => Math.max(wf * ((0 - mu[f]) / sd[f]), wf * ((1 - mu[f]) / sd[f])));
+    const slow = SLOW_ORDER.filter((f) => w[f] !== 0);
+    this.plan = { w, mu, sd, best, slow, slowBestTotal: slow.reduce((t, f) => t + best[f], 0) };
     for (const row of universe) {
       const rep = this.makeRep(row.name, row);
       if (!this.byKey.has(rep.key)) this.byKey.set(rep.key, rep);
@@ -390,12 +412,102 @@ export class Scorer {
    * The k names in `candidates` that the model says are easiest to mix up
    * with `name`. The name itself is left out. Other names of the same drug
    * are left out too, unless `keepSameDrug` is set.
+   *
+   * It gives exactly the same list as scoring every candidate and sorting
+   * (see `neighborsBruteForce`), but it is faster: the cheap features are
+   * computed first, and a candidate is dropped as soon as even a perfect
+   * value on the remaining features could not lift it into the top k.
    */
   neighbors(
     name: string,
     candidates: readonly string[],
     k = 10,
-    opts: { keepSameDrug?: boolean; useAttrs?: boolean; queryAttrs?: Attrs | null } = {},
+    opts: NeighborOptions = {},
+  ): { name: string; score: number }[] {
+    const q = opts.queryAttrs !== undefined ? this.makeRep(name, opts.queryAttrs) : this.rep(name);
+    const sameDrug = q.generics.length > 0 ? q.generics.join("|") : null;
+    const useAttrs = opts.useAttrs ?? true;
+    if (k <= 0) return [];
+    const { w, mu, sd, best, slow, slowBestTotal } = this.plan;
+    const part = this.model.full;
+    const top: { name: string; score: number }[] = []; // best first, at most k
+    let kth = -Infinity;
+    const EPS = 1e-9;
+
+    const consider = (cand: string): void => {
+      const c = this.rep(cand);
+      if (c.key === q.key) return;
+      if (!opts.keepSameDrug && sameDrug !== null && c.generics.join("|") === sameDrug) return;
+      // 1. cheap features, and the most the slow ones could still add
+      const v = this.nameFeatures(q, c, NONE_NEEDED).concat(this.attrFeatures(q, c, useAttrs));
+      let x = q;
+      let y = c;
+      if (x.key > y.key) [x, y] = [y, x];
+      const la = x.codes.length;
+      const lb = y.codes.length;
+      const full = top.length === k;
+      if (la > 0 && lb > 0) {
+        const need = this.needFull;
+        if (need[13]) v[13] = diceSorted(x.bigrams, y.bigrams);
+        if (need[14]) v[14] = diceSorted(x.trigrams, y.trigrams);
+        let partial = part.intercept;
+        for (let f = 0; f < v.length; f++) if (w[f] !== 0 && !slow.includes(f)) partial += w[f] * ((v[f] - mu[f]) / sd[f]);
+        let rest = slowBestTotal;
+        if (full && partial + rest + EPS < kth) return;
+        // 2. slow features one by one, cheapest first, with a check after each
+        const longest = la > lb ? la : lb;
+        for (const f of slow) {
+          if (f === 2) v[2] = jaroWinklerCodes(x.codes, y.codes);
+          else if (f === 4) v[4] = nsimCodes(x.codes, y.codes, 3);
+          else if (f === 16) v[16] = 1.0 - editexCodes(x.codes, y.codes, this.editexT) / (2.0 * longest);
+          else if (f === 19) {
+            const mlen = Math.max(x.meta.length, y.meta.length);
+            v[19] = mlen > 0 ? 1.0 - levenshteinCodes(x.metaCodes, y.metaCodes) / mlen : 0.0;
+          } else if (f === 15) {
+            const self = x.phonSelf > y.phonSelf ? x.phonSelf : y.phonSelf;
+            v[15] = self > 0 ? alineScore(x.phon, y.phon, this.model.phonetics.aline) / self : 0.0;
+          } else if (f === 0) v[0] = 1.0 - levenshteinCodes(x.codes, y.codes) / longest;
+          else if (f === 1) v[1] = 1.0 - damerauCodes(x.codes, y.codes) / longest;
+          else if (f === 3) v[3] = nsimCodes(x.codes, y.codes, 2);
+          else if (f === 5) v[5] = lcsLenCodes(x.codes, y.codes) / longest;
+          else if (f === 17) v[17] = 1.0 - levenshteinCodes(x.sdxCodes, y.sdxCodes) / 4.0;
+          partial += w[f] * ((v[f] - mu[f]) / sd[f]);
+          rest -= best[f];
+          if (full && partial + rest + EPS < kth) return;
+        }
+      }
+      // 3. the exact score, summed the same way as everywhere else
+      const z = this.logitFull(v);
+      if (full) {
+        const worst = top[k - 1];
+        if (z < worst.score || (z === worst.score && cand >= worst.name)) return;
+        top.pop();
+      }
+      let i = top.length;
+      while (i > 0 && (top[i - 1].score < z || (top[i - 1].score === z && top[i - 1].name > cand))) i--;
+      top.splice(i, 0, { name: cand, score: z });
+      if (top.length === k) kth = top[k - 1].score;
+    };
+
+    // Names that start with the same letter go first: they fill the top k early,
+    // so that most other names can be dropped after the cheap features.
+    const first = q.key.charCodeAt(0);
+    const later: string[] = [];
+    for (const cand of candidates) {
+      if (nameKeyFirst(cand) === first) consider(cand);
+      else later.push(cand);
+    }
+    for (const cand of later) consider(cand);
+    for (const t of top) t.score = 1.0 / (1.0 + Math.exp(-t.score));
+    return top;
+  }
+
+  /** The same list as `neighbors`, by scoring every candidate and sorting. Slower. Used to check `neighbors`. */
+  neighborsBruteForce(
+    name: string,
+    candidates: readonly string[],
+    k = 10,
+    opts: NeighborOptions = {},
   ): { name: string; score: number }[] {
     const q = opts.queryAttrs !== undefined ? this.makeRep(name, opts.queryAttrs) : this.rep(name);
     const sameDrug = q.generics.length > 0 ? q.generics.join("|") : null;
@@ -404,11 +516,35 @@ export class Scorer {
       const c = this.rep(cand);
       if (c.key === q.key) continue;
       if (!opts.keepSameDrug && sameDrug !== null && c.generics.join("|") === sameDrug) continue;
-      scored.push({ name: cand, score: this.logitPair(q, c, opts.useAttrs ?? true) });
+      scored.push({ name: cand, score: this.logitFull(this.features(q, c, opts.useAttrs ?? true)) });
     }
     scored.sort((p, r) => r.score - p.score || (p.name < r.name ? -1 : p.name > r.name ? 1 : 0));
-    const top = scored.slice(0, k);
+    const top = scored.slice(0, Math.max(0, k));
     for (const t of top) t.score = 1.0 / (1.0 + Math.exp(-t.score));
     return top;
   }
+}
+
+export interface NeighborOptions {
+  /** Keep other names of the same drug in the list. */
+  keepSameDrug?: boolean;
+  /** Set to false to score on names only. */
+  useAttrs?: boolean;
+  /** Product attributes for a query name that is not in the universe. */
+  queryAttrs?: Attrs | null;
+}
+
+// A mask that asks nameFeatures for the always-cheap features only.
+const NONE_NEEDED: readonly boolean[] = new Array<boolean>(64).fill(false);
+// Features that cost a dynamic program, in the order they are tried (cheapest first).
+const SLOW_ORDER = [17, 19, 2, 0, 1, 5, 3, 4, 16, 15];
+
+/** Char code of the first letter of a name's key, or NaN when it has none. */
+function nameKeyFirst(name: string): number {
+  for (let i = 0; i < name.length; i++) {
+    let c = name.charCodeAt(i);
+    if (c >= 65 && c <= 90) c += 32;
+    if (c >= 97 && c <= 122) return c;
+  }
+  return NaN;
 }

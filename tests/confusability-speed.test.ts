@@ -45,7 +45,8 @@ describe("speed of neighbors()", () => {
     ].join("\n");
     writeFileSync(join(ROOT, "logs", "confusion-speed.txt"), text);
 
-    expect(median).toBeLessThan(60);
+    // Generous limits, so that a busy machine does not fail the test. The log has the real numbers.
+    expect(median).toBeLessThan(50);
     expect(p95).toBeLessThan(100);
   });
 });

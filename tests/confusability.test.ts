@@ -292,6 +292,35 @@ describe("neighbors(name, universe, k)", () => {
     expect(withAttrs.length).toBe(5);
     expect(withAttrs.map((x) => x.name)).not.toContain("midazolam"); // same drug, left out
   });
+  it("the fast search gives exactly the list of the brute-force search", () => {
+    const s = scorer();
+    const queries = ["vecuronium", "midazolam", "versed", "hydroxyzine", "insulin glargine", "zzzz", "a", "", "Toprol-XL",
+      "acetaminophen and hydrocodone", "xanax", "celebrex", "68ga-dotatate"];
+    for (let i = 0; i < UNIVERSE_NAMES.length; i += 131) queries.push(UNIVERSE_NAMES[i]);
+    for (const q of queries) {
+      const brute = s.neighborsBruteForce(q, UNIVERSE_NAMES, 37);
+      expect(s.neighbors(q, UNIVERSE_NAMES, 37)).toEqual(brute);
+      expect(s.neighbors(q, UNIVERSE_NAMES, 10)).toEqual(brute.slice(0, 10));
+      expect(s.neighbors(q, UNIVERSE_NAMES, 1)).toEqual(brute.slice(0, 1));
+    }
+  }, 60_000);
+  it("the fast search matches brute force with every option", () => {
+    const s = scorer();
+    const midazolam = UNIVERSE.find((r) => r.name === "midazolam")!;
+    const optionSets = [{ keepSameDrug: true }, { useAttrs: false }, { queryAttrs: midazolam }, { queryAttrs: null }];
+    for (const q of ["versed", "cardizem", "midazolam", "vecuronium"]) {
+      for (const opts of optionSets) {
+        expect(s.neighbors(q, UNIVERSE_NAMES, 10, opts)).toEqual(s.neighborsBruteForce(q, UNIVERSE_NAMES, 10, opts));
+      }
+    }
+  });
+  it("the fast search handles k of 0, k above the list size and repeated names", () => {
+    const s = scorer();
+    expect(s.neighbors("abc", UNIVERSE_NAMES, 0)).toEqual([]);
+    const small = ["abd", "abd", "xyz", "abc", "abe"];
+    expect(s.neighbors("abc", small, 99)).toEqual(s.neighborsBruteForce("abc", small, 99));
+    expect(s.neighbors("abc", small, 2)).toEqual(s.neighborsBruteForce("abc", small, 2));
+  });
   it("ranks one name against the whole universe in well under 100 ms", () => {
     const s = scorer();
     neighbors("warm up", UNIVERSE_NAMES, 1); // builds the per-name data once

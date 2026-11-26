@@ -86,36 +86,44 @@ def vecuronium() -> str:
 
 
 def examples() -> str:
+    """Caught and missed pairs of the locked test. Display only: it reads the saved ranks."""
+    from .dataset import faers_pairs
+
     model = load_model()
     uni = universe()
     d = json.loads((config.OUT / "test_2025_results.json").read_text())
-    rows = d["rows"]["T1"]
+    table = {p["id"]: p for label in ("primary", "secondary") for p in faers_pairs("test", label)}
     best = lambda r, s: min(r[f"{s}_rank_ab"], r[f"{s}_rank_ba"])
-    lines = ["Locked test, set T1 (unseen name-confusion pairs received 2025+): examples",
-             "rank = better of the two directions; candidates = about " + str(len(uni)), ""]
-    caught = sorted([r for r in rows if best(r, "model") <= 10], key=lambda r: (best(r, "model"), r["id"]))
-    missed = sorted([r for r in rows if best(r, "model") > 10], key=lambda r: (-best(r, "model"), r["id"]))
 
     def fmt(r):
-        ra, rb = uni.rep_for(r["a"]), uni.rep_for(r["b"])
+        p = table[r["id"]]
+        ra, rb = uni.rep_for(p["a"], p.get("ing_a")), uni.rep_for(p["b"], p.get("ing_b"))
         top = sorted(contributions(ra, rb, model, r["attrs_on"]).items(), key=lambda t: -t[1])[:3]
-        why = ", ".join(f"{f} {c:+.2f}" for f, c in top)
-        return (f"  {r['a']} / {r['b']}: model rank {best(r, 'model'):.0f}, COMBINED rank {best(r, 'kd_combined'):.0f}, "
-                f"spelling+sound rank {best(r, 'poca_style'):.0f}, edit rank {best(r, 'edit'):.0f}; top parts: {why}")
+        why = ", ".join(f"{f} {c:+.2f}" for f, c in top if c >= 0.005) or "nothing pushes the score up"
+        inj = " [both injectable]" if (ra.known and rb.known and ra.inj and rb.inj) else ""
+        return (f"  {r['a']} / {r['b']}{inj}: model rank {best(r, 'model'):.0f}, COMBINED rank {best(r, 'kd_combined'):.0f}, "
+                f"spelling+sound rank {best(r, 'poca_style'):.0f}, edit rank {best(r, 'edit'):.0f}, "
+                f"name-only model rank {best(r, 'model_name_only'):.0f}; top parts: {why}")
 
-    lines.append(f"CAUGHT (model rank 10 or better): {len(caught)} of {len(rows)}. First 10 by rank:")
-    lines += [fmt(r) for r in caught[:10]]
-    only_model = [r for r in caught if best(r, "kd_combined") > 10 and best(r, "poca_style") > 10]
-    lines.append("")
-    lines.append(f"Caught by the model but by neither published-measure baseline: {len(only_model)}")
-    lines += [fmt(r) for r in only_model[:10]]
-    only_base = [r for r in rows if best(r, "model") > 10 and (best(r, "kd_combined") <= 10 or best(r, "poca_style") <= 10)]
-    lines.append("")
-    lines.append(f"Caught by a baseline but not by the model: {len(only_base)}")
-    lines += [fmt(r) for r in only_base[:10]]
-    lines.append("")
-    lines.append(f"MISSED (model rank worse than 10): {len(missed)} of {len(rows)}. The 10 worst:")
-    lines += [fmt(r) for r in missed[:10]]
+    lines = ["Locked test: example pairs", "rank = better of the two directions; candidates = about " + str(len(uni)),
+             "COMBINED = Kondrak and Dorr COMBINED measure; spelling+sound = mean of BI-SIM/TRI-SIM and ALINE", ""]
+    for tag, title in (("T1", "T1: unseen name-confusion pairs received 2025+"),
+                       ("T2", "T2: unseen wrong-product pairs received 2025+")):
+        rows = d["rows"][tag]
+        caught = sorted([r for r in rows if best(r, "model") <= 10], key=lambda r: (best(r, "model"), r["id"]))
+        missed = sorted([r for r in rows if best(r, "model") > 10], key=lambda r: (-best(r, "model"), r["id"]))
+        only_model = [r for r in caught if best(r, "kd_combined") > 10 and best(r, "poca_style") > 10]
+        only_base = [r for r in missed if best(r, "kd_combined") <= 10 or best(r, "poca_style") <= 10]
+        lines.append(f"==== {title}: {len(rows)} pairs ====")
+        lines.append(f"CAUGHT (model rank 10 or better): {len(caught)} of {len(rows)}" + (". All of them:" if tag == "T1" else ". First 15 by rank:"))
+        lines += [fmt(r) for r in (caught if tag == "T1" else caught[:15])]
+        lines.append(f"Caught by the model but by neither published-measure baseline: {len(only_model)}")
+        lines += [fmt(r) for r in only_model[:15]]
+        lines.append(f"Caught by a published-measure baseline but not by the model: {len(only_base)}")
+        lines += [fmt(r) for r in only_base[:15]]
+        lines.append(f"MISSED (model rank worse than 10): {len(missed)} of {len(rows)}" + (". All of them, worst first:" if tag == "T1" else ". The 15 worst:"))
+        lines += [fmt(r) for r in (missed if tag == "T1" else missed[:15])]
+        lines.append("")
     text = "\n".join(lines) + "\n"
     (config.LOGS / "confusion-examples.txt").write_text(text)
     return text

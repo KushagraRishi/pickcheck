@@ -57,7 +57,8 @@ model/.venv/bin/python -m model.score --fixture
 model/.venv/bin/python -m model.faers_pull test
 model/.venv/bin/python -m model.pairs test
 model/.venv/bin/python -m model.evaluate test  # writes logs/confusion-test-2025.txt
-model/.venv/bin/python -m model.report         # examples for docs/CONFUSION-RESULTS.md
+model/.venv/bin/python -m model.report examples    # writes logs/confusion-examples.txt
+model/.venv/bin/python -m model.report vecuronium  # writes logs/confusion-vecuronium.txt (needs no FAERS data)
 
 # 8. Tests
 model/.venv/bin/pytest model

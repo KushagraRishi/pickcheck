@@ -1,0 +1,89 @@
+Locked test: example pairs
+rank = better of the two directions; candidates = about 5205
+COMBINED = Kondrak and Dorr COMBINED measure; spelling+sound = mean of BI-SIM/TRI-SIM and ALINE
+
+==== T1: unseen name-confusion pairs received 2025+: 21 pairs ====
+CAUGHT (model rank 10 or better): 14 of 21. All of them:
+  acetic acid / acetic acid glacial: model rank 1, COMBINED rank 1, spelling+sound rank 1, edit rank 1, name-only model rank 1; top parts: trigram_2b +3.70, prefix_cap4 +1.06, editex_sim +0.76
+  fluticasone / fluticasone and salmeterol: model rank 1, COMBINED rank 2, spelling+sound rank 40, edit rank 4, name-only model rank 2; top parts: trigram_2b +3.13, epc_same +2.33, prefix_cap4 +1.06
+  ibrutinib / remibrutinib: model rank 1, COMBINED rank 1, spelling+sound rank 2, edit rank 1, name-only model rank 1; top parts: trigram_2b +3.32, epc_same +2.33, suffix +1.20
+  natroba / nitro-bid: model rank 1, COMBINED rank 1, spelling+sound rank 1, edit rank 2, name-only model rank 2; top parts: trigram_2b +1.96, aline +1.27, editex_sim +1.05
+  proctozone-b / proctozone-hc: model rank 1, COMBINED rank 1, spelling+sound rank 1, edit rank 1, name-only model rank 1; top parts: trigram_2b +4.36, aline +1.33, editex_sim +1.33
+  sudafed / sudafed pe congestion: model rank 1, COMBINED rank 1, spelling+sound rank 74, edit rank 12, name-only model rank 1; top parts: trigram_2b +2.66, prefix_cap4 +1.06, jaro_winkler +0.66
+  ketorolac / ketotifen: model rank 3, COMBINED rank 4, spelling+sound rank 20, edit rank 33, name-only model rank 3; top parts: trigram_2b +2.18, prefix_cap4 +1.06, editex_sim +0.62
+  pegasys / pegfilgrastim [both injectable]: model rank 3, COMBINED rank 21, spelling+sound rank 245, edit rank 26, name-only model rank 11; top parts: trigram_2b +1.44, both_injectable +0.81, prefix_cap4 +0.79
+  escitalopram / esomeprazole: model rank 4, COMBINED rank 33, spelling+sound rank 23, edit rank 2494, name-only model rank 5; top parts: trigram_2b +1.19, strength_same +0.84, route_same +0.75
+  jornay pm extended-release / journavx: model rank 4, COMBINED rank 312, spelling+sound rank 672, edit rank 549, name-only model rank 3; top parts: trigram_2b +0.90, strength_same +0.84, route_same +0.75
+  aripiprazole / risperidone [both injectable]: model rank 6, COMBINED rank 47, spelling+sound rank 41, edit rank 59, name-only model rank 204; top parts: epc_same +2.33, strength_same +0.84, both_injectable +0.81
+  fosaprepitant / fosphenytoin: model rank 7, COMBINED rank 5, spelling+sound rank 11, edit rank 12, name-only model rank 7; top parts: trigram_2b +1.14, prefix_cap4 +0.79, aline +0.72
+  padcev / polivy [both injectable]: model rank 9, COMBINED rank 97, spelling+sound rank 71, edit rank 1086, name-only model rank 49; top parts: both_injectable +0.81, trigram_2b +0.76, route_same +0.75
+  methotrexate / methylergonovine [both injectable]: model rank 10, COMBINED rank 30, spelling+sound rank 138, edit rank 88, name-only model rank 17; top parts: trigram_2b +1.37, prefix_cap4 +1.06, both_injectable +0.81
+Caught by the model but by neither published-measure baseline: 6
+  pegasys / pegfilgrastim [both injectable]: model rank 3, COMBINED rank 21, spelling+sound rank 245, edit rank 26, name-only model rank 11; top parts: trigram_2b +1.44, both_injectable +0.81, prefix_cap4 +0.79
+  escitalopram / esomeprazole: model rank 4, COMBINED rank 33, spelling+sound rank 23, edit rank 2494, name-only model rank 5; top parts: trigram_2b +1.19, strength_same +0.84, route_same +0.75
+  jornay pm extended-release / journavx: model rank 4, COMBINED rank 312, spelling+sound rank 672, edit rank 549, name-only model rank 3; top parts: trigram_2b +0.90, strength_same +0.84, route_same +0.75
+  aripiprazole / risperidone [both injectable]: model rank 6, COMBINED rank 47, spelling+sound rank 41, edit rank 59, name-only model rank 204; top parts: epc_same +2.33, strength_same +0.84, both_injectable +0.81
+  padcev / polivy [both injectable]: model rank 9, COMBINED rank 97, spelling+sound rank 71, edit rank 1086, name-only model rank 49; top parts: both_injectable +0.81, trigram_2b +0.76, route_same +0.75
+  methotrexate / methylergonovine [both injectable]: model rank 10, COMBINED rank 30, spelling+sound rank 138, edit rank 88, name-only model rank 17; top parts: trigram_2b +1.37, prefix_cap4 +1.06, both_injectable +0.81
+Caught by a published-measure baseline but not by the model: 1
+  tretinoin / triamcinolone: model rank 13, COMBINED rank 13, spelling+sound rank 8, edit rank 18, name-only model rank 21; top parts: trigram_2b +1.30, aline +0.81, editex_sim +0.67
+MISSED (model rank worse than 10): 7 of 21. All of them, worst first:
+  systane eyedrops / zaditor: model rank 2130, COMBINED rank 2368, spelling+sound rank 2583, edit rank 2623, name-only model rank 2441; top parts: editex_sim +0.20, metaphone_sim +0.07, aline +0.01
+  cyclophosphamide / valdoxan: model rank 1650, COMBINED rank 920, spelling+sound rank 928, edit rank 1610, name-only model rank 1681; top parts: aline +0.36, jaro_winkler +0.07, editex_sim +0.01
+  isoniazid and rifampin / rifater: model rank 782, COMBINED rank 2070, spelling+sound rank 2082, edit rank 1374, name-only model rank 685; top parts: trigram_2b +0.67, bigram_dice +0.12, jaro_winkler +0.08
+  ketorolac / terbutaline [both injectable]: model rank 350, COMBINED rank 1024, spelling+sound rank 864, edit rank 1934, name-only model rank 942; top parts: both_injectable +0.81, route_same +0.75, strength_num_same +0.68
+  oxaliplatin / oxycodone: model rank 330, COMBINED rank 179, spelling+sound rank 234, edit rank 1506, name-only model rank 38; top parts: trigram_2b +0.93, strength_num_same +0.68, prefix_cap4 +0.52
+  armour thyroid / levothyroxine: model rank 30, COMBINED rank 24, spelling+sound rank 26, edit rank 23, name-only model rank 47; top parts: trigram_2b +1.09, route_same +0.75, strength_num_same +0.68
+  tretinoin / triamcinolone: model rank 13, COMBINED rank 13, spelling+sound rank 8, edit rank 18, name-only model rank 21; top parts: trigram_2b +1.30, aline +0.81, editex_sim +0.67
+
+==== T2: unseen wrong-product pairs received 2025+: 199 pairs ====
+CAUGHT (model rank 10 or better): 25 of 199. First 15 by rank:
+  acyclovir / valacyclovir: model rank 1, COMBINED rank 1, spelling+sound rank 1, edit rank 1, name-only model rank 1; top parts: trigram_2b +3.32, epc_same +2.33, suffix +1.20
+  claritin / claritin-d: model rank 1, COMBINED rank 1, spelling+sound rank 1, edit rank 1, name-only model rank 1; top parts: trigram_2b +4.73, aline +1.53, editex_sim +1.36
+  glycine and semaglutide / glycine and tirzepatide: model rank 1, COMBINED rank 1, spelling+sound rank 1, edit rank 1, name-only model rank 1; top parts: trigram_2b +2.83, aline +1.18, prefix_cap4 +1.06
+  infliximab / infliximab-dyyb [both injectable]: model rank 1, COMBINED rank 1, spelling+sound rank 1, edit rank 1, name-only model rank 1; top parts: trigram_2b +4.17, epc_same +2.33, aline +1.24
+  rhopressa / rocklatan: model rank 1, COMBINED rank 82, spelling+sound rank 82, edit rank 742, name-only model rank 58; top parts: epc_same +2.33, strength_same +0.84, route_same +0.75
+  allopurinol / azathioprine [both injectable]: model rank 2, COMBINED rank 20, spelling+sound rank 7, edit rank 238, name-only model rank 28; top parts: strength_same +0.84, both_injectable +0.81, trigram_2b +0.80
+  botox / xeomin [both injectable]: model rank 2, COMBINED rank 1506, spelling+sound rank 1675, edit rank 1214, name-only model rank 1821; top parts: epc_same +2.33, strength_same +0.84, both_injectable +0.81
+  cosentyx / dupixent [both injectable]: model rank 2, COMBINED rank 411, spelling+sound rank 141, edit rank 2296, name-only model rank 283; top parts: strength_same +0.84, both_injectable +0.81, route_same +0.75
+  dovato / tivicay: model rank 2, COMBINED rank 311, spelling+sound rank 117, edit rank 1935, name-only model rank 298; top parts: epc_same +2.33, aline +0.97, strength_same +0.84
+  rituxan / truxima [both injectable]: model rank 2, COMBINED rank 200, spelling+sound rank 26, edit rank 2054, name-only model rank 290; top parts: epc_same +2.33, aline +0.97, strength_same +0.84
+  insulin aspart / insulin aspart and insulin degludec: model rank 3, COMBINED rank 3, spelling+sound rank 19, edit rank 4, name-only model rank 3; top parts: trigram_2b +2.93, prefix_cap4 +1.06, jaro_winkler +0.68
+  anapeine / xylocaine [both injectable]: model rank 4, COMBINED rank 420, spelling+sound rank 660, edit rank 438, name-only model rank 136; top parts: epc_same +2.33, strength_same +0.84, both_injectable +0.81
+  semaglutide / tirzepatide [both injectable]: model rank 4, COMBINED rank 95, spelling+sound rank 100, edit rank 161, name-only model rank 46; top parts: epc_same +2.33, trigram_2b +0.84, both_injectable +0.81
+  wegovy / zepbound [both injectable]: model rank 4, COMBINED rank 311, spelling+sound rank 692, edit rank 203, name-only model rank 559; top parts: epc_same +2.33, both_injectable +0.81, route_same +0.75
+  ganciclovir / valacyclovir: model rank 5, COMBINED rank 4, spelling+sound rank 4, edit rank 4, name-only model rank 4; top parts: trigram_2b +1.69, aline +1.13, editex_sim +0.96
+Caught by the model but by neither published-measure baseline: 16
+  rhopressa / rocklatan: model rank 1, COMBINED rank 82, spelling+sound rank 82, edit rank 742, name-only model rank 58; top parts: epc_same +2.33, strength_same +0.84, route_same +0.75
+  botox / xeomin [both injectable]: model rank 2, COMBINED rank 1506, spelling+sound rank 1675, edit rank 1214, name-only model rank 1821; top parts: epc_same +2.33, strength_same +0.84, both_injectable +0.81
+  cosentyx / dupixent [both injectable]: model rank 2, COMBINED rank 411, spelling+sound rank 141, edit rank 2296, name-only model rank 283; top parts: strength_same +0.84, both_injectable +0.81, route_same +0.75
+  dovato / tivicay: model rank 2, COMBINED rank 311, spelling+sound rank 117, edit rank 1935, name-only model rank 298; top parts: epc_same +2.33, aline +0.97, strength_same +0.84
+  rituxan / truxima [both injectable]: model rank 2, COMBINED rank 200, spelling+sound rank 26, edit rank 2054, name-only model rank 290; top parts: epc_same +2.33, aline +0.97, strength_same +0.84
+  anapeine / xylocaine [both injectable]: model rank 4, COMBINED rank 420, spelling+sound rank 660, edit rank 438, name-only model rank 136; top parts: epc_same +2.33, strength_same +0.84, both_injectable +0.81
+  semaglutide / tirzepatide [both injectable]: model rank 4, COMBINED rank 95, spelling+sound rank 100, edit rank 161, name-only model rank 46; top parts: epc_same +2.33, trigram_2b +0.84, both_injectable +0.81
+  wegovy / zepbound [both injectable]: model rank 4, COMBINED rank 311, spelling+sound rank 692, edit rank 203, name-only model rank 559; top parts: epc_same +2.33, both_injectable +0.81, route_same +0.75
+  humalog kwikpen / insulin glargine [both injectable]: model rank 5, COMBINED rank 286, spelling+sound rank 94, edit rank 3346, name-only model rank 445; top parts: epc_same +2.33, strength_same +0.84, both_injectable +0.81
+  hydrochlorothiazide and valsartan / valsartan: model rank 6, COMBINED rank 276, spelling+sound rank 434, edit rank 105, name-only model rank 45; top parts: epc_same +2.33, trigram_2b +1.70, strength_same +0.84
+  botox / dysport [both injectable]: model rank 7, COMBINED rank 968, spelling+sound rank 670, edit rank 1403, name-only model rank 1039; top parts: epc_same +2.33, both_injectable +0.81, route_same +0.75
+  ozempic / zepbound [both injectable]: model rank 7, COMBINED rank 344, spelling+sound rank 126, edit rank 2116, name-only model rank 277; top parts: epc_same +2.33, both_injectable +0.81, route_same +0.75
+  descovy / dovato: model rank 8, COMBINED rank 93, spelling+sound rank 46, edit rank 1390, name-only model rank 51; top parts: epc_same +2.33, route_same +0.75, trigram_2b +0.70
+  advair diskus / anoro ellipta: model rank 9, COMBINED rank 580, spelling+sound rank 254, edit rank 3615, name-only model rank 209; top parts: epc_same +2.33, route_same +0.75, form_same +0.61
+  micronase / minipress: model rank 9, COMBINED rank 12, spelling+sound rank 18, edit rank 114, name-only model rank 17; top parts: trigram_2b +1.05, strength_same +0.84, route_same +0.75
+Caught by a published-measure baseline but not by the model: 0
+MISSED (model rank worse than 10): 174 of 199. The 15 worst:
+  alprostadil / device: model rank 5120, COMBINED rank 4379, spelling+sound rank 3715, edit rank 4714, name-only model rank 4709; top parts: nothing pushes the score up
+  ebglyss / humira: model rank 5040, COMBINED rank 5090, spelling+sound rank 4659, edit rank 4191, name-only model rank 4942; top parts: nothing pushes the score up
+  acetic acid and sodium acetate / golytely: model rank 5034, COMBINED rank 4880, spelling+sound rank 4714, edit rank 3793, name-only model rank 4947; top parts: nothing pushes the score up
+  beyfortus / flumist quadrivalent: model rank 4588, COMBINED rank 4407, spelling+sound rank 4153, edit rank 3138, name-only model rank 4525; top parts: nothing pushes the score up
+  albuterol and ipratropium / refresh: model rank 4273, COMBINED rank 3881, spelling+sound rank 3986, edit rank 3446, name-only model rank 3977; top parts: nothing pushes the score up
+  gabapentin / novolog: model rank 4202, COMBINED rank 4474, spelling+sound rank 3884, edit rank 4448, name-only model rank 4474; top parts: strength_num_same +0.68
+  poliomyelitis vaccine / tubersol: model rank 4129, COMBINED rank 4518, spelling+sound rank 4462, edit rank 3252, name-only model rank 4476; top parts: bigram_dice +0.01
+  valacyclovir / zirgan: model rank 3969, COMBINED rank 4495, spelling+sound rank 3819, edit rank 4741, name-only model rank 4028; top parts: bigram_dice +0.04
+  infuvite adult multiple vitamins / tpn: model rank 3639, COMBINED rank 3809, spelling+sound rank 4675, edit rank 2544, name-only model rank 4266; top parts: nothing pushes the score up
+  atrovent / boric acid and sodium borate: model rank 3607, COMBINED rank 3921, spelling+sound rank 3601, edit rank 3108, name-only model rank 3649; top parts: nothing pushes the score up
+  1 3 5-trimethoxybenzene and phloroglucinol / atracurium: model rank 3420, COMBINED rank 3260, spelling+sound rank 2986, edit rank 2696, name-only model rank 3241; top parts: bigram_dice +0.02
+  acetaminophen / tramadol: model rank 3290, COMBINED rank 933, spelling+sound rank 1124, edit rank 1020, name-only model rank 1377; top parts: aline +0.25, jaro_winkler +0.09, editex_sim +0.07
+  device / eligard: model rank 2943, COMBINED rank 1677, spelling+sound rank 1323, edit rank 2350, name-only model rank 2196; top parts: jaro_winkler +0.10, trisim +0.05
+  ferinject / iron polymaltose: model rank 2867, COMBINED rank 3016, spelling+sound rank 2410, edit rank 2166, name-only model rank 2872; top parts: metaphone_sim +0.04, jaro_winkler +0.01
+  nirsevimab / recombinant rsv glycoprotein f antigen: model rank 2736, COMBINED rank 2708, spelling+sound rank 2286, edit rank 2500, name-only model rank 2626; top parts: jaro_winkler +0.16
+

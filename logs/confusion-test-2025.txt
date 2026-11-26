@@ -1,0 +1,195 @@
+PickCheck confusion engine: locked test on FAERS reports received on or after 2025-01-01
+run (UTC): 2026-11-26 23:30:37
+model: data/confusion/model.json, trained 2026-11-26T23:19:29Z, lock tag prereg-lock-2025
+universe: 5205 names
+distinct-ingredient pairs in the test period: 36 name-confusion, 271 wrong-product
+
+== T1 PRIMARY: name-confusion pairs received 2025+, unseen (on no expert list, in no pre-2025 FAERS pair table) ==
+pairs: 21
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               66.7% [ 47.6,  85.7]  28.6% [  9.5,  47.6]  47.6% [ 28.6,  66.7]  71.4% [ 52.4,  90.5]  94.8% [ 89.5,  98.8]  0.372 [0.205, 0.553]
+model_name_only     47.6% [ 28.6,  66.7]  19.0% [  4.8,  38.1]  42.9% [ 23.8,  61.9]  57.1% [ 38.1,  76.2]  93.5% [ 87.4,  98.2]  0.299 [0.149, 0.465]
+poca_style          23.8% [  4.8,  42.9]  14.3% [  0.0,  28.6]  19.0% [  4.8,  38.1]  33.3% [ 14.3,  52.4]  90.3% [ 82.5,  96.5]  0.188 [0.059, 0.348]
+kd_combined         38.1% [ 19.0,  57.1]  23.8% [  4.8,  42.9]  38.1% [ 19.0,  57.1]  42.9% [ 23.8,  61.9]  92.1% [ 85.1,  97.8]  0.296 [0.132, 0.479]
+bisim               33.3% [ 14.3,  52.4]  19.0% [  4.8,  38.1]  19.0% [  4.8,  38.1]  47.6% [ 28.6,  66.7]  89.7% [ 81.9,  96.1]  0.220 [0.076, 0.399]
+edit                23.8% [  4.8,  42.9]  14.3% [  0.0,  28.6]  23.8% [  4.8,  42.9]  38.1% [ 19.0,  57.1]  86.4% [ 78.3,  93.8]  0.195 [0.064, 0.353]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10  19.0% [  4.8,  38.1]   mean rank pct   1.3% [ -0.4,   3.5]   MRR 0.072 [0.015, 0.144]
+  vs poca_style       hit@10  42.9% [ 19.0,  66.7]   mean rank pct   4.5% [  1.0,   9.0]   MRR 0.184 [0.070, 0.320]
+  vs kd_combined      hit@10  28.6% [  9.5,  47.6]   mean rank pct   2.6% [ -0.4,   6.4]   MRR 0.075 [0.025, 0.136]
+  vs bisim            hit@10  33.3% [  9.5,  57.1]   mean rank pct   5.0% [  2.0,   8.5]   MRR 0.151 [0.051, 0.278]
+  vs edit             hit@10  42.9% [ 23.8,  61.9]   mean rank pct   8.4% [  3.0,  14.7]   MRR 0.177 [0.077, 0.295]
+
+== T1 subset: both names have product attributes ==
+pairs: 12
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               75.0% [ 50.0, 100.0]  25.0% [  0.0,  50.0]  50.0% [ 25.0,  75.0]  75.0% [ 50.0, 100.0]  98.4% [ 96.5,  99.8]  0.354 [0.155, 0.584]
+model_name_only     41.7% [ 16.7,  66.7]   8.3% [  0.0,  25.0]  41.7% [ 16.7,  66.7]  58.3% [ 33.3,  83.3]  96.8% [ 91.8,  99.6]  0.230 [0.085, 0.409]
+poca_style          16.7% [  0.0,  41.7]   8.3% [  0.0,  25.0]  16.7% [  0.0,  41.7]  16.7% [  0.0,  41.7]  94.7% [ 90.2,  98.2]  0.139 [0.013, 0.339]
+kd_combined         25.0% [  0.0,  50.0]  16.7% [  0.0,  41.7]  25.0% [  0.0,  50.0]  25.0% [  0.0,  50.0]  96.1% [ 91.4,  99.1]  0.225 [0.025, 0.464]
+bisim               33.3% [  8.3,  58.3]  16.7% [  0.0,  41.7]  16.7% [  0.0,  41.7]  41.7% [ 16.7,  66.7]  93.9% [ 88.2,  98.7]  0.194 [0.024, 0.432]
+edit                25.0% [  0.0,  50.0]   8.3% [  0.0,  25.0]  25.0% [  0.0,  50.0]  25.0% [  0.0,  50.0]  85.5% [ 74.6,  95.2]  0.153 [0.016, 0.338]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10  33.3% [  8.3,  58.3]   mean rank pct   1.6% [ -1.0,   5.3]   MRR 0.124 [0.027, 0.236]
+  vs poca_style       hit@10  58.3% [ 33.3,  83.3]   mean rank pct   3.7% [  0.9,   7.2]   MRR 0.216 [0.083, 0.389]
+  vs kd_combined      hit@10  50.0% [ 25.0,  75.0]   mean rank pct   2.2% [ -0.1,   5.6]   MRR 0.130 [0.051, 0.223]
+  vs bisim            hit@10  41.7% [  8.3,  75.0]   mean rank pct   4.5% [  1.0,   8.6]   MRR 0.160 [0.045, 0.318]
+  vs edit             hit@10  50.0% [ 25.0,  75.0]   mean rank pct  12.8% [  4.1,  22.8]   MRR 0.201 [0.084, 0.340]
+
+== T1 subset: both names in the NDC universe ==
+pairs: 11
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               72.7% [ 45.5, 100.0]  27.3% [  0.0,  54.5]  45.5% [ 18.2,  72.7]  72.7% [ 45.5, 100.0]  98.2% [ 96.2,  99.8]  0.364 [0.147, 0.614]
+model_name_only     36.4% [  9.1,  63.6]   9.1% [  0.0,  27.3]  36.4% [  9.1,  63.6]  54.5% [ 27.3,  81.8]  96.5% [ 91.1,  99.6]  0.220 [0.065, 0.424]
+poca_style          18.2% [  0.0,  45.5]   9.1% [  0.0,  27.3]  18.2% [  0.0,  45.5]  18.2% [  0.0,  45.5]  95.8% [ 91.5,  98.7]  0.151 [0.015, 0.368]
+kd_combined         27.3% [  0.0,  54.5]  18.2% [  0.0,  45.5]  27.3% [  0.0,  54.5]  27.3% [  0.0,  54.5]  96.4% [ 91.3,  99.4]  0.245 [0.029, 0.506]
+bisim               36.4% [  9.1,  63.6]  18.2% [  0.0,  45.5]  18.2% [  0.0,  45.5]  45.5% [ 18.2,  72.7]  94.7% [ 88.7,  99.2]  0.212 [0.028, 0.473]
+edit                27.3% [  0.0,  54.5]   9.1% [  0.0,  27.3]  27.3% [  0.0,  54.5]  27.3% [  0.0,  54.5]  85.4% [ 73.5,  95.8]  0.167 [0.020, 0.373]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10  36.4% [  9.1,  63.6]   mean rank pct   1.7% [ -1.2,   5.8]   MRR 0.143 [0.043, 0.261]
+  vs poca_style       hit@10  54.5% [ 27.3,  81.8]   mean rank pct   2.4% [  0.4,   5.2]   MRR 0.213 [0.071, 0.401]
+  vs kd_combined      hit@10  45.5% [ 18.2,  72.7]   mean rank pct   1.8% [ -0.4,   5.4]   MRR 0.119 [0.037, 0.217]
+  vs bisim            hit@10  36.4% [  0.0,  72.7]   mean rank pct   3.5% [  0.4,   7.6]   MRR 0.152 [0.030, 0.324]
+  vs edit             hit@10  45.5% [ 18.2,  72.7]   mean rank pct  12.8% [  3.1,  23.7]   MRR 0.197 [0.071, 0.349]
+
+== T1all: every name-confusion pair received 2025+ (seen or not) ==
+pairs: 36
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               69.4% [ 55.6,  83.3]  22.2% [ 11.1,  36.1]  41.7% [ 25.0,  58.3]  75.0% [ 61.1,  88.9]  96.5% [ 93.2,  99.0]  0.335 [0.220, 0.465]
+model_name_only     41.7% [ 25.0,  58.3]  19.4% [  8.3,  33.3]  36.1% [ 22.2,  52.8]  58.3% [ 41.7,  75.0]  95.5% [ 91.6,  98.6]  0.277 [0.162, 0.405]
+poca_style          27.8% [ 13.9,  41.7]  16.7% [  5.6,  30.6]  25.0% [ 11.1,  38.9]  36.1% [ 22.2,  52.8]  91.2% [ 85.6,  96.0]  0.213 [0.099, 0.341]
+kd_combined         41.7% [ 25.0,  58.3]  22.2% [  8.3,  36.1]  33.3% [ 19.4,  50.0]  47.2% [ 30.6,  63.9]  93.4% [ 88.7,  97.3]  0.280 [0.158, 0.418]
+bisim               33.3% [ 19.4,  50.0]  16.7% [  5.6,  30.6]  19.4% [  8.3,  33.3]  47.2% [ 30.6,  63.9]  90.9% [ 85.6,  95.7]  0.217 [0.107, 0.346]
+edit                25.0% [ 11.1,  38.9]  16.7% [  5.6,  30.6]  25.0% [ 11.1,  38.9]  36.1% [ 22.2,  52.8]  89.2% [ 83.4,  94.4]  0.215 [0.104, 0.343]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10  27.8% [ 13.9,  41.7]   mean rank pct   1.0% [ -0.1,   2.4]   MRR 0.058 [0.004, 0.114]
+  vs poca_style       hit@10  41.7% [ 25.0,  58.3]   mean rank pct   5.3% [  2.1,   9.1]   MRR 0.122 [0.041, 0.216]
+  vs kd_combined      hit@10  27.8% [ 13.9,  41.7]   mean rank pct   3.1% [  0.8,   5.9]   MRR 0.055 [0.003, 0.106]
+  vs bisim            hit@10  36.1% [ 19.4,  52.8]   mean rank pct   5.6% [  2.7,   8.9]   MRR 0.118 [0.052, 0.199]
+  vs edit             hit@10  44.4% [ 27.8,  61.1]   mean rank pct   7.3% [  3.5,  11.8]   MRR 0.120 [0.044, 0.205]
+
+== T1all subset: both names have product attributes ==
+pairs: 27
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               74.1% [ 55.6,  88.9]  18.5% [  3.7,  33.3]  40.7% [ 22.2,  59.3]  77.8% [ 63.0,  92.6]  98.7% [ 97.6,  99.6]  0.315 [0.193, 0.454]
+model_name_only     37.0% [ 18.5,  55.6]  14.8% [  3.7,  29.6]  33.3% [ 14.8,  51.9]  59.3% [ 40.7,  77.8]  97.7% [ 95.1,  99.3]  0.239 [0.119, 0.378]
+poca_style          25.9% [ 11.1,  44.4]  14.8% [  3.7,  29.6]  25.9% [ 11.1,  44.4]  29.6% [ 14.8,  48.1]  93.5% [ 88.5,  97.4]  0.200 [0.078, 0.341]
+kd_combined         37.0% [ 18.5,  55.6]  18.5% [  3.7,  33.3]  25.9% [ 11.1,  44.4]  40.7% [ 22.2,  59.3]  95.5% [ 91.8,  98.5]  0.243 [0.113, 0.394]
+bisim               33.3% [ 14.8,  51.9]  14.8% [  3.7,  29.6]  18.5% [  3.7,  33.3]  44.4% [ 25.9,  63.0]  93.1% [ 88.4,  97.2]  0.204 [0.079, 0.347]
+edit                25.9% [ 11.1,  40.7]  14.8% [  3.7,  29.6]  25.9% [ 11.1,  40.7]  29.6% [ 14.8,  48.1]  89.7% [ 83.3,  95.3]  0.204 [0.082, 0.346]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10  37.0% [ 18.5,  55.6]   mean rank pct   1.0% [ -0.3,   2.8]   MRR 0.077 [0.005, 0.149]
+  vs poca_style       hit@10  48.1% [ 29.6,  66.7]   mean rank pct   5.2% [  1.9,   9.4]   MRR 0.116 [0.026, 0.214]
+  vs kd_combined      hit@10  37.0% [ 18.5,  55.6]   mean rank pct   3.1% [  0.9,   6.0]   MRR 0.073 [0.004, 0.137]
+  vs bisim            hit@10  40.7% [ 18.5,  63.0]   mean rank pct   5.5% [  2.2,   9.6]   MRR 0.111 [0.045, 0.191]
+  vs edit             hit@10  48.1% [ 29.6,  66.7]   mean rank pct   8.9% [  4.1,  14.7]   MRR 0.112 [0.026, 0.199]
+
+== T1all subset: both names in the NDC universe ==
+pairs: 25
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               72.0% [ 52.0,  88.0]  20.0% [  4.0,  36.0]  40.0% [ 20.0,  60.0]  76.0% [ 60.0,  92.0]  98.6% [ 97.4,  99.5]  0.325 [0.193, 0.473]
+model_name_only     36.0% [ 16.0,  56.0]  16.0% [  4.0,  32.0]  32.0% [ 16.0,  52.0]  56.0% [ 36.0,  76.0]  97.5% [ 94.8,  99.2]  0.242 [0.112, 0.388]
+poca_style          24.0% [  8.0,  40.0]  16.0% [  4.0,  32.0]  24.0% [  8.0,  40.0]  28.0% [ 12.0,  48.0]  93.7% [ 88.3,  97.8]  0.208 [0.075, 0.356]
+kd_combined         36.0% [ 16.0,  56.0]  20.0% [  4.0,  36.0]  28.0% [ 12.0,  48.0]  40.0% [ 20.0,  60.0]  95.5% [ 91.6,  98.6]  0.255 [0.113, 0.413]
+bisim               32.0% [ 16.0,  52.0]  16.0% [  4.0,  32.0]  20.0% [  4.0,  36.0]  44.0% [ 24.0,  64.0]  93.2% [ 88.2,  97.5]  0.215 [0.080, 0.368]
+edit                24.0% [  8.0,  40.0]  16.0% [  4.0,  32.0]  24.0% [  8.0,  40.0]  28.0% [ 12.0,  48.0]  89.4% [ 82.7,  95.5]  0.204 [0.072, 0.352]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10  36.0% [ 16.0,  56.0]   mean rank pct   1.1% [ -0.4,   3.1]   MRR 0.083 [0.007, 0.162]
+  vs poca_style       hit@10  48.0% [ 28.0,  68.0]   mean rank pct   4.9% [  1.5,   9.5]   MRR 0.117 [0.021, 0.224]
+  vs kd_combined      hit@10  36.0% [ 20.0,  56.0]   mean rank pct   3.1% [  0.7,   6.2]   MRR 0.070 [-0.003, 0.137]
+  vs bisim            hit@10  40.0% [ 16.0,  60.0]   mean rank pct   5.4% [  1.9,   9.6]   MRR 0.109 [0.040, 0.198]
+  vs edit             hit@10  48.0% [ 28.0,  68.0]   mean rank pct   9.2% [  3.8,  15.2]   MRR 0.121 [0.034, 0.214]
+
+== T2 SECONDARY: wrong-product pairs received 2025+, unseen, not already a name-confusion pair ==
+pairs: 199
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               12.6% [  8.0,  17.1]   2.5% [  0.5,   5.0]   8.0% [  4.5,  12.1]  15.6% [ 10.6,  20.6]  80.0% [ 76.5,  83.2]  0.058 [0.035, 0.084]
+model_name_only      3.5% [  1.0,   6.5]   2.0% [  0.5,   4.0]   3.0% [  1.0,   5.5]   4.5% [  2.0,   7.5]  63.1% [ 58.9,  67.2]  0.027 [0.010, 0.049]
+poca_style           3.5% [  1.0,   6.0]   2.0% [  0.5,   4.0]   2.5% [  0.5,   5.0]   5.0% [  2.0,   8.0]  61.6% [ 57.7,  65.6]  0.026 [0.009, 0.047]
+kd_combined          4.0% [  1.5,   7.0]   2.0% [  0.5,   4.0]   3.0% [  1.0,   5.5]   5.0% [  2.0,   8.0]  61.8% [ 57.6,  66.0]  0.027 [0.009, 0.048]
+bisim                4.0% [  1.5,   7.0]   2.0% [  0.5,   4.0]   2.5% [  0.5,   5.0]   5.0% [  2.0,   8.0]  62.1% [ 58.0,  66.3]  0.027 [0.009, 0.048]
+edit                 3.5% [  1.0,   6.5]   2.0% [  0.5,   4.0]   3.5% [  1.0,   6.5]   4.0% [  1.5,   7.0]  58.6% [ 54.4,  62.9]  0.026 [0.009, 0.048]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10   9.0% [  5.5,  13.1]   mean rank pct  16.9% [ 13.6,  20.3]   MRR 0.031 [0.017, 0.047]
+  vs poca_style       hit@10   9.0% [  5.5,  13.1]   mean rank pct  18.4% [ 15.0,  21.9]   MRR 0.032 [0.019, 0.049]
+  vs kd_combined      hit@10   8.5% [  5.0,  12.6]   mean rank pct  18.2% [ 14.8,  21.7]   MRR 0.031 [0.018, 0.048]
+  vs bisim            hit@10   8.5% [  5.0,  12.6]   mean rank pct  17.9% [ 14.1,  21.7]   MRR 0.031 [0.018, 0.048]
+  vs edit             hit@10   9.0% [  5.5,  13.1]   mean rank pct  21.4% [ 17.4,  25.3]   MRR 0.032 [0.018, 0.048]
+
+== T2 subset: both names have product attributes ==
+pairs: 162
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               13.0% [  8.0,  18.5]   1.9% [  0.0,   4.3]   8.0% [  4.3,  12.3]  16.7% [ 11.1,  22.8]  86.1% [ 83.2,  88.6]  0.055 [0.033, 0.083]
+model_name_only      1.9% [  0.0,   4.3]   1.2% [  0.0,   3.1]   1.9% [  0.0,   4.3]   3.1% [  0.6,   6.2]  65.3% [ 60.8,  69.7]  0.018 [0.004, 0.037]
+poca_style           2.5% [  0.6,   4.9]   1.2% [  0.0,   3.1]   1.9% [  0.0,   4.3]   3.7% [  1.2,   6.8]  64.1% [ 59.7,  68.3]  0.018 [0.004, 0.038]
+kd_combined          2.5% [  0.6,   4.9]   1.2% [  0.0,   3.1]   1.9% [  0.0,   4.3]   3.7% [  1.2,   6.8]  64.4% [ 59.9,  68.8]  0.018 [0.004, 0.037]
+bisim                2.5% [  0.6,   4.9]   1.2% [  0.0,   3.1]   1.9% [  0.0,   4.3]   3.7% [  1.2,   6.8]  64.2% [ 59.7,  68.6]  0.018 [0.004, 0.038]
+edit                 1.9% [  0.0,   4.3]   1.2% [  0.0,   3.1]   1.9% [  0.0,   4.3]   2.5% [  0.6,   4.9]  60.1% [ 55.5,  64.8]  0.017 [0.003, 0.036]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10  11.1% [  6.8,  16.0]   mean rank pct  20.7% [ 17.1,  24.6]   MRR 0.038 [0.021, 0.058]
+  vs poca_style       hit@10  10.5% [  6.2,  15.4]   mean rank pct  22.0% [ 18.3,  25.8]   MRR 0.038 [0.022, 0.057]
+  vs kd_combined      hit@10  10.5% [  6.2,  15.4]   mean rank pct  21.6% [ 17.8,  25.6]   MRR 0.038 [0.022, 0.058]
+  vs bisim            hit@10  10.5% [  6.2,  15.4]   mean rank pct  21.9% [ 17.8,  26.0]   MRR 0.037 [0.021, 0.057]
+  vs edit             hit@10  11.1% [  6.8,  16.0]   mean rank pct  25.9% [ 21.5,  30.3]   MRR 0.039 [0.022, 0.060]
+
+== T2 subset: both names in the NDC universe ==
+pairs: 143
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               11.9% [  7.0,  17.5]   2.1% [  0.0,   4.9]   7.7% [  3.5,  12.6]  16.1% [ 10.5,  22.4]  85.3% [ 82.2,  88.2]  0.057 [0.032, 0.088]
+model_name_only      2.1% [  0.0,   4.9]   1.4% [  0.0,   3.5]   2.1% [  0.0,   4.9]   2.8% [  0.7,   5.6]  66.2% [ 61.4,  70.8]  0.019 [0.004, 0.041]
+poca_style           2.8% [  0.7,   5.6]   1.4% [  0.0,   3.5]   2.1% [  0.0,   4.9]   3.5% [  0.7,   7.0]  64.8% [ 60.3,  69.2]  0.020 [0.004, 0.041]
+kd_combined          2.8% [  0.7,   5.6]   1.4% [  0.0,   3.5]   2.1% [  0.0,   4.9]   3.5% [  0.7,   7.0]  64.9% [ 60.0,  69.7]  0.019 [0.003, 0.041]
+bisim                2.1% [  0.0,   4.9]   1.4% [  0.0,   3.5]   2.1% [  0.0,   4.9]   3.5% [  0.7,   7.0]  64.5% [ 59.7,  69.2]  0.020 [0.004, 0.041]
+edit                 2.1% [  0.0,   4.9]   1.4% [  0.0,   3.5]   2.1% [  0.0,   4.9]   2.8% [  0.7,   5.6]  60.6% [ 55.6,  65.6]  0.019 [0.003, 0.040]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10   9.8% [  4.9,  14.7]   mean rank pct  19.2% [ 15.4,  23.2]   MRR 0.038 [0.020, 0.061]
+  vs poca_style       hit@10   9.1% [  4.9,  14.0]   mean rank pct  20.6% [ 16.8,  24.6]   MRR 0.038 [0.020, 0.060]
+  vs kd_combined      hit@10   9.1% [  4.9,  14.0]   mean rank pct  20.4% [ 16.5,  24.5]   MRR 0.038 [0.020, 0.061]
+  vs bisim            hit@10   9.8% [  4.9,  14.7]   mean rank pct  20.8% [ 16.7,  25.2]   MRR 0.037 [0.020, 0.060]
+  vs edit             hit@10   9.8% [  4.9,  14.7]   mean rank pct  24.7% [ 20.4,  29.2]   MRR 0.039 [0.020, 0.062]
+
+== H2 set: unseen pairs (T1 and T2) with product attributes for both names ==
+pairs: 174
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               17.2% [ 11.5,  23.0]   3.4% [  1.1,   6.3]  10.9% [  6.3,  15.5]  20.7% [ 14.9,  27.0]  86.9% [ 84.2,  89.4]  0.076 [0.049, 0.109]
+model_name_only      4.6% [  1.7,   8.0]   1.7% [  0.0,   4.0]   4.6% [  1.7,   8.0]   6.9% [  3.4,  10.9]  67.5% [ 63.2,  71.8]  0.032 [0.014, 0.056]
+poca_style           3.4% [  1.1,   6.3]   1.7% [  0.0,   4.0]   2.9% [  0.6,   5.7]   4.6% [  1.7,   8.0]  66.2% [ 62.0,  70.4]  0.026 [0.009, 0.049]
+kd_combined          4.0% [  1.1,   7.5]   2.3% [  0.6,   4.6]   3.4% [  1.1,   6.3]   5.2% [  2.3,   8.6]  66.6% [ 62.3,  70.9]  0.032 [0.012, 0.057]
+bisim                4.6% [  1.7,   8.0]   2.3% [  0.6,   4.6]   2.9% [  0.6,   5.7]   6.3% [  2.9,  10.3]  66.2% [ 61.8,  70.5]  0.031 [0.011, 0.056]
+edit                 3.4% [  1.1,   6.3]   1.7% [  0.0,   4.0]   3.4% [  1.1,   6.3]   4.0% [  1.1,   7.5]  61.9% [ 57.5,  66.3]  0.026 [0.009, 0.049]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10  12.6% [  8.0,  17.8]   mean rank pct  19.4% [ 15.9,  23.0]   MRR 0.044 [0.026, 0.064]
+  vs poca_style       hit@10  13.8% [  8.6,  19.0]   mean rank pct  20.7% [ 17.2,  24.3]   MRR 0.050 [0.031, 0.073]
+  vs kd_combined      hit@10  13.2% [  8.0,  18.4]   mean rank pct  20.3% [ 16.8,  24.0]   MRR 0.044 [0.027, 0.064]
+  vs bisim            hit@10  12.6% [  7.5,  17.8]   mean rank pct  20.7% [ 16.9,  24.7]   MRR 0.046 [0.027, 0.068]
+  vs edit             hit@10  13.8% [  8.6,  19.0]   mean rank pct  25.0% [ 21.0,  29.0]   MRR 0.050 [0.031, 0.072]
+
+== H4 set: unseen pairs (T1 and T2) where both drugs are injectable ==
+pairs: 79
+scorer                            hit@10                 hit@1                 hit@5                hit@20         mean rank pct                   MRR
+model               20.3% [ 11.4,  29.1]   1.3% [  0.0,   3.8]  12.7% [  6.3,  20.3]  24.1% [ 15.2,  34.2]  91.1% [ 88.7,  93.2]  0.072 [0.040, 0.111]
+model_name_only      1.3% [  0.0,   3.8]   1.3% [  0.0,   3.8]   1.3% [  0.0,   3.8]   3.8% [  0.0,   8.9]  63.4% [ 56.9,  69.7]  0.017 [0.003, 0.044]
+poca_style           2.5% [  0.0,   6.3]   1.3% [  0.0,   3.8]   1.3% [  0.0,   3.8]   2.5% [  0.0,   6.3]  63.2% [ 56.8,  69.3]  0.017 [0.002, 0.045]
+kd_combined          1.3% [  0.0,   3.8]   1.3% [  0.0,   3.8]   1.3% [  0.0,   3.8]   2.5% [  0.0,   6.3]  63.5% [ 56.9,  69.8]  0.016 [0.002, 0.043]
+bisim                1.3% [  0.0,   3.8]   1.3% [  0.0,   3.8]   1.3% [  0.0,   3.8]   2.5% [  0.0,   6.3]  63.2% [ 56.5,  69.4]  0.016 [0.002, 0.043]
+edit                 1.3% [  0.0,   3.8]   1.3% [  0.0,   3.8]   1.3% [  0.0,   3.8]   1.3% [  0.0,   3.8]  60.2% [ 53.4,  66.6]  0.015 [0.002, 0.041]
+paired differences, model minus other (95% bootstrap CI):
+  vs model_name_only  hit@10  19.0% [ 11.4,  27.8]   mean rank pct  27.6% [ 22.7,  33.0]   MRR 0.055 [0.031, 0.083]
+  vs poca_style       hit@10  17.7% [ 10.1,  26.6]   mean rank pct  27.9% [ 22.9,  33.1]   MRR 0.055 [0.032, 0.081]
+  vs kd_combined      hit@10  19.0% [ 11.4,  27.8]   mean rank pct  27.6% [ 22.5,  33.0]   MRR 0.056 [0.032, 0.084]
+  vs bisim            hit@10  19.0% [ 11.4,  27.8]   mean rank pct  27.9% [ 22.7,  33.6]   MRR 0.056 [0.032, 0.083]
+  vs edit             hit@10  19.0% [ 11.4,  27.8]   mean rank pct  30.8% [ 25.1,  36.9]   MRR 0.057 [0.032, 0.086]
+
+== VERDICTS (rules fixed in docs/PREREG.md before the data was downloaded) ==
+H1: FAIL  (n = 21)  Unseen name-confusion pairs (T1): model mean rank percentile beats both published-measure baselines
+      mean rank percentile, model minus baseline, points: vs poca_style: +4.5 [+1.0, +9.0]; vs kd_combined: +2.6 [-0.4, +6.4]
+H1b: PASS  (n = 21)  Unseen name-confusion pairs (T1): model hit@10 beats both published-measure baselines
+      hit@10, model minus baseline, points: vs poca_style: +42.9 [+19.0, +66.7]; vs kd_combined: +28.6 [+9.5, +47.6]
+H2: PASS  (n = 174)  Unseen pairs (T1 and T2) with product attributes for both names: full model beats the name-only model
+      mean rank percentile, full minus name-only, points: vs model_name_only: +19.4 [+15.9, +23.0]
+H3: PASS  (n = 28)  More than half of the new 2025+ name-confusion pairs are on no expert list
+      share on no expert list: 92.9% [82.1, 100.0]
+H4: PASS  (n = 79)  Unseen pairs (T1 and T2) where both drugs are injectable: model mean rank percentile beats both baselines
+      mean rank percentile, model minus baseline, points: vs poca_style: +27.9 [+22.9, +33.1]; vs kd_combined: +27.6 [+22.5, +33.0]
+H5: PASS  (n = 199)  Unseen wrong-product pairs (T2): model beats both baselines on mean rank percentile and on hit@10
+      mean rank percentile: vs poca_style: +18.4 [+15.0, +21.9]; vs kd_combined: +18.2 [+14.8, +21.7] | hit@10: vs poca_style: +9.0 [+5.5, +13.1]; vs kd_combined: +8.5 [+5.0, +12.6]
