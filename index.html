@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A second check at the hospital medicine cabinet. Stops a wrong-drug pick before the drawer opens." />
+    <meta name="description" content="A guard for the override at the hospital medicine cabinet. It stops a wrong-drug pick before the drawer opens." />
     <meta name="theme-color" content="#0FA58F" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>PickCheck</title>
@@ -14,23 +14,31 @@
         <img class="brand-mark" src="/favicon.svg" alt="" width="32" height="32" />
         <span class="brand-name">PickCheck</span>
       </div>
-      <div class="mode" role="radiogroup" aria-label="Cabinet mode">
-        <button type="button" class="mode-btn" role="radio" data-mode="today" aria-checked="true">Today</button>
-        <button type="button" class="mode-btn" role="radio" data-mode="pickcheck" aria-checked="false">With PickCheck</button>
-        <span class="mode-thumb" aria-hidden="true"></span>
+      <div class="top-right">
+        <div class="mode" id="system" role="radiogroup" aria-label="Cabinet software">
+          <button type="button" class="mode-btn" role="radio" data-system="today" aria-checked="true">Today</button>
+          <button type="button" class="mode-btn" role="radio" data-system="pickcheck" aria-checked="false">With PickCheck</button>
+          <span class="mode-thumb" aria-hidden="true"></span>
+        </div>
+        <button type="button" class="log-btn" id="log-open" aria-label="Open the log">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3" /></svg>
+          <span>Log</span><span class="log-count" id="log-count">0</span>
+        </button>
       </div>
     </header>
 
     <main class="screen">
       <section class="col-left">
-        <article class="card order" aria-label="Order">
+        <article class="card order" aria-label="Patient and orders">
           <div class="order-top">
-            <span class="eyebrow">Order</span>
-            <span class="patient">Room 12 · Age 75</span>
+            <span class="eyebrow">Patient</span>
+            <span class="pill pill-quiet" id="synthetic" hidden>Synthetic</span>
           </div>
-          <h1 class="order-drug">midazolam <span class="brand-hint">(Versed)</span></h1>
-          <p class="order-dose">2 mg IV</p>
-          <p class="order-why">For anxiety before a scan</p>
+          <h1 class="order-drug" id="patient-name"></h1>
+          <p class="patient" id="patient-line"></p>
+          <p class="order-why" id="patient-why"></p>
+          <ul class="orders" id="orders" aria-label="Orders"></ul>
+          <button type="button" class="link-btn" id="patient-open">Change patient</button>
         </article>
 
         <section class="pull" id="pull" aria-live="polite">
@@ -46,43 +54,70 @@
             <div class="drawer d2"></div>
             <div class="drawer d3 target" id="drawer">
               <div class="tray"><span class="vial"></span><span class="tray-label" id="tray-label"></span></div>
-              <div class="drawer-front"><span class="handle"></span></div>
+              <div class="drawer-front"><span class="handle"></span><span class="lock" id="lock" hidden></span></div>
             </div>
             <div class="drawer d4"></div>
           </div>
         </section>
       </section>
 
-      <section class="card picker" aria-label="Cabinet search">
+      <section class="card picker" aria-label="Cabinet">
+        <div class="picker-top">
+          <div class="tabs" id="tabs" role="tablist" aria-label="Cabinet mode">
+            <button type="button" class="tab" role="tab" data-mode="profile" aria-selected="true">Profile</button>
+            <button type="button" class="tab" role="tab" data-mode="override" aria-selected="false">Override</button>
+          </div>
+          <span class="tab-note" id="tab-note"></span>
+          <button type="button" class="scan-btn" id="scan-open" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 9v6M11 9v6M14 9v6M16.5 9v6" /></svg>
+            Scan
+          </button>
+        </div>
         <div class="caption" id="caption" hidden></div>
-        <label class="search">
+        <label class="search" id="search">
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Search drug" aria-label="Search drug" />
           <span class="fake-caret" id="caret" hidden></span>
         </label>
-        <div class="results" id="results"></div>
-        <div class="stop" id="stop" hidden role="alertdialog" aria-labelledby="stop-title">
-          <div class="stop-head">
-            <span class="stop-sign" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.2 2h7.6L22 8.2v7.6L15.8 22H8.2L2 15.8V8.2z" /><path class="bar" d="M7 12h10" /></svg></span>
-            <div>
-              <h2 id="stop-title">Stop</h2>
-              <p class="stop-sub" id="stop-sub"></p>
-            </div>
-          </div>
-          <ul class="reasons" id="reasons"></ul>
-          <div class="stop-actions">
-            <button type="button" class="btn btn-safe" id="pull-instead">Pull midazolam instead</button>
-            <button type="button" class="btn btn-quiet" id="override-open">Override</button>
-          </div>
-          <form class="override" id="override" hidden>
-            <input id="ov-reason" type="text" placeholder="Reason" aria-label="Override reason" autocomplete="off" />
-            <input id="ov-initials" type="text" placeholder="2nd initials" aria-label="Second person's initials" maxlength="3" autocomplete="off" />
-            <button type="submit" class="btn btn-danger" id="ov-submit" disabled>Override</button>
-            <p class="ov-error" id="ov-error" hidden></p>
-          </form>
-        </div>
+        <div class="body" id="body"></div>
       </section>
     </main>
+
+    <aside class="sheet" id="log" hidden aria-label="Log">
+      <div class="sheet-head">
+        <h2>Log</h2>
+        <button type="button" class="icon-btn" id="log-close" aria-label="Close the log">×</button>
+      </div>
+      <p class="sheet-sub">Every search, stop, override and scan. Saved as FHIR AuditEvent.</p>
+      <ol class="log-list" id="log-list"></ol>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-quiet" id="log-json">Save JSON</button>
+        <button type="button" class="btn btn-quiet" id="log-csv">Save CSV</button>
+      </div>
+    </aside>
+
+    <div class="modal" id="patients" hidden role="dialog" aria-modal="true" aria-labelledby="patients-title">
+      <div class="modal-card">
+        <div class="sheet-head">
+          <h2 id="patients-title">Choose a patient</h2>
+          <button type="button" class="icon-btn" id="patients-close" aria-label="Close">×</button>
+        </div>
+        <p class="sheet-sub">These patients are made up. Orders are read as HL7 FHIR.</p>
+        <div class="patient-list" id="patient-list"></div>
+        <details class="fhir" id="fhir">
+          <summary>Load your own FHIR Bundle</summary>
+          <div class="fhir-row">
+            <input id="fhir-url" type="url" placeholder="https://server/fhir/..." aria-label="FHIR server address" autocomplete="off" />
+            <button type="button" class="btn btn-quiet" id="fhir-load">Load</button>
+          </div>
+          <textarea id="fhir-text" rows="4" placeholder="Or paste a Bundle as JSON" aria-label="FHIR Bundle as JSON" spellcheck="false"></textarea>
+          <button type="button" class="btn btn-quiet" id="fhir-read">Read pasted JSON</button>
+          <p class="fhir-note">Use test data only. Nothing you load leaves this page.</p>
+          <ul class="fhir-errors" id="fhir-errors" hidden></ul>
+        </details>
+      </div>
+    </div>
+    <div class="scrim" id="scrim" hidden></div>
 
     <div class="demo-cursor" id="cursor" hidden aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M4 2.5 19.5 13l-7 1.2 4 7.3-2.6 1.4-4-7.4L4.8 20z" /></svg>
