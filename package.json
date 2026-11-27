@@ -1,9 +1,9 @@
 {
   "name": "pickcheck",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "A second check at the hospital medicine cabinet. Stops a wrong-drug pick before the drawer opens.",
+  "description": "A guard for the override at the hospital medicine cabinet. Stops a wrong-drug pick before the drawer opens.",
   "license": "MIT",
   "author": "Kushagra Chaudhary",
   "scripts": {
@@ -13,7 +13,17 @@
     "test": "vitest run",
     "data": "tsx scripts/build-data.mjs",
     "gap": "tsx scripts/gap.ts",
-    "eval": "tsx scripts/eval.ts"
+    "eval": "tsx scripts/eval.ts",
+    "typecheck": "tsc --noEmit",
+    "data:legacy": "tsx scripts/build-legacy-brands.mjs",
+    "data:rxnorm": "tsx scripts/build-rxnorm.mjs",
+    "data:fhir": "node scripts/build-fhir.mjs",
+    "sheet": "tsx scripts/build-test-sheet.ts",
+    "eval:brand": "tsx scripts/eval-guard.ts brand",
+    "eval:intent": "tsx scripts/eval-guard.ts intent",
+    "eval:barcode": "tsx scripts/eval-guard.ts barcode",
+    "eval:dose": "tsx scripts/eval-guard.ts dose",
+    "eval:guard": "tsx scripts/eval-guard.ts all"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
@@ -21,5 +31,9 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "bwip-js": "^4.11.4",
+    "zxing-wasm": "^3.1.8"
   }
 }
