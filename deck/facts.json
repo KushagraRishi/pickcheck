@@ -1,0 +1,20 @@
+{
+  "_source": "code/docs/CONFUSION-RESULTS.md, code/logs/brand.txt, code/logs/confusion-test-2025.txt, research/sources.md, script",
+  "fdaReportsPerYear": "100,000+",
+  "ismpLetters": "5 letters",
+  "brandMissed": "2,402",
+  "brandTotal": "2,815",
+  "gapTotal": 28,
+  "gapNoList": 26,
+  "gapOnList": 2,
+  "gapYears": "2025 and 2026",
+  "hit10Model": 14,
+  "hit10Baseline": 8,
+  "hitPairs": 21,
+  "checksPassed": 5,
+  "checksTotal": 6,
+  "commit": "7483524",
+  "patientAge": 75,
+  "deathDate": "December 27, 2017",
+  "caseYear": "DECEMBER 2017"
+}
