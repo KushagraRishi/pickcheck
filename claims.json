@@ -1,0 +1,2338 @@
+{
+ "topics": [
+  {
+   "id": "case",
+   "title": "The case",
+   "intro": "Facts about the 2017 Vanderbilt case. We did not measure these. Each has its source, date and a short quote."
+  },
+  {
+   "id": "scale",
+   "title": "The scale",
+   "intro": "How common the problem is. Not measured by us except the FAERS count, which is our own query of public data."
+  },
+  {
+   "id": "gap",
+   "title": "The gap: what a search on the first letters misses",
+   "intro": "`logs/brand.txt`. These describe a cabinet that searches the first letters of the generic name only, as the Vanderbilt cabinet was set up. They are measurements on FDA data, not tests that could fail."
+  },
+  {
+   "id": "model",
+   "title": "The model test",
+   "intro": "The name mix-up model and its locked test (`docs/PREREG.md`, `docs/CONFUSION-RESULTS.md`, `logs/confusion-test-2025.txt`). The plan was locked in git before the 2025 and 2026 reports were downloaded. **H1, the main test, failed.** In plain words: on 21 real mix-ups the model had never seen, the model's lead over the stronger published-style measure in average rank was not clearly more than chance. Five other checks passed. All six could have failed."
+  },
+  {
+   "id": "guard",
+   "title": "The guard: intent and ranking",
+   "intro": "`logs/intent.txt`. Eight made-up patients. Part of PickCheck's score is true by design, because the test assumes the nurse wants a drug that is on the orders. The log says so too."
+  },
+  {
+   "id": "scan",
+   "title": "The barcode scan",
+   "intro": "`logs/barcode.txt`. The barcodes are clean images we drew ourselves. No camera on a real vial was tested."
+  },
+  {
+   "id": "dose",
+   "title": "The dose check",
+   "intro": "`logs/dose.txt`. Real strength rows from the FDA directory. Doses built from a product's own strength pass or flag by design."
+  },
+  {
+   "id": "audit",
+   "title": "The cabinet audit",
+   "intro": "Numbers from the cabinet audit (`logs/formulary.txt`, `logs/threshold.txt`)."
+  },
+  {
+   "id": "engineering",
+   "title": "Engineering",
+   "intro": "Sizes of the data and the test suites. The test counts come from a real run of the suites."
+  }
+ ],
+ "claims": [
+  {
+   "id": "case-death-date",
+   "topic": "case",
+   "text": "The patient died on December 27, 2017.",
+   "value": "December 27, 2017",
+   "nature": "external",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "external",
+    "url": "https://kffhealthnews.org/courts/radonda-vaught-fatal-drug-error-vanderbilt-hospital-responsibility/",
+    "publisher": "KFF Health News",
+    "date": "2022-03-24",
+    "quote": "died on Dec. 27, 2017",
+    "checked": "2026-11-27"
+   }
+  },
+  {
+   "id": "case-age",
+   "topic": "case",
+   "text": "The patient was 75 years old.",
+   "value": 75,
+   "nature": "external",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "external",
+    "url": "https://kffhealthnews.org/courts/radonda-vaught-fatal-drug-error-vanderbilt-hospital-responsibility/",
+    "publisher": "KFF Health News",
+    "date": "2022-03-24",
+    "quote": "a 75-year-old Vanderbilt patient",
+    "checked": "2026-11-27"
+   }
+  },
+  {
+   "id": "case-typed-letters",
+   "topic": "case",
+   "text": "The nurse typed two letters, \"VE\", in the override search.",
+   "value": 2,
+   "nature": "external",
+   "check": {
+    "kind": "external",
+    "url": "https://home.ecri.org/blogs/ismp-news/ismp-calls-for-a-system-based-response-to-errors-not-criminal-prosecution",
+    "publisher": "ISMP via ECRI",
+    "date": "2019-02-13",
+    "quote": "she enabled the override function, entered \"VE\" into the search field, and erroneously selected vecuronium",
+    "checked": "2026-11-27"
+   }
+  },
+  {
+   "id": "case-ismp-five-letters",
+   "topic": "case",
+   "text": "Since 2019, ISMP has recommended entering at least the first five letters of a drug name.",
+   "value": 5,
+   "nature": "external",
+   "check": {
+    "kind": "external",
+    "url": "https://home.ecri.org/blogs/ismp-alerts-and-articles-library/call-to-action-standardization-and-smarter-logic-needed-to-prevent-drug-name-selection-errors",
+    "publisher": "ISMP Medication Safety Alert, Acute Care 2024;29(11), via ECRI",
+    "date": "2024",
+    "quote": "Since 2019, ISMP has recommended entering, at a minimum, the first five letter characters of a drug name.",
+    "checked": "2026-11-27"
+   }
+  },
+  {
+   "id": "case-not-on-profile",
+   "topic": "case",
+   "text": "ISMP says the nurse could not find Versed on the patient's profile. No source we read says why, or whether a pharmacist had checked the order.",
+   "value": "not stated",
+   "nature": "external",
+   "note": "This is a claim about what the sources do not say. See docs/FACT-CHECK.md.",
+   "check": {
+    "kind": "external",
+    "url": "https://home.ecri.org/blogs/ismp-news/ismp-calls-for-a-system-based-response-to-errors-not-criminal-prosecution",
+    "publisher": "ISMP via ECRI",
+    "date": "2019-02-13",
+    "quote": "Unable to find Versed on the patient's profile in an automated dispensing cabinet (ADC)",
+    "checked": "2026-11-27"
+   }
+  },
+  {
+   "id": "scale-faers-2025",
+   "topic": "scale",
+   "text": "In 2025, FDA's adverse event database received reports of a wrong product given or product name confusion.",
+   "value": "749",
+   "nature": "measurement",
+   "note": "Our own query of openFDA (`docs/faers/faers_counts.py`, output in `docs/faers/faers_counts.txt`), run 2026-11-26. Voluntary reports, not confirmed errors. All settings, not only cabinets.",
+   "docs": [
+    "docs/FACT-CHECK.md",
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "docs/faers/faers_counts.txt",
+    "pattern": "=== WRONG PRODUCT ADMINISTERED OR PRODUCT NAME CONFUSION \\(de-duplicated\\) ===[\\s\\S]*?2025: sum of daily counts = (\\d+) \\| range total = \\1",
+    "group": 1
+   }
+  },
+  {
+   "id": "scale-fda-100k",
+   "topic": "scale",
+   "text": "FDA has said it receives more than 100,000 reports each year of suspected medication errors.",
+   "value": "100,000",
+   "nature": "external",
+   "note": "The live FDA page returns 404. Copies found again on 2026-11-27; the Wayback page could not be opened that day.",
+   "docs": [
+    "docs/FACT-CHECK.md"
+   ],
+   "check": {
+    "kind": "external",
+    "url": "https://web.archive.org/web/20240311060318/https://www.fda.gov/drugs/information-consumers-and-patients-drugs/working-reduce-medication-errors",
+    "publisher": "FDA, Working to Reduce Medication Errors",
+    "date": "content current as of 2019-08-23",
+    "quote": "receives more than 100,000 U.S. reports each year associated with a suspected medication error",
+    "checked": "2026-11-26"
+   }
+  },
+  {
+   "id": "gap-brands",
+   "topic": "gap",
+   "text": "Brand names from the FDA data used in the brand search report.",
+   "value": "2766",
+   "nature": "count",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/brand.txt",
+    "pattern": "and (\\d+) brand names from the FDA NDC directory",
+    "group": 1
+   }
+  },
+  {
+   "id": "gap-legacy-brands",
+   "topic": "gap",
+   "text": "Old brand names (such as Versed) checked one by one against Drugs@FDA.",
+   "value": 49,
+   "nature": "count",
+   "docs": [
+    "README.md",
+    "LIMITS.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "jsonLength",
+    "args": {
+     "file": "data/legacy-brands.json",
+     "path": "brands"
+    }
+   }
+  },
+  {
+   "id": "gap-two-letters-miss",
+   "topic": "gap",
+   "text": "Brand names where a generic-only search on the first 2 letters does not show the right drug.",
+   "value": "2402 of 2815 (85.3%)",
+   "nature": "measurement",
+   "note": "By construction of a generic-name prefix search; the measure is how often that happens over all FDA brands.",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/brand.txt",
+    "pattern": "Brand names where the right generic is not shown at all: (\\d+ of \\d+ \\([\\d.]+%\\))"
+   }
+  },
+  {
+   "id": "gap-two-letters-highalert",
+   "topic": "gap",
+   "text": "Of those, the list shows a high-alert drug from another drug class instead.",
+   "value": "1139 of 2402 (47.4%)",
+   "nature": "measurement",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/brand.txt",
+    "pattern": "high-alert drug from another drug class than the one wanted: (\\d+ of \\d+ \\([\\d.]+%\\))"
+   }
+  },
+  {
+   "id": "gap-five-letters",
+   "topic": "gap",
+   "text": "With 5 letters, the generic-only search shows the right generic.",
+   "value": "106 of 2815 (3.8%)",
+   "nature": "measurement",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/brand.txt",
+    "pattern": "^\\s*5\\s+(\\d+ of \\d+ \\([\\d.]+%\\))"
+   }
+  },
+  {
+   "id": "gap-brand-aware",
+   "topic": "gap",
+   "text": "Brand-aware search shows the right generic at 5 letters.",
+   "value": "2815 of 2815 (100.0%)",
+   "nature": "by_design",
+   "note": "By design: it searches the same brand list the test is built from.",
+   "check": {
+    "kind": "log",
+    "file": "logs/brand.txt",
+    "pattern": "^\\s*5\\s+\\d+ of \\d+ \\([\\d.]+%\\)\\s+(\\d+ of \\d+ \\([\\d.]+%\\))"
+   }
+  },
+  {
+   "id": "model-h1-verdict",
+   "topic": "model",
+   "text": "H1, the main test, FAILED. We said in advance that the model would rank unseen real mix-ups better on average than both published-style measures. Against the stronger one, the lead was not clearly more than chance.",
+   "value": "FAIL",
+   "nature": "could_fail",
+   "docs": [
+    "JUDGES.md",
+    "README.md",
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H1: (FAIL|PASS)",
+    "group": 1
+   },
+   "forms": [
+    "failed"
+   ]
+  },
+  {
+   "id": "model-h1-pairs",
+   "topic": "model",
+   "text": "Pairs in the H1 test set.",
+   "value": "21",
+   "nature": "count",
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H1: (?:FAIL|PASS)\\s+\\(n = (\\d+)\\)",
+    "group": 1
+   },
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ]
+  },
+  {
+   "id": "model-h1b-verdict",
+   "topic": "model",
+   "text": "H1b: On the same pairs, the model beats both baselines on hit@10.",
+   "value": "PASS",
+   "nature": "could_fail",
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H1b: (FAIL|PASS)",
+    "group": 1
+   }
+  },
+  {
+   "id": "model-h1b-pairs",
+   "topic": "model",
+   "text": "Pairs in the H1b test set.",
+   "value": "21",
+   "nature": "count",
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H1b: (?:FAIL|PASS)\\s+\\(n = (\\d+)\\)",
+    "group": 1
+   },
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ]
+  },
+  {
+   "id": "model-h2-verdict",
+   "topic": "model",
+   "text": "H2: Product attributes (strength, form, route, class) add to name similarity.",
+   "value": "PASS",
+   "nature": "could_fail",
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H2: (FAIL|PASS)",
+    "group": 1
+   }
+  },
+  {
+   "id": "model-h2-pairs",
+   "topic": "model",
+   "text": "Pairs in the H2 test set.",
+   "value": "174",
+   "nature": "count",
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H2: (?:FAIL|PASS)\\s+\\(n = (\\d+)\\)",
+    "group": 1
+   },
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ]
+  },
+  {
+   "id": "model-h3-verdict",
+   "topic": "model",
+   "text": "H3: Most new real-world pairs are on no expert list.",
+   "value": "PASS",
+   "nature": "could_fail",
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H3: (FAIL|PASS)",
+    "group": 1
+   }
+  },
+  {
+   "id": "model-h3-pairs",
+   "topic": "model",
+   "text": "Pairs in the H3 test set.",
+   "value": "28",
+   "nature": "count",
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H3: (?:FAIL|PASS)\\s+\\(n = (\\d+)\\)",
+    "group": 1
+   },
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ]
+  },
+  {
+   "id": "model-h4-verdict",
+   "topic": "model",
+   "text": "H4: The gain holds for pairs of hospital injectables.",
+   "value": "PASS",
+   "nature": "could_fail",
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H4: (FAIL|PASS)",
+    "group": 1
+   }
+  },
+  {
+   "id": "model-h4-pairs",
+   "topic": "model",
+   "text": "Pairs in the H4 test set.",
+   "value": "79",
+   "nature": "count",
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H4: (?:FAIL|PASS)\\s+\\(n = (\\d+)\\)",
+    "group": 1
+   },
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ]
+  },
+  {
+   "id": "model-h5-verdict",
+   "topic": "model",
+   "text": "H5: The gain holds for the wider, noisier wrong-product reports.",
+   "value": "PASS",
+   "nature": "could_fail",
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H5: (FAIL|PASS)",
+    "group": 1
+   }
+  },
+  {
+   "id": "model-h5-pairs",
+   "topic": "model",
+   "text": "Pairs in the H5 test set.",
+   "value": "199",
+   "nature": "count",
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H5: (?:FAIL|PASS)\\s+\\(n = (\\d+)\\)",
+    "group": 1
+   },
+   "docs": [
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ]
+  },
+  {
+   "id": "model-passes",
+   "topic": "model",
+   "text": "Pre-registered checks that passed.",
+   "value": 5,
+   "nature": "could_fail",
+   "docs": [
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "verdictCount",
+    "args": {
+     "status": "PASS"
+    }
+   }
+  },
+  {
+   "id": "model-fails",
+   "topic": "model",
+   "text": "Pre-registered checks that failed.",
+   "value": 1,
+   "nature": "could_fail",
+   "docs": [
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "verdictCount",
+    "args": {
+     "status": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "model-h1-kd",
+   "topic": "model",
+   "text": "H1: model minus the stronger baseline (kd_combined), mean rank percentile, in points with the 95% interval. The interval includes zero.",
+   "value": "+2.6 [-0.4, +6.4]",
+   "nature": "could_fail",
+   "docs": [
+    "README.md",
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "forms": [
+    "+2.6 points [-0.4, +6.4]"
+   ],
+   "covers": [
+    0.4,
+    6.4,
+    95
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H1: FAIL[^\\n]*\\n[^\\n]*vs kd_combined: ([+-][\\d.]+ \\[[^\\]]+\\])",
+    "group": 1
+   }
+  },
+  {
+   "id": "model-h1-poca",
+   "topic": "model",
+   "text": "H1: model minus poca_style, mean rank percentile, in points with the 95% interval.",
+   "value": "+4.5 [+1.0, +9.0]",
+   "nature": "could_fail",
+   "docs": [
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "^H1: FAIL[^\\n]*\\n[^\\n]*vs poca_style: ([+-][\\d.]+ \\[[^\\]]+\\])",
+    "group": 1
+   }
+  },
+  {
+   "id": "model-top10-model",
+   "topic": "model",
+   "text": "On the 21 unseen pairs: the other drug is in the model's ten best guesses for this many.",
+   "value": "14 of 21",
+   "nature": "could_fail",
+   "docs": [
+    "JUDGES.md",
+    "README.md",
+    "docs/CONFUSION-RESULTS.md",
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "logHits",
+    "args": {
+     "file": "logs/confusion-test-2025.txt",
+     "section": "== T1 PRIMARY",
+     "scorer": "model"
+    }
+   }
+  },
+  {
+   "id": "model-top10-kd",
+   "topic": "model",
+   "text": "On the same pairs, the best published-style measure (kd_combined) has the other drug in its ten best guesses for this many.",
+   "value": "8 of 21",
+   "nature": "could_fail",
+   "docs": [
+    "README.md",
+    "JUDGES.md",
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "logHits",
+    "args": {
+     "file": "logs/confusion-test-2025.txt",
+     "section": "== T1 PRIMARY",
+     "scorer": "kd_combined"
+    }
+   }
+  },
+  {
+   "id": "model-lock-commit",
+   "topic": "model",
+   "text": "The plan, model and evaluation script were locked in this commit, tagged prereg-lock-2025.",
+   "value": "7483524b0ea2cc83b8c32a11628f996a305462d7",
+   "nature": "could_fail",
+   "note": "Checked against the local git tag. Needs a clone with tags.",
+   "docs": [
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "gitTag",
+    "args": {
+     "tag": "prereg-lock-2025"
+    }
+   }
+  },
+  {
+   "id": "model-lock-push",
+   "topic": "model",
+   "text": "GitHub recorded the push of the lock commit at 2026-11-26 23:29:39 UTC, before the download of the 2025 and 2026 reports began.",
+   "value": "2026-11-26T23:29:39Z",
+   "nature": "external",
+   "note": "The push that carried the lock commit was recorded one second before the time stated in docs/CONFUSION-RESULTS.md (23:29:40). The download folders on the author's machine were last changed between 23:29:48 and 23:30:30 UTC. Those stamps are not in git.",
+   "check": {
+    "kind": "external",
+    "url": "https://github.com/KushagraRishi/pickcheck/activity",
+    "publisher": "GitHub repository activity (API: repos/KushagraRishi/pickcheck/activity)",
+    "date": "2026-11-26",
+    "quote": "push refs/heads/main, 4a95550 to 7483524",
+    "checked": "2026-11-27"
+   }
+  },
+  {
+   "id": "model-universe",
+   "topic": "model",
+   "text": "Candidate drug names (FDA NDC directory) the model ranks against.",
+   "value": "5205",
+   "nature": "count",
+   "docs": [
+    "docs/CONFUSION-RESULTS.md",
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-test-2025.txt",
+    "pattern": "universe: (\\d+) names",
+    "group": 1
+   }
+  },
+  {
+   "id": "model-train-positives",
+   "topic": "model",
+   "text": "Training pairs: 519 expert pairs plus 360 FAERS pairs that are on no expert list.",
+   "value": 879,
+   "nature": "count",
+   "docs": [
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "jsonValue",
+    "args": {
+     "file": "data/confusion/model.json",
+     "path": "n_train_positives"
+    }
+   }
+  },
+  {
+   "id": "model-train-rows",
+   "topic": "model",
+   "text": "Training rows (each positive pair with 30 random names for each of its two names).",
+   "value": 53619,
+   "nature": "count",
+   "docs": [
+    "docs/CONFUSION-RESULTS.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "jsonValue",
+    "args": {
+     "file": "data/confusion/model.json",
+     "path": "n_train_rows"
+    }
+   }
+  },
+  {
+   "id": "intent-patients",
+   "topic": "guard",
+   "text": "Synthetic patients in the intent test.",
+   "value": "8",
+   "nature": "count",
+   "docs": [
+    "README.md",
+    "LIMITS.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/intent.txt",
+    "pattern": "Benchmark: (\\d+) synthetic patients",
+    "group": 1
+   }
+  },
+  {
+   "id": "intent-patient-files",
+   "topic": "guard",
+   "text": "FHIR patient files in data/fhir.",
+   "value": 8,
+   "nature": "count",
+   "docs": [
+    "README.md",
+    "LIMITS.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "countFiles",
+    "args": {
+     "dir": "data/fhir",
+     "pattern": "^pt-.*\\.json$"
+    }
+   }
+  },
+  {
+   "id": "intent-orders",
+   "topic": "guard",
+   "text": "Active orders that name a drug in the catalog.",
+   "value": "39",
+   "nature": "count",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/intent.txt",
+    "pattern": "(\\d+) active orders that name a drug",
+    "group": 1
+   }
+  },
+  {
+   "id": "intent-cases",
+   "topic": "guard",
+   "text": "Simulated searches (first 2 to 5 letters of the generic or the brand).",
+   "value": "300",
+   "nature": "count",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/intent.txt",
+    "pattern": "^Cases: (\\d+)\\.",
+    "group": 1
+   }
+  },
+  {
+   "id": "intent-first-today",
+   "topic": "guard",
+   "text": "Intended drug is the first row, today's search.",
+   "value": "71 of 300 (23.7%)",
+   "nature": "measurement",
+   "docs": [
+    "README.md",
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/intent.txt",
+    "pattern": "^\\s+all\\s+\\(\\d+ cases\\)\\n\\s+intended drug ranked first:\\s+today (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "intent-first-pickcheck",
+   "topic": "guard",
+   "text": "Intended drug is the first row, with PickCheck.",
+   "value": "287 of 300 (95.7%)",
+   "nature": "partly_by_design",
+   "note": "The test assumes the nurse wants a drug on the orders, and PickCheck ranks ordered drugs first.",
+   "docs": [
+    "README.md",
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/intent.txt",
+    "pattern": "^\\s+all\\s+\\(\\d+ cases\\)\\n\\s+intended drug ranked first:\\s+today \\d+ of \\d+ \\([\\d.]+%\\)\\s+PickCheck (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "intent-shown-today",
+   "topic": "guard",
+   "text": "Intended drug is shown at all, today's search.",
+   "value": "160 of 300 (53.3%)",
+   "nature": "measurement",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/intent.txt",
+    "pattern": "^\\s+all\\s+\\(\\d+ cases\\)\\n[^\\n]*\\n\\s+intended drug shown at all:\\s+today (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "intent-shown-pickcheck",
+   "topic": "guard",
+   "text": "Intended drug is shown at all, with PickCheck.",
+   "value": "300 of 300 (100.0%)",
+   "nature": "partly_by_design",
+   "note": "Partly by design, as above.",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/intent.txt",
+    "pattern": "^\\s+all\\s+\\(\\d+ cases\\)\\n[^\\n]*\\n\\s+intended drug shown at all:\\s+today \\d+ of \\d+ \\([\\d.]+%\\)\\s+PickCheck (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "intent-highalert-today",
+   "topic": "guard",
+   "text": "A high-alert drug of another class is above the intended one (or shown without it), today's search.",
+   "value": "64 of 300 (21.3%)",
+   "nature": "measurement",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/intent.txt",
+    "pattern": "^\\s+all\\s+\\(\\d+ cases\\)\\n[^\\n]*\\n[^\\n]*\\n[^\\n]*\\n\\s+ranked above it[^:]*:\\s+today (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "intent-highalert-pickcheck",
+   "topic": "guard",
+   "text": "The same, with PickCheck.",
+   "value": "2 of 300 (0.7%)",
+   "nature": "partly_by_design",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/intent.txt",
+    "pattern": "^\\s+all\\s+\\(\\d+ cases\\)\\n[^\\n]*\\n[^\\n]*\\n[^\\n]*\\n\\s+ranked above it[^:]*:\\s+today \\d+ of \\d+ \\([\\d.]+%\\)\\s+PickCheck (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "intent-misses",
+   "topic": "guard",
+   "text": "Searches where PickCheck's first row was not the intended drug (two orders match the same letters).",
+   "value": "13",
+   "nature": "measurement",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/intent.txt",
+    "pattern": "PickCheck misses \\(intended drug not first\\): (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "scan-sample",
+   "topic": "scan",
+   "text": "Real NDCs drawn as barcodes and read back.",
+   "value": "300",
+   "nature": "count",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/barcode.txt",
+    "pattern": "Round trip on (\\d+) real NDCs",
+    "group": 1
+   }
+  },
+  {
+   "id": "scan-roundtrip",
+   "topic": "scan",
+   "text": "Decoded from the image and resolved to the right hyphenated NDC.",
+   "value": "300 of 300",
+   "nature": "could_fail",
+   "note": "Clean images made by a script.",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/barcode.txt",
+    "pattern": "Resolved to the right hyphenated NDC: (\\d+ of \\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "scan-ambiguous",
+   "topic": "scan",
+   "text": "Codes that stay unclear with only a list of labeler codes, over the whole FDA package file.",
+   "value": "202532 of 219834 (92.1%)",
+   "nature": "measurement",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/barcode.txt",
+    "pattern": "so (\\d+ of \\d+ \\([\\d.]+%\\)) stay ambiguous",
+    "group": 1
+   }
+  },
+  {
+   "id": "scan-refused-digit",
+   "topic": "scan",
+   "text": "Barcodes with one changed digit that were refused.",
+   "value": "300 of 300",
+   "nature": "could_fail",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/barcode.txt",
+    "pattern": "One digit changed[^\\n]*: (\\d+ of \\d+) \\(",
+    "group": 1
+   }
+  },
+  {
+   "id": "scan-refused-nondrug",
+   "topic": "scan",
+   "text": "Valid barcodes that are not drug codes that were refused.",
+   "value": "300 of 300",
+   "nature": "could_fail",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/barcode.txt",
+    "pattern": "does not start with 03\\): (\\d+ of \\d+) \\(",
+    "group": 1
+   }
+  },
+  {
+   "id": "scan-packages",
+   "topic": "scan",
+   "text": "Packages in the scan index (prescription injectables, tablets and capsules).",
+   "value": "101760",
+   "nature": "count",
+   "docs": [
+    "LIMITS.md"
+   ],
+   "forms": [
+    "101,760"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/barcode.txt",
+    "pattern": "Package index: (\\d+) packages",
+    "group": 1
+   }
+  },
+  {
+   "id": "dose-rows",
+   "topic": "dose",
+   "text": "Real strength and form rows from the FDA directory.",
+   "value": "8838",
+   "nature": "count",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/dose.txt",
+    "pattern": "Data: (\\d+) real strength and form rows",
+    "group": 1
+   }
+  },
+  {
+   "id": "dose-comparable",
+   "topic": "dose",
+   "text": "Rows that can be compared with a dose. The rest are refused.",
+   "value": "7103 of 8838 (80.4%)",
+   "nature": "measurement",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/dose.txt",
+    "pattern": "Comparable: (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "dose-generics-10x",
+   "topic": "dose",
+   "text": "Generics with two real tablet or capsule strengths 10 times apart or more.",
+   "value": "100 of 624 (16.0%)",
+   "nature": "measurement",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/dose.txt",
+    "pattern": "Generics with two real strengths 10 times apart or more: (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "dose-wrong-strength",
+   "topic": "dose",
+   "text": "Pairs (order one strength, pick the other) 10 times apart or more that are flagged.",
+   "value": "606 of 606",
+   "nature": "by_design",
+   "note": "Follows from the ten-fold rule applied to real strengths.",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/dose.txt",
+    "pattern": "Pairs 10 times apart or more: \\d+\\. Flagged (\\d+ of \\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "dose-tenfold",
+   "topic": "dose",
+   "text": "Doses built as ten times a product's own strength that are flagged.",
+   "value": "3927 of 3927 (100.0%)",
+   "nature": "by_design",
+   "note": "By design: the dose is built from the product's own strength.",
+   "docs": [
+    "README.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/dose.txt",
+    "pattern": "dose = 10 x strength: flagged (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "tests-ts",
+   "topic": "engineering",
+   "text": "Unit tests in TypeScript (Vitest), all files.",
+   "value": 1250,
+   "nature": "count",
+   "note": "Counted from a real run of `vitest run`.",
+   "docs": [
+    "README.md",
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "vitestTests",
+    "args": {}
+   }
+  },
+  {
+   "id": "tests-py",
+   "topic": "engineering",
+   "text": "Unit tests in Python (pytest) for the model.",
+   "value": 277,
+   "nature": "count",
+   "note": "Counted by `pytest model --collect-only`. Skipped on a machine without Python 3.12 and the model requirements.",
+   "docs": [
+    "README.md",
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "pytestTests",
+    "args": {}
+   }
+  },
+  {
+   "id": "tests-area-model-ts",
+   "topic": "engineering",
+   "text": "Tests of the name model's TypeScript port.",
+   "value": 87,
+   "nature": "count",
+   "docs": [
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "vitestTests",
+    "args": {
+     "files": [
+      "tests/confusability"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tests-area-search-orders",
+   "topic": "engineering",
+   "text": "Tests of search, FHIR orders and intent.",
+   "value": 245,
+   "nature": "count",
+   "docs": [
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "vitestTests",
+    "args": {
+     "files": [
+      "tests/catalog",
+      "tests/fhir",
+      "tests/intent"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tests-area-guard",
+   "topic": "engineering",
+   "text": "Tests of the guard, hard stop, audit log, reason wording and the Vanderbilt case.",
+   "value": 293,
+   "nature": "count",
+   "docs": [
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "vitestTests",
+    "args": {
+     "files": [
+      "tests/cabinet",
+      "tests/hardstop",
+      "tests/audit",
+      "tests/core",
+      "tests/copy",
+      "tests/vanderbilt"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tests-area-dose",
+   "topic": "engineering",
+   "text": "Tests of the dose check.",
+   "value": 139,
+   "nature": "count",
+   "docs": [
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "vitestTests",
+    "args": {
+     "files": [
+      "tests/dose"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tests-area-scan",
+   "topic": "engineering",
+   "text": "Tests of the barcode scan.",
+   "value": 183,
+   "nature": "count",
+   "docs": [
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "vitestTests",
+    "args": {
+     "files": [
+      "tests/scan",
+      "tests/gs1",
+      "tests/ndc",
+      "tests/barcode-roundtrip"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tests-area-claims",
+   "topic": "engineering",
+   "text": "Tests of the claims checker.",
+   "value": 33,
+   "nature": "count",
+   "docs": [
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "vitestTests",
+    "args": {
+     "files": [
+      "tests/claims"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tests-area-formulary",
+   "topic": "engineering",
+   "text": "Tests of the cabinet audit (formulary reading, name matching, rank rule, tall man rule, report).",
+   "value": 270,
+   "nature": "count",
+   "docs": [
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "compute",
+    "fn": "vitestTests",
+    "args": {
+     "files": [
+      "tests/formulary",
+      "tests/confusable.test"
+     ]
+    }
+   }
+  },
+  {
+   "id": "audit-rows",
+   "topic": "audit",
+   "text": "Rows in the VA National Formulary file (one per drug and dosage form).",
+   "value": "1987",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Rows \\(one per drug and dosage form\\): (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-names",
+   "topic": "audit",
+   "text": "Distinct names in the list.",
+   "value": "1606",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Distinct names: (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-matched",
+   "topic": "audit",
+   "text": "List names matched to an FDA name PickCheck knows.",
+   "value": "1086 of 1606 (67.6%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Matched to an FDA name PickCheck knows: (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-nonsupply-names",
+   "topic": "audit",
+   "text": "Names in the list that are not supplies (VA class XA).",
+   "value": "1468",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "of the (\\d+) that are not supplies",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-matched-nonsupply",
+   "topic": "audit",
+   "text": "Share of the names that are not supplies that matched an FDA name.",
+   "value": "74.0%",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "of the \\d+ that are not supplies: ([\\d.]+%)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-unmatched",
+   "topic": "audit",
+   "text": "List names that did not match an FDA name (not audited).",
+   "value": "382",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Not matched: (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-drugs",
+   "topic": "audit",
+   "text": "Different FDA drug names audited after matching.",
+   "value": "971",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md",
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Drugs audited: (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-top-k",
+   "topic": "audit",
+   "text": "K, the number of nearest names that makes two names confusable. Fixed by the pre-registration, not tuned.",
+   "value": "10",
+   "nature": "by_design",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "CONFIG\\.confusionTopK = (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-risky-pairs",
+   "topic": "audit",
+   "text": "Risky pairs: either drug is in the other's top 10 neighbours.",
+   "value": "3509",
+   "nature": "partly_by_design",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md",
+    "JUDGES.md"
+   ],
+   "note": "Every name has 10 nearest names by construction, so this count is large whatever the scores are.",
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Risky pairs, either drug in the other's top 10: (\\d+),",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-risky-drugs",
+   "topic": "audit",
+   "text": "Drugs that touch at least one risky pair.",
+   "value": "965",
+   "nature": "partly_by_design",
+   "docs": [
+    "JUDGES.md",
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Risky pairs, either drug in the other's top 10: \\d+, touching (\\d+) drugs",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-risky-share",
+   "topic": "audit",
+   "text": "Share of the drug list that touches a risky pair.",
+   "value": "99.4%",
+   "nature": "partly_by_design",
+   "docs": [
+    "JUDGES.md",
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "touching \\d+ drugs \\(([\\d.]+%) of the list\\)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-both-ways",
+   "topic": "audit",
+   "text": "Stricter rule, each drug in the other's top 10: pairs.",
+   "value": "1516",
+   "nature": "partly_by_design",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "\\\"both ways\\\"\\): (\\d+) \\(",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-both-ways-share",
+   "topic": "audit",
+   "text": "The same, as a share of the either-way pairs.",
+   "value": "43.2%",
+   "nature": "partly_by_design",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "\\\"both ways\\\"\\): \\d+ \\(([\\d.]+%)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-on-lists",
+   "topic": "audit",
+   "text": "Risky pairs on an FDA or ISMP list.",
+   "value": "110 (3.1%)",
+   "nature": "measurement",
+   "docs": [
+    "JUDGES.md",
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "on an FDA or ISMP list: (\\d+ \\([\\d.]+%\\)); new finds",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-new-finds",
+   "topic": "audit",
+   "text": "Risky pairs on no FDA or ISMP list (new finds).",
+   "value": "3399 (96.9%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "note": "The model finds these. Nobody has checked with pharmacists that they are real hazards.",
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "new finds: (\\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-both-lists",
+   "topic": "audit",
+   "text": "Risky pairs on both the FDA and the ISMP lists.",
+   "value": "6",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "FDA and ISMP lists: (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-fda-list",
+   "topic": "audit",
+   "text": "Risky pairs on the FDA list only.",
+   "value": "8",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^\\s+FDA list: (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-ismp-list",
+   "topic": "audit",
+   "text": "Risky pairs on the ISMP tall man list only.",
+   "value": "65",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^\\s+ISMP list: (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-on-ismp-confused",
+   "topic": "audit",
+   "text": "Risky pairs on the ISMP List of Confused Drug Names only.",
+   "value": "31",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^\\s+ISMP confused names: (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-highalert-pairs",
+   "topic": "audit",
+   "text": "Risky pairs with an ISMP high-alert drug.",
+   "value": "1042 (29.7%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "with an ISMP high-alert drug: (\\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-newfinds-highalert",
+   "topic": "audit",
+   "text": "New finds with an ISMP high-alert drug.",
+   "value": "999",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "new finds with an ISMP high-alert drug: (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-different-classes",
+   "topic": "audit",
+   "text": "Risky pairs in different drug classes (both classes known).",
+   "value": "1727 (49.2%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "in different drug classes \\(both classes known\\): (\\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-keep-apart",
+   "topic": "audit",
+   "text": "Pairs that are high-alert and in different classes (keep apart).",
+   "value": "607",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "\\\"keep apart\\\"\\): (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-storage-advice",
+   "topic": "audit",
+   "text": "Pairs whose storage advice is to not share a drawer or screen page.",
+   "value": "2162",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "storage advice, pairs that should not share a drawer or a screen page: (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-universe-either",
+   "topic": "audit",
+   "text": "Pairs over the whole name universe where either name is in the other's top 10.",
+   "value": "38373",
+   "nature": "by_design",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "note": "By construction: every name has exactly 10 nearest names.",
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "either drug in the other's top 10: (\\d+) \\(",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-universe-either-per",
+   "topic": "audit",
+   "text": "The same, per name.",
+   "value": "14.74",
+   "nature": "by_design",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "either drug in the other's top 10: \\d+ \\(([\\d.]+) per name\\)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-universe-both",
+   "topic": "audit",
+   "text": "The same, both ways.",
+   "value": "13677",
+   "nature": "by_design",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "both ways: (\\d+) \\(",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-universe-both-per",
+   "topic": "audit",
+   "text": "The same, both ways, per name.",
+   "value": "5.26",
+   "nature": "by_design",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "both ways: \\d+ \\(([\\d.]+) per name\\)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-generic-either-per",
+   "topic": "audit",
+   "text": "Generic names only, either way, per generic name.",
+   "value": "11.78",
+   "nature": "by_design",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "Generic-vs-generic only: either way \\d+ \\(([\\d.]+) per generic name\\)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-generic-both-per",
+   "topic": "audit",
+   "text": "Generic names only, both ways, per generic name.",
+   "value": "5.08",
+   "nature": "by_design",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "both ways \\d+ \\(([\\d.]+) per generic name\\)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-known-caught",
+   "topic": "audit",
+   "text": "Known pre-2025 pairs caught by the rank rule at top 10 (in-sample, the model was trained on them).",
+   "value": "556",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "note": "In-sample.",
+   "covers": [
+    "556 of 879"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "All 879: (\\d+) \\(",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-known-caught-share",
+   "topic": "audit",
+   "text": "The same, as a share of the 879 known pairs.",
+   "value": "63.3%",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "note": "In-sample.",
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "All 879: \\d+ \\(([\\d.]+%)\\)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-known-expert",
+   "topic": "audit",
+   "text": "Of the 519 expert-list pairs, caught by the rank rule (in-sample).",
+   "value": "388",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "covers": [
+    "388 of 519"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "Expert-list pairs 519: (\\d+) \\(",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-known-faers",
+   "topic": "audit",
+   "text": "Of the 360 FAERS-only pairs, caught by the rank rule (in-sample).",
+   "value": "168",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "covers": [
+    "168 of 360"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "FAERS-only pairs 360: (\\d+) \\(",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-cv-hit10",
+   "topic": "audit",
+   "text": "Held-out 5-fold cross-validation, hit@10 of the model on the FAERS pairs (before 2025).",
+   "value": "46.9%",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "note": "The first 'model' row of the log is the cross-validation on 360 pairs.",
+   "check": {
+    "kind": "log",
+    "file": "logs/confusion-prereg-dev.txt",
+    "pattern": "^model\\s+([\\d.]+%)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-t1-frozen",
+   "topic": "audit",
+   "text": "After the fact: the locked test's count of unseen 2025+ pairs (T1) at hit@10.",
+   "value": "14 of 21",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "T1, unseen name-confusion pairs: frozen (\\d+ of \\d+),",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-t1-all-frozen",
+   "topic": "audit",
+   "text": "After the fact: the locked test's count over all name-confusion pairs of the test period.",
+   "value": "25 of 36",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "note": "Includes pairs the model was trained on.",
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "seen or not: frozen (\\d+ of \\d+),",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-t2-frozen",
+   "topic": "audit",
+   "text": "After the fact: the locked test's count of unseen wrong-product pairs (T2) at hit@10.",
+   "value": "25 of 199",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "T2, unseen wrong-product pairs: frozen (\\d+ of \\d+),",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-t2-product",
+   "topic": "audit",
+   "text": "The same pairs through the product function isConfusable().",
+   "value": "22",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "T2, unseen wrong-product pairs: frozen \\d+ of \\d+, product (\\d+),",
+    "group": 1
+   }
+  },
+  {
+   "id": "threshold-old-flagged",
+   "topic": "audit",
+   "text": "Share of known pairs the old hand-set score threshold (0.9) flagged.",
+   "value": "65.8%",
+   "nature": "measurement",
+   "note": "The audit doc must say the logged value.",
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "the old hand-set 0.9 flagged ([\\d.]+%) of known pairs",
+    "group": 1
+   }
+  },
+  {
+   "id": "threshold-best",
+   "topic": "audit",
+   "text": "The best absolute threshold under a budget of one flagged neighbour per generic name. Rejected.",
+   "value": "0.9999",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "Best threshold under the budget: ([\\d.]+), rejected",
+    "group": 1
+   }
+  },
+  {
+   "id": "threshold-best-recall",
+   "topic": "audit",
+   "text": "Known pre-2025 pairs flagged at that threshold (in-sample).",
+   "value": "71 of 879 (8.1%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "note": "In-sample.",
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "Known pre-2025 pairs flagged: (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "threshold-known-pairs",
+   "topic": "audit",
+   "text": "Known confusion pairs before 2025 used to choose.",
+   "value": "879",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "Known confusion pairs: (\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "threshold-generic-names",
+   "topic": "audit",
+   "text": "Generic names in the FDA list.",
+   "value": "2236",
+   "nature": "count",
+   "check": {
+    "kind": "log",
+    "file": "logs/threshold.txt",
+    "pattern": "Name universe: \\d+ names from the FDA NDC directory \\((\\d+) generic",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-run-1440",
+   "topic": "audit",
+   "text": "Whole audit run in headless Chrome at 1440 wide, in ms.",
+   "value": "257",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Whole run: (\\d+) ms \\(1440 wide\\)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-run-375",
+   "topic": "audit",
+   "text": "The same at 375 wide, in ms.",
+   "value": "265",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Whole run: \\d+ ms \\(1440 wide\\) and (\\d+) ms",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-block-1440",
+   "topic": "audit",
+   "text": "Longest block inside the run at 1440 wide, in ms.",
+   "value": "84",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Longest block inside the run: (\\d+) ms",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-block-375",
+   "topic": "audit",
+   "text": "The same at 375 wide, in ms.",
+   "value": "83",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Longest block inside the run: \\d+ ms and (\\d+) ms",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-slice-ms",
+   "topic": "audit",
+   "text": "Length of a slice of work in the browser, in ms.",
+   "value": "10",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "slices of about (\\d+) ms",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-letters-2-generic",
+   "topic": "audit",
+   "text": "Drugs still shared with another drug after 2 typed letters, generic names only.",
+   "value": "945 of 971 (97.3%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^  2\\s+\\|\\s+(\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-letters-2-brands",
+   "topic": "audit",
+   "text": "Drugs still shared with another drug after 2 typed letters, with brand names and ingredients.",
+   "value": "962 of 971 (99.1%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^  2\\s+\\|\\s+\\d+ of \\d+ \\([\\d.]+%\\)\\s+\\|\\s+(\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-letters-3-generic",
+   "topic": "audit",
+   "text": "Drugs still shared with another drug after 3 typed letters, generic names only.",
+   "value": "703 of 971 (72.4%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^  3\\s+\\|\\s+(\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-letters-3-brands",
+   "topic": "audit",
+   "text": "Drugs still shared with another drug after 3 typed letters, with brand names and ingredients.",
+   "value": "825 of 971 (85.0%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^  3\\s+\\|\\s+\\d+ of \\d+ \\([\\d.]+%\\)\\s+\\|\\s+(\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-letters-4-generic",
+   "topic": "audit",
+   "text": "Drugs still shared with another drug after 4 typed letters, generic names only.",
+   "value": "385 of 971 (39.6%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^  4\\s+\\|\\s+(\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-letters-4-brands",
+   "topic": "audit",
+   "text": "Drugs still shared with another drug after 4 typed letters, with brand names and ingredients.",
+   "value": "459 of 971 (47.3%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^  4\\s+\\|\\s+\\d+ of \\d+ \\([\\d.]+%\\)\\s+\\|\\s+(\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-letters-5-generic",
+   "topic": "audit",
+   "text": "Drugs still shared with another drug after 5 typed letters, generic names only.",
+   "value": "264 of 971 (27.2%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md",
+    "JUDGES.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^  5\\s+\\|\\s+(\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-letters-5-brands",
+   "topic": "audit",
+   "text": "Drugs still shared with another drug after 5 typed letters, with brand names and ingredients.",
+   "value": "320 of 971 (33.0%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "^  5\\s+\\|\\s+\\d+ of \\d+ \\([\\d.]+%\\)\\s+\\|\\s+(\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-never-unique",
+   "topic": "audit",
+   "text": "Drugs that are never unique by generic name.",
+   "value": "56",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "Generic names, drugs by letters needed:[^\\n]*never unique:(\\d+)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-tallman-cd3-sides",
+   "topic": "audit",
+   "text": "Tall man rule cd3 (the rule the audit uses): pair sides reproduced exactly.",
+   "value": "38 of 238 (16.0%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "rule cd3 \\([^\\n]*\\n\\s+pair sides reproduced exactly: (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-tallman-cd3-both",
+   "topic": "audit",
+   "text": "Tall man rule cd3 (the rule the audit uses): both names of a pair reproduced.",
+   "value": "8 of 119 (6.7%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "rule cd3 \\([^\\n]*\\n\\s+pair sides reproduced exactly: [^;]*; both names of a pair: (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-tallman-cd3-letters",
+   "topic": "audit",
+   "text": "Tall man rule cd3 (the rule the audit uses): share of letters with the right case.",
+   "value": "72.1%",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "rule cd3 \\([^\\n]*\\n\\s+pair sides reproduced exactly: [^\\n]*letters with the right case: ([\\d.]+%)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-tallman-mid-sides",
+   "topic": "audit",
+   "text": "Tall man rule mid (for comparison): pair sides reproduced exactly.",
+   "value": "36 of 238 (15.1%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "rule mid \\([^\\n]*\\n\\s+pair sides reproduced exactly: (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-tallman-mid-both",
+   "topic": "audit",
+   "text": "Tall man rule mid (for comparison): both names of a pair reproduced.",
+   "value": "7 of 119 (5.9%)",
+   "nature": "measurement",
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "rule mid \\([^\\n]*\\n\\s+pair sides reproduced exactly: [^;]*; both names of a pair: (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-tallman-mid-letters",
+   "topic": "audit",
+   "text": "Tall man rule mid (for comparison): share of letters with the right case.",
+   "value": "72.5%",
+   "nature": "measurement",
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "rule mid \\([^\\n]*\\n\\s+pair sides reproduced exactly: [^\\n]*letters with the right case: ([\\d.]+%)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-tallman-cd3-mid3-sides",
+   "topic": "audit",
+   "text": "Tall man rule cd3-mid3 (for comparison): pair sides reproduced exactly.",
+   "value": "25 of 238 (10.5%)",
+   "nature": "measurement",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "rule cd3\\-mid3 \\([^\\n]*\\n\\s+pair sides reproduced exactly: (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-tallman-cd3-mid3-both",
+   "topic": "audit",
+   "text": "Tall man rule cd3-mid3 (for comparison): both names of a pair reproduced.",
+   "value": "6 of 119 (5.0%)",
+   "nature": "measurement",
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "rule cd3\\-mid3 \\([^\\n]*\\n\\s+pair sides reproduced exactly: [^;]*; both names of a pair: (\\d+ of \\d+ \\([\\d.]+%\\))",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-tallman-cd3-mid3-letters",
+   "topic": "audit",
+   "text": "Tall man rule cd3-mid3 (for comparison): share of letters with the right case.",
+   "value": "71.6%",
+   "nature": "measurement",
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "rule cd3\\-mid3 \\([^\\n]*\\n\\s+pair sides reproduced exactly: [^\\n]*letters with the right case: ([\\d.]+%)",
+    "group": 1
+   }
+  },
+  {
+   "id": "audit-tallman-pairs",
+   "topic": "audit",
+   "text": "Pairs in data/lookalike-pairs.json used to test the tall man rule.",
+   "value": "119",
+   "nature": "count",
+   "docs": [
+    "docs/FORMULARY-AUDIT.md"
+   ],
+   "check": {
+    "kind": "log",
+    "file": "logs/formulary.txt",
+    "pattern": "both names of a pair: \\d+ of (\\d+)",
+    "group": 1
+   }
+  }
+ ],
+ "allowlist": [
+  {
+   "doc": "docs/PREREG.md",
+   "match": "*",
+   "reason": "The plan is frozen by SHA-256 in data/confusion/FROZEN.sha256, so it cannot be edited. Its numbers are counts of the pre-lock data, reproduced in logs/confusion-prereg-dev.txt."
+  },
+  {
+   "doc": "docs/CONFUSION-RESULTS.md",
+   "match": "*",
+   "reason": "Tables and examples copied from logs/confusion-test-2025.txt. model/tests/test_locked_results.py checks the page against the saved results. The headline numbers are also registered as claims."
+  },
+  {
+   "doc": "LIMITS.md",
+   "match": "^5 product rows",
+   "reason": "\"About 1 in 5 product rows\" rounds the refusal shares in logs/dose.txt (12.3%, 5.8% and 1.5%, together 19.6%). It is a loose phrase, not a result."
+  },
+  {
+   "doc": "docs/FORMULARY-AUDIT.md",
+   "match": "^261 names$",
+   "reason": "The size of a sample inside a test (tests/confusable.test.ts checks a table against live neighbours on that sample). It is not a result."
+  }
+ ]
+}

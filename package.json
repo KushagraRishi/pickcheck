@@ -23,7 +23,11 @@
     "eval:intent": "tsx scripts/eval-guard.ts intent",
     "eval:barcode": "tsx scripts/eval-guard.ts barcode",
     "eval:dose": "tsx scripts/eval-guard.ts dose",
-    "eval:guard": "tsx scripts/eval-guard.ts all"
+    "eval:guard": "tsx scripts/eval-guard.ts all",
+    "audit": "tsx scripts/audit-formulary.ts",
+    "calibrate": "tsx scripts/calibrate-threshold.ts",
+    "neighbours": "tsx scripts/build-neighbours.ts",
+    "claims": "tsx scripts/verify-claims.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -1,0 +1,74 @@
+openFDA drug/event last_updated: 2026-10-28
+Run date: 2026-11-26
+Note: 2026 is year to date, up to the last_updated date above.
+Note: these are reports, not confirmed injuries or confirmed errors.
+
+=== Legacy term names: full date span in openFDA ===
+  WRONG DRUG ADMINISTERED: first 20050119, last 20180928, all-time reports 8922
+    query: https://api.fda.gov/drug/event.json?search=patient.reaction.reactionmeddrapt.exact:"WRONG+DRUG+ADMINISTERED"&count=receivedate
+  DRUG NAME CONFUSION: first 20090423, last 20130626, all-time reports 127
+    query: https://api.fda.gov/drug/event.json?search=patient.reaction.reactionmeddrapt.exact:"DRUG+NAME+CONFUSION"&count=receivedate
+  WRONG DRUG DISPENSED: no matches in openFDA
+    query: https://api.fda.gov/drug/event.json?search=patient.reaction.reactionmeddrapt.exact:"WRONG+DRUG+DISPENSED"&count=receivedate
+
+=== WRONG PRODUCT ADMINISTERED ===
+Method A query: https://api.fda.gov/drug/event.json?search=patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"&count=receivedate
+  2023: sum of daily counts = 743 | range total = 743
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED")+AND+receivedate:[20230101+TO+20231231]&limit=1
+  2024: sum of daily counts = 687 | range total = 687
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED")+AND+receivedate:[20240101+TO+20241231]&limit=1
+  2025: sum of daily counts = 722 | range total = 722
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED")+AND+receivedate:[20250101+TO+20251231]&limit=1
+  2026: sum of daily counts = 545 | range total = 545
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED")+AND+receivedate:[20260101+TO+20261231]&limit=1
+
+=== PRODUCT NAME CONFUSION ===
+Method A query: https://api.fda.gov/drug/event.json?search=patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION"&count=receivedate
+  2023: sum of daily counts = 77 | range total = 77
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION")+AND+receivedate:[20230101+TO+20231231]&limit=1
+  2024: sum of daily counts = 75 | range total = 75
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION")+AND+receivedate:[20240101+TO+20241231]&limit=1
+  2025: sum of daily counts = 47 | range total = 47
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION")+AND+receivedate:[20250101+TO+20251231]&limit=1
+  2026: sum of daily counts = 51 | range total = 51
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION")+AND+receivedate:[20260101+TO+20261231]&limit=1
+
+=== PRODUCT DISPENSING ERROR ===
+Method A query: https://api.fda.gov/drug/event.json?search=patient.reaction.reactionmeddrapt.exact:"PRODUCT+DISPENSING+ERROR"&count=receivedate
+  2023: sum of daily counts = 2631 | range total = 2631
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"PRODUCT+DISPENSING+ERROR")+AND+receivedate:[20230101+TO+20231231]&limit=1
+  2024: sum of daily counts = 2404 | range total = 2404
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"PRODUCT+DISPENSING+ERROR")+AND+receivedate:[20240101+TO+20241231]&limit=1
+  2025: sum of daily counts = 2520 | range total = 2520
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"PRODUCT+DISPENSING+ERROR")+AND+receivedate:[20250101+TO+20251231]&limit=1
+  2026: sum of daily counts = 1450 | range total = 1450
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"PRODUCT+DISPENSING+ERROR")+AND+receivedate:[20260101+TO+20261231]&limit=1
+
+=== ANY OF THE THREE CURRENT TERMS (combined, de-duplicated) ===
+Method A query: https://api.fda.gov/drug/event.json?search=patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+DISPENSING+ERROR"&count=receivedate
+  2023: sum of daily counts = 3261 | range total = 3261
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+DISPENSING+ERROR")+AND+receivedate:[20230101+TO+20231231]&limit=1
+  2024: sum of daily counts = 3006 | range total = 3006
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+DISPENSING+ERROR")+AND+receivedate:[20240101+TO+20241231]&limit=1
+  2025: sum of daily counts = 3186 | range total = 3186
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+DISPENSING+ERROR")+AND+receivedate:[20250101+TO+20251231]&limit=1
+  2026: sum of daily counts = 1996 | range total = 1996
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+DISPENSING+ERROR")+AND+receivedate:[20260101+TO+20261231]&limit=1
+
+=== WRONG PRODUCT ADMINISTERED OR PRODUCT NAME CONFUSION (de-duplicated) ===
+Method A query: https://api.fda.gov/drug/event.json?search=patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION"&count=receivedate
+  2023: sum of daily counts = 796 | range total = 796
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION")+AND+receivedate:[20230101+TO+20231231]&limit=1
+  2024: sum of daily counts = 731 | range total = 731
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION")+AND+receivedate:[20240101+TO+20241231]&limit=1
+  2025: sum of daily counts = 749 | range total = 749
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION")+AND+receivedate:[20250101+TO+20251231]&limit=1
+  2026: sum of daily counts = 586 | range total = 586
+    Method B query: https://api.fda.gov/drug/event.json?search=(patient.reaction.reactionmeddrapt.exact:"WRONG+PRODUCT+ADMINISTERED"+OR+patient.reaction.reactionmeddrapt.exact:"PRODUCT+NAME+CONFUSION")+AND+receivedate:[20260101+TO+20261231]&limit=1
+
+Caveat: the per-term numbers overlap. One report can list several
+MedDRA terms, so do not add the three per-term numbers together.
+Use the combined row for a single de-duplicated count.
+Caveat: method A on the combined query counts each report once per
+date, so it also de-duplicates; small gaps between A and B can come
+from openFDA count limits on very long date lists.

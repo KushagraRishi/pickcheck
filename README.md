@@ -1,24 +1,40 @@
 # PickCheck
 
+[![CI](https://github.com/KushagraRishi/pickcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/KushagraRishi/pickcheck/actions/workflows/ci.yml)
+
 A guard for the override at the hospital medicine cabinet. When a nurse searches the whole cabinet, PickCheck works out which drug she is after, ranks the results, and stops a pick that has no order behind it, before the drawer opens.
+
+Live demo: <https://pickcheck.vercel.app/try/?demo=1>
+
+New here? Read [`JUDGES.md`](JUDGES.md) (five minutes). Every number below is in [`CLAIMS.md`](CLAIMS.md) and is checked by a script. What the project does not do is in [`LIMITS.md`](LIMITS.md).
 
 ## Why
 
-In December 2017 at Vanderbilt University Medical Center, a nurse was meant to give Versed (midazolam), a sedative, before a scan. She did not find it at the cabinet, used the override, typed "VE", and took vecuronium, a paralytic. The patient died. ([ISMP, 2019](https://home.ecri.org/blogs/ismp-news/ismp-calls-for-a-system-based-response-to-errors-not-criminal-prosecution), [KFF Health News, 2022](https://kffhealthnews.org/courts/radonda-vaught-fatal-drug-error-vanderbilt-hospital-responsibility/))
+In December 2017 at Vanderbilt University Medical Center, a nurse was to give Versed (midazolam), a sedative, to a 75-year-old patient before a scan. ISMP says she was "unable to find Versed on the patient's profile" in the automated dispensing cabinet. She enabled the override, typed "VE", and selected vecuronium, a paralytic. The patient died on December 27, 2017. ([ISMP, 2019](https://home.ecri.org/blogs/ismp-news/ismp-calls-for-a-system-based-response-to-errors-not-criminal-prosecution), [KFF Health News, 2022](https://kffhealthnews.org/courts/radonda-vaught-fatal-drug-error-vanderbilt-hospital-responsibility/))
 
-Two details matter:
+What the sources say about the cabinet:
 
-- The cabinet showed generic names only ([ECRI, 2019](https://blog.ecri.org/avoiding-the-blame-game-in-preventing-medical-errors)). "Versed" is a brand name. Its generic starts with "mi", so "VE" could never find it.
-- An override skips the pharmacist's review of the order ([AHRQ PSNet, quoting ISMP](https://psnet.ahrq.gov/web-mm/verbal-orders-and-medication-overrides-dangerous-combination)).
+- It was set up to show only generic names ([ECRI, 2019](https://home.ecri.org/blogs/ecri-blog/avoiding-the-blame-game-in-preventing-medical-errors)). "Versed" is a brand name, and the generic starts with "mi", so a search for "VE" would not show it.
+- An override is the process of bypassing the pharmacist's review of an order ([AHRQ PSNet, quoting ISMP](https://psnet.ahrq.gov/web-mm/verbal-orders-and-medication-overrides-dangerous-combination)). A profiled cabinet limits a nurse to medications a pharmacist has reviewed and verified. ISMP recommends profiled cabinets.
+- In the override, the cabinet "unlocked a much larger swath of medications" (KFF).
+- Since 2019, ISMP has recommended entering at least the first five letters of a drug name during a search ([ISMP, 2024](https://home.ecri.org/blogs/ismp-alerts-and-articles-library/call-to-action-standardization-and-smarter-logic-needed-to-prevent-drug-name-selection-errors)). She typed two.
+
+What the sources do not say: why Versed was not on the patient's profile, or whether a pharmacist had checked the order. We could not find either. In our demo patient the order is "not yet checked", which is our own setup. See [`docs/FACT-CHECK.md`](docs/FACT-CHECK.md) for each statement, its quote and its source.
 
 ## What is new in this version
 
-The first version compared the pick with the order. That was too simple, and it missed the point. On the normal path a pharmacist has already checked the order, so that comparison is already made. The error happened on the other path, the override, where the nurse searches everything and nothing checks the pick.
+The first version compared the pick with the order. In a profiled cabinet that is close to what the cabinet already does for orders a pharmacist has checked, so on its own it is not new. The open problem is the override: the pharmacist's review is skipped, and the sources we read describe no check on the pick in that path.
 
-So the demo now has the two cabinet modes, and PickCheck guards the second one:
+So the demo has two cabinet modes, our simplified model of the two paths, and PickCheck guards the second one:
 
 - **Profile**: only the orders a pharmacist has checked.
-- **Override**: every drug in the cabinet. "Today" is a search on the first letters of the generic name, A to Z, and the drawer opens for whatever is picked. "With PickCheck" is the guard below.
+- **Override**: a much wider set of drugs. In our demo, every drug in the cabinet. "Today" is a search on the first letters of the generic name, A to Z, as in the Vanderbilt cabinet, and the drawer opens for whatever is picked. Other cabinets are set up differently. "With PickCheck" is the guard below.
+
+## A test that could fail
+
+The name mix-up model is trained on expert look-alike lists and on real reports to the FDA up to the end of 2024. We wrote the test plan first and locked it in git commit [`7483524`](https://github.com/KushagraRishi/pickcheck/commit/7483524b0ea2cc83b8c32a11628f996a305462d7), tagged `prereg-lock-2025`. Only after that was pushed did we download the 2025 and 2026 reports.
+
+Six checks were written in advance. **Five passed and one failed, and the one that failed is the one we called the main test.** On 21 unseen real mix-ups, the model's lead over the stronger published-style measure was +2.6 points of average rank, with a 95% interval of [-0.4, +6.4]. The interval includes zero, so by our own rule H1 failed. For the ten best guesses, the model had the other drug for 14 of 21 mix-ups and the best published-style measure had it for 8 of 21. The test set was small. Details: [`docs/CONFUSION-RESULTS.md`](docs/CONFUSION-RESULTS.md) and the plan in [`docs/PREREG.md`](docs/PREREG.md).
 
 ## How it works
 
@@ -35,16 +51,16 @@ So the demo now has the two cabinet modes, and PickCheck guards the second one:
 7. **Scan check.** The camera (or a dropped image) reads the vial barcode: UPC-A or GS1 DataMatrix. The check digit is verified, the NDC is taken out and looked up in the FDA package list. "This vial is vecuronium, not midazolam."
 8. **Log.** Every search, stop, override and scan is kept as a FHIR `AuditEvent`, and can be saved as JSON or CSV.
 
-The guard itself is plain rules over public data. The same input always gives the same answer. The only trained part is the name mix-up score.
+The guard itself is plain rules over public data. The same input always gives the same answer. The only trained part is the name mix-up score. No generative model runs at any point. How a pick moves through the parts: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Numbers
 
-Copied from the logs in `logs/`. Run the scripts to get them again.
+Copied from the logs in `logs/`. Run the scripts to get them again. `npm run claims` fails if a number here differs from its log.
 
 **Brand search** (`logs/brand.txt`): 2,766 brand names from the FDA data plus 49 old ones.
 
-- A nurse types the first 2 letters of a brand name. Today's generic-only search does not show the right drug at all for 2,402 of 2,815 brands (85.3%).
-- In 1,139 of those 2,402 searches (47.4%), the list shows a high-alert drug from another drug class instead.
+- A nurse types the first 2 letters of a brand name. A search on the generic name only does not show the right drug at all for 2,402 of 2,815 brands (85.3%).
+- Of those, the list shows a high-alert drug from another drug class instead for 1,139 of 2,402 (47.4%).
 - With 5 letters, which ISMP has recommended since 2019, the right generic shows for 106 of 2,815 (3.8%).
 - Brand-aware search shows it every time. That is by design: it searches the same brand list.
 
@@ -70,9 +86,9 @@ The 13 misses are searches where two of the same patient's orders match the same
 - 100 of 624 generics (16.0%) have two real tablet or capsule strengths that are 10 times apart or more.
 - Order one strength, pick the other: 606 of 606 such picks are flagged.
 - 7,103 of 8,838 rows (80.4%) can be compared with a dose. The rest are refused and shown as "the dose was not checked".
-- Doses built from a product's own strength pass or flag at 100%. That is by design.
+- Doses built from a product's own strength follow the rules: ten times the strength is flagged for 3,927 of 3,927 products (100.0%). That is by design.
 
-**Tests**: 841 unit tests for the guard (`npm test` also runs the name model's own tests).
+**Tests**: 1250 unit tests in TypeScript (the guard, the name model's port, the cabinet audit and the claims checker), and 277 in Python for the model (`npm test` runs the first group, `pytest model` the second).
 
 The first version's reports still run: `logs/gap.txt` (how crowded a first-letters search is) and `logs/eval.txt`.
 
@@ -83,6 +99,7 @@ Needs Node 22 or newer.
 ```sh
 npm install
 npm test             # unit tests (Vitest)
+npm run claims       # check every number in the docs against the logs and the data
 npm run dev          # the page at http://localhost:5173
 npm run build        # static site in dist/
 
@@ -90,6 +107,8 @@ npm run eval:guard   # writes logs/brand.txt, intent.txt, barcode.txt, dose.txt
 npm run gap          # writes logs/gap.txt
 npm run eval         # writes logs/eval.txt
 ```
+
+The Python tests for the model need Python 3.12 (see `model/README.md`).
 
 Add `?demo=1` to the page address to watch the story play by itself (about 43 seconds, loops, with a pause button).
 
@@ -111,7 +130,7 @@ npm run sheet        # the barcode test sheet
   - `catalog.ts` brand and generic search. `fhir/` reads orders. `intent.ts` guesses the intended drug. `cabinet.ts` the two modes, ranking, risk and the pick decision. `hardstop.ts` the hard stop state machine. `dose.ts` the dose check. `scan/` barcodes and NDCs. `audit.ts` the log. `config.ts` every threshold.
   - `confusability/` the name mix-up score (trained model). `pickcheck.ts` the first version's check.
 - `src/web/`: the page, plain TypeScript and CSS.
-- `scripts/`: data builds and the reports.
+- `scripts/`: data builds, the reports, and the claims checker.
 - `tests/`: Vitest tests, including the Vanderbilt scenario end to end and a round trip through our own barcode images.
 - `model/`, `docs/`: the name mix-up model and its locked test.
 
@@ -124,12 +143,17 @@ All free and public. Details in `data/SOURCES.md`.
 - [RxNorm through RxNav](https://lhncbc.nlm.nih.gov/RxNav/APIs/): codes for reading FHIR orders.
 - [FDA Name Differentiation Project](https://www.fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/fda-name-differentiation-project) and the [ISMP look-alike list](https://online.ecri.org/hubfs/ISMP/Resources/ISMP_Look-Alike_Tallman_Letters.pdf) (2023).
 - [ISMP List of High-Alert Medications in Acute Care Settings](https://www.ismp.org/system/files/resources/2024-01/ISMP_HighAlert_AcuteCare_List_010924_MS5760.pdf) (2024).
+- FDA adverse event reports (FAERS) through openFDA, for the model and for the scale count in `docs/faers/`.
 
 The patients are synthetic. There is no real patient data anywhere in this project.
 
 ## Limits
 
-See `LIMITS.md`. In short: it is a demo, not connected to a real cabinet; the patients are made up; no nurse has used it; the reason lists for the hard stop were not reviewed by clinicians; and the barcode test used clean images, not a camera on a real vial.
+See [`LIMITS.md`](LIMITS.md). In short: it is a demo, not connected to a real cabinet; the patients are made up; no nurse has used it; the reason lists for the hard stop were not reviewed by clinicians; and the barcode test used clean images, not a camera on a real vial.
+
+## Built with
+
+Built by Kushagra Chaudhary with Claude (Anthropic, through Claude Code) as a coding and research assistant. The check itself uses no generative model at run time.
 
 ## License
 
