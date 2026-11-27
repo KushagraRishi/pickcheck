@@ -31,7 +31,7 @@ describe("the table of top 10 names", () => {
       const live = neighbors(name, UNIVERSE_NAMES, 10).map((n) => n.name);
       expect(top10Of(name), name).toEqual(live);
     }
-  });
+  }, 60_000); // scores about 200 names against the whole list: slow on shared CI machines
   it("stores the log-odds of the 10th neighbour", () => {
     const s = scorer();
     for (const name of sample.slice(0, 40)) {
