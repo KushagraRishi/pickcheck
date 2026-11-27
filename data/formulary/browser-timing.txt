@@ -1,0 +1,6 @@
+  Audit page (audit.html) in headless Chrome, built site served by vite preview, Puppeteer, one run each at 1440 and 375 wide, same machine.
+  971 drugs, 3,509 pairs found by the rank rule (table lookup) and described in slices of about 10 ms.
+  Whole run: 257 ms (1440 wide) and 265 ms (375 wide).
+  Longest block inside the run: 84 ms and 83 ms.
+  Longest long task seen by the browser: 98 ms and 97 ms, including page load.
+  Page width overflow: 0 px at both sizes. Page errors in the console: none.

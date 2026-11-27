@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Check a whole drug list for names that are easy to mix up, before a nurse opens the cabinet. It runs in your browser." />
+    <meta name="theme-color" content="#0FA58F" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>PickCheck audit</title>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/" aria-label="PickCheck, back to the cabinet">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="32" height="32" />
+        <span class="brand-name">PickCheck</span>
+      </a>
+      <a class="back" href="/">Back to the cabinet</a>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <span class="eyebrow">Cabinet audit</span>
+        <h1>Which drug names on your list are easy to mix up?</h1>
+        <p class="lede">Check a whole list before a nurse opens the cabinet. Nothing leaves your browser.</p>
+      </section>
+
+      <section class="card source" aria-labelledby="source-title">
+        <div class="source-text">
+          <h2 id="source-title" class="small-title">List</h2>
+          <p class="source-name" id="source-name">Loading</p>
+          <p class="source-sub" id="source-sub"></p>
+        </div>
+        <div class="source-actions">
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" />
+            <span class="drop-main">Drop a CSV here</span>
+            <span class="drop-sub">or choose a file</span>
+          </label>
+          <button type="button" class="link-btn" id="reset" hidden>Use the VA list again</button>
+        </div>
+      </section>
+
+      <section class="card progress" id="progress" hidden aria-live="polite">
+        <p id="progress-text">Working</p>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar-fill"></span></div>
+      </section>
+
+      <p class="notice" id="notice" hidden role="alert"></p>
+
+      <div id="results" hidden>
+        <section class="stats" id="stats" aria-label="Headline numbers"></section>
+
+        <section class="card block" aria-labelledby="pairs-title">
+          <div class="block-head">
+            <h2 id="pairs-title">Pairs to look at first</h2>
+            <div class="chips" id="chips" role="group" aria-label="Filter the pairs"></div>
+          </div>
+          <p class="muted">A pair is flagged when one drug is among the 10 nearest names of the other. Pairs that match both ways come first.</p>
+          <ol class="pairs" id="pairs"></ol>
+          <button type="button" class="btn btn-quiet" id="more" hidden>Show more</button>
+        </section>
+
+        <section class="card block" aria-labelledby="letters-title">
+          <h2 id="letters-title">Letters needed</h2>
+          <p class="muted" id="letters-lede"></p>
+          <div class="chart" id="chart" role="img" aria-label="Drugs by the number of typed letters needed"></div>
+          <div class="legend" id="legend"></div>
+          <ul class="ladder" id="ladder"></ul>
+        </section>
+
+        <section class="card block" aria-labelledby="storage-title">
+          <h2 id="storage-title">Keep these apart</h2>
+          <p class="muted" id="storage-lede"></p>
+          <ol class="pairs compact" id="storage"></ol>
+        </section>
+
+        <section class="actions" aria-label="Export">
+          <button type="button" class="btn" id="export-csv">Export pairs (CSV)</button>
+          <button type="button" class="btn btn-quiet" id="export-md">Export report</button>
+        </section>
+
+        <section class="limits" aria-labelledby="limits-title">
+          <h2 id="limits-title" class="small-title">Limits</h2>
+          <ul>
+            <li>A national list is not one cabinet. A real cabinet holds a part of it.</li>
+            <li>Ranks show how near two names are. They are not the chance of an error.</li>
+            <li>Tall man spellings here are suggestions. Pairs on the FDA and ISMP lists keep their official spelling.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/src/web/audit.ts"></script>
+  </body>
+</html>

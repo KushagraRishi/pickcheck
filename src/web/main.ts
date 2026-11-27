@@ -964,5 +964,6 @@ render();
 (window as unknown as Record<string, unknown>).__pickcheck = app;
 
 if (new URLSearchParams(location.search).get("demo") === "1") {
+  $("#audit-link").hidden = true;
   import("./demo").then((m) => m.runDemo(app));
 }
