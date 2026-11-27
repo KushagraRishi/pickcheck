@@ -1,0 +1,39 @@
+PickCheck barcode report
+Package index: 101760 packages of 46558 products (Prescription products whose dosage form starts with INJECTION, TABLET or CAPSULE (injectables and oral solids)).
+Built 2026-11-26 from the FDA NDC directory. File size 1.50 MB.
+
+Round trip on 300 real NDCs (every 339th package in the index, the same ones each run)
+  Each NDC is put in a GTIN, drawn as a barcode (bwip-js), read back from the image (zxing-wasm),
+  parsed (check digit, GS1 fields), and resolved to a hyphenated NDC by lookup in the index.
+  Barcodes made: 300 (200 GS1 DataMatrix with expiry, lot and serial; 100 UPC-A)
+  Decoded from the image: 300 of 300 (100.0%)
+  Parsed with a valid check digit: 300 of 300 (100.0%)
+  10 NDC digits read back unchanged: 300 of 300 (100.0%)
+  Resolved to exactly one package: 300 of 300 (100.0%)
+  Resolved to the right hyphenated NDC: 300 of 300 (100.0%)
+    GS1 DataMatrix: 200 of 200 (100.0%)
+    UPC-A: 100 of 100 (100.0%)
+    NDC format 4-4-2: 22 of 22 (100.0%)
+    NDC format 5-3-2: 168 of 168 (100.0%)
+    NDC format 5-4-1: 110 of 110 (100.0%)
+  Lot read back (DataMatrix only): 200 of 200 (100.0%)
+  Expiry read back (DataMatrix only): 200 of 200 (100.0%)
+  Failures: none
+
+Why the lookup is needed
+  A barcode holds 10 NDC digits with no hyphens. They can be split 4-4-2, 5-3-2 or 5-4-1.
+  Digits alone: every one of the 300 codes has 3 possible readings. 300 of 300 are ambiguous.
+  With the package list: 300 of 300 (100.0%) have exactly one reading that is a real package.
+  Over the whole FDA package file (219838 packages; counted when the index was built):
+    formats: 4-4-2: 17302, 5-3-2: 127829, 5-4-1: 74707
+    distinct 10-digit codes: 219834
+    10-digit codes shared by two different packages: 0
+    with only a list of labeler codes (no package list): 17302 codes have one reading left, 202450 have two, 82 have three
+    so 202532 of 219834 (92.1%) stay ambiguous until the package list is used.
+
+Codes that must be refused
+  One digit changed (check digit no longer fits): 300 of 300 (100.0%) refused
+  Valid GTIN that is not a drug code (does not start with 03): 300 of 300 (100.0%) refused
+
+Note: the barcodes are generated here, clean and straight. This tests the decoding, the GS1 parsing and the NDC
+lookup. It does not test a camera, glare, a curved vial or a worn label.

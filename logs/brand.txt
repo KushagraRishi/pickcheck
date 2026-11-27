@@ -1,0 +1,33 @@
+PickCheck brand search report
+Data: 2241 generic names and 2766 brand names from the FDA NDC directory (built 2026-11-26),
+plus 49 old brand names checked against Drugs@FDA (for example Versed, which the NDC directory no longer lists).
+
+Question: a nurse types the first letters of a BRAND name. Does the search show the right generic at all?
+  Today's cabinet: first letters of the generic name only (the Vanderbilt cabinet showed generic names only).
+  Brand-aware search: first letters of a generic, of an ingredient, or of a brand.
+
+  letters  today's search shows the right generic   brand-aware search shows it
+  2        413 of 2815 (14.7%)                      2815 of 2815 (100.0%)
+  3        334 of 2815 (11.9%)                      2815 of 2815 (100.0%)
+  4        207 of 2815 (7.4%)                       2815 of 2815 (100.0%)
+  5        106 of 2815 (3.8%)                       2815 of 2815 (100.0%)
+
+Two letters, today's search, in detail
+  Brand names where the right generic is not shown at all: 2402 of 2815 (85.3%)
+  Of those, the list is empty: 390 of 2402 (16.2%)
+  Of those, the list shows at least one ISMP high-alert drug: 1498 of 2402 (62.4%)
+  Of those, the list shows a high-alert drug from another drug class than the one wanted: 1139 of 2402 (47.4%)
+  Median number of other generics shown instead: 13
+
+The Vanderbilt search
+  "ve", today's search: 14 generics, first is vecuronium. midazolam shown: no.
+  "ve", brand-aware: 43 generics. midazolam shown: yes, through the brand name versed.
+  "versed", today's search: 0 results. Brand-aware: midazolam (Versed).
+
+Brands that name more than one generic (shown as separate rows, most products first)
+  38 brand names. Examples: acd -> citric acid and dextrose and trisodium citrate | citric acid and dextrose and sodium citrate; akynzeo -> fosnetupitant and palonosetron | netupitant and palonosetron; allday -> potassium nitrate and sodium fluoride | sodium fluoride; alymsys -> bevacizumab | bevacizumab-maly
+  Brand names of combination products: 516 (for example percocet -> acetaminophen and oxycodone).
+
+Note: the brand-aware column is 100% by design. It searches the same brand list the test is built from.
+The measured part is the first column: how often a generic-only search cannot find the drug behind a brand name,
+and how often a high-alert drug is on the screen instead.

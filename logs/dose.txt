@@ -1,0 +1,46 @@
+PickCheck dose check report
+Data: 8838 real strength and form rows for 2056 generics, from the FDA NDC directory (built 2026-11-26).
+Rules: flag more than 4 units for one dose; flag 10 or more units, or a tablet 10 times the dose (ten-fold);
+flag less than half a tablet; flag a volume under 0.1 mL (not for drugs measured in units, such as insulin);
+caution when one vial holds 10 or more doses.
+
+1. Refusals: can the product be compared with a dose at all? (dose asked in the product's own unit)
+  Comparable: 7103 of 8838 (80.4%)
+  Refused, more than one drug in the product: 1090 of 8838 (12.3%)
+  Refused, strength is per gram, per hour or per something else, not per tablet, vial or mL: 515 of 8838 (5.8%)
+  Refused, strength unit not understood (percent by weight, allergen units and so on): 130 of 8838 (1.5%)
+  These are counted apart from the results below. A refusal is shown to the nurse as 'the dose was not checked'.
+
+2. Generated doses against 3927 real products sold as single units (tablets, capsules, single vials)
+  Correct doses (dose = 1 unit, 2 units, half a unit of the product's own strength)
+    dose = 1 x strength: passed 3927 of 3927 (100.0%), caution 0, flagged 0, refused 0
+    dose = 2 x strength: passed 3927 of 3927 (100.0%), caution 0, flagged 0, refused 0
+    dose = 0.5 x strength: passed 3927 of 3927 (100.0%), caution 0, flagged 0, refused 0
+  Ten-fold doses
+    dose = 10 x strength: flagged 3927 of 3927 (100.0%) (as ten-fold: 3927), caution 0 of 3927 (0.0%), passed 0, refused 0
+    dose = 0.1 x strength: flagged 3698 of 3927 (94.2%) (as ten-fold: 3698), caution 229 of 3927 (5.8%), passed 0, refused 0
+  By design: these doses are built from the product's own strength, so the pass and flag rates follow from the rules.
+  For 0.1 x strength, tablets and capsules are flagged (ten-fold). Vials get a caution instead of a flag,
+  because a vial that holds 10 doses is normal for some drugs (insulin, heparin).
+
+3. Wrong strength of the right drug (real product pairs, tablets and capsules)
+  For every generic with two or more real strengths: the order is for one unit of strength A, the pick is strength B.
+  Ordered pairs: 8794, over 624 generics.
+  Generics with two real strengths 10 times apart or more: 100 of 624 (16.0%)
+  Pairs 10 times apart or more: 606. Flagged 606 of 606 (100.0%), caution 0, passed 0.
+  Pairs less than 10 times apart: 8188. Passed 3174 of 8188 (38.8%), caution 2614 of 8188 (31.9%), flagged 2400 of 8188 (29.3%).
+    (A flag on a near pair is not a false alarm: it means the pick needs more than 4 units or less than half of one.)
+  Examples of flagged picks:
+    alendronate: order 5 mg, picked 70 mg/1 tablet -> One tablet is 14 times the dose. Check for a ten times error.
+    alprazolam: order 0.25 mg, picked 3 mg/1 tablet -> One tablet is 12 times the dose. Check for a ten times error.
+    amitriptyline: order 10 mg, picked 100 mg/1 tablet -> One tablet is 10 times the dose. Check for a ten times error.
+    apixaban: order 0.15 mg, picked 2.5 mg/1 tablet -> One tablet is 16.67 times the dose. Check for a ten times error.
+    aripiprazole: order 2 mg, picked 20 mg/1 tablet -> One tablet is 10 times the dose. Check for a ten times error.
+    atomoxetine: order 10 mg, picked 100 mg/1 capsule -> One capsule is 10 times the dose. Check for a ten times error.
+
+4. The orders of the synthetic patients, against the real products for the ordered drug and route
+  Active orders with a known drug: 39
+  At least one real product fits the dose: 32
+  Best product gets a caution: 0. Best product is flagged: 0.
+  Refused: combination 2, rate 3. No product of that route in the data: 2.
+  (per_kg: dose per kg and no weight. rate: a drip rate. combination: more than one drug. no_dose: free-text order.)
