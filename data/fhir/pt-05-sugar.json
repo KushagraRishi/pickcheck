@@ -1,0 +1,435 @@
+{
+  "resourceType": "Bundle",
+  "id": "pt-05-sugar-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-26T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:pickcheck:Patient/pt-05-sugar",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-05-sugar",
+        "meta": {
+          "tag": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:pickcheck:synthetic-patient",
+            "value": "pt-05-sugar"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Test",
+            "given": [
+              "Elle"
+            ],
+            "text": "Elle Test"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1979-05-27"
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:Encounter/pt-05-sugar-enc",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "pt-05-sugar-enc",
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/pt-05-sugar"
+        },
+        "period": {
+          "start": "2026-11-25T08:00:00Z"
+        },
+        "reasonCode": [
+          {
+            "text": "High blood sugar."
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "display": "Room 9"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-05-sugar-rx-01",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-05-sugar-rx-01",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "86009",
+              "display": "insulin lispro"
+            }
+          ],
+          "text": "insulin lispro"
+        },
+        "subject": {
+          "reference": "Patient/pt-05-sugar"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-05-sugar-enc"
+        },
+        "authoredOn": "2026-11-26T08:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "6 units subcut with meals",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "34206005",
+                  "display": "Subcutaneous route"
+                }
+              ],
+              "text": "subcut"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 6,
+                  "unit": "units"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-05-sugar-rx-02",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-05-sugar-rx-02",
+        "status": "active",
+        "intent": "order",
+        "contained": [
+          {
+            "resourceType": "Medication",
+            "id": "med",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                  "code": "274783",
+                  "display": "insulin glargine"
+                }
+              ],
+              "text": "Lantus"
+            }
+          }
+        ],
+        "medicationReference": {
+          "reference": "#med"
+        },
+        "subject": {
+          "reference": "Patient/pt-05-sugar"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-05-sugar-enc"
+        },
+        "authoredOn": "2026-11-26T09:07:00Z",
+        "dosageInstruction": [
+          {
+            "text": "20 units subcut at bedtime",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "34206005",
+                  "display": "Subcutaneous route"
+                }
+              ],
+              "text": "subcut"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 20,
+                  "unit": "units"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-05-sugar-rx-03",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-05-sugar-rx-03",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "29046",
+              "display": "lisinopril"
+            }
+          ],
+          "text": "lisinopril"
+        },
+        "subject": {
+          "reference": "Patient/pt-05-sugar"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-05-sugar-enc"
+        },
+        "authoredOn": "2026-11-26T10:14:00Z",
+        "dosageInstruction": [
+          {
+            "text": "10 mg oral daily",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 10,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-05-sugar-rx-04",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-05-sugar-rx-04",
+        "status": "on-hold",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6809",
+              "display": "metformin"
+            }
+          ],
+          "text": "metformin"
+        },
+        "subject": {
+          "reference": "Patient/pt-05-sugar"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-05-sugar-enc"
+        },
+        "authoredOn": "2026-11-26T11:21:00Z",
+        "dosageInstruction": [
+          {
+            "text": "500 mg oral twice a day",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 500,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-05-sugar-rx-05",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-05-sugar-rx-05",
+        "status": "stopped",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "4821",
+              "display": "glipizide"
+            }
+          ],
+          "text": "glipizide"
+        },
+        "subject": {
+          "reference": "Patient/pt-05-sugar"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-05-sugar-enc"
+        },
+        "authoredOn": "2026-11-26T12:28:00Z",
+        "dosageInstruction": [
+          {
+            "text": "5 mg oral daily",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 5,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-05-sugar-rx-06",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-05-sugar-rx-06",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "4832",
+              "display": "glucagon"
+            }
+          ],
+          "text": "glucagon"
+        },
+        "subject": {
+          "reference": "Patient/pt-05-sugar"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-05-sugar-enc"
+        },
+        "authoredOn": "2026-11-26T13:35:00Z",
+        "reasonCode": [
+          {
+            "text": "Very low blood sugar"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "1 mg IM once as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "78421000",
+                  "display": "Intramuscular route"
+                }
+              ],
+              "text": "IM"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 1,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "pending"
+          }
+        ]
+      }
+    }
+  ]
+}

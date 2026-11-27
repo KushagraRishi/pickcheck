@@ -1,6 +1,6 @@
 # Data sources
 
-All three files are free and public. Nothing here needs an API key.
+Every file here is built from free, public sources. Nothing needs an API key.
 
 ## drugs.json
 
@@ -33,3 +33,49 @@ FDA also publishes the same directory as JSON through openFDA (https://download.
 - Matching to drugs.json uses the FDA class names (`epc`), exact generic names (`names`), and routes (`routes`) for the entries ISMP limits to a route, like IV. Entries marked `"mapped": false` depend on strength, volume or setting (hypertonic saline, dextrose 20% or more, sterile water 100 mL or more), which the NDC product file cannot tell apart, so they never match.
 - Loperamide is left out of the opioid class: it has the FDA opioid agonist class, but it is an antidiarrheal that acts in the gut.
 - The FDA Kinase Inhibitor class also tags a few kinase inhibitors used outside cancer care (for example nintedanib). We kept them under chemotherapy.
+
+## brands.json
+
+- Source: the same FDA NDC product file, `PROPRIETARYNAME` column. Built by `scripts/build-data.mjs`.
+- A proprietary name is kept as a brand when it is not just the generic name again. Labelers often write "Midazolam" or "Heparin Sodium in Dextrose" in that column; those are dropped. Text after the first digit is cut, so "Humulin 70/30" becomes "humulin".
+- A brand can point to several generics (38 do). They are listed with the generic on the most products first.
+- `main` gives, for each generic, the brand on the most products. That is the brand shown as "generic (Brand)".
+
+## legacy-brands.json
+
+- Source: Drugs@FDA, through the openFDA API. https://open.fda.gov/apis/drug/drugsfda/ Built by `scripts/build-legacy-brands.mjs` (`npm run data:legacy`).
+- Why: the NDC directory lists what is sold now. Versed is no longer sold under that name, so it is not there. Nurses still say it.
+- How: the script holds a list of 129 brand names that are common in hospital speech. Each is looked up by exact brand name. A name is kept only if Drugs@FDA has it, its active ingredient is a generic in `drugs.json`, and `brands.json` does not already have it. 49 were kept. Each entry records the application numbers as proof (Versed: NDA018654 and NDA020942).
+- The list of names to look up was written by us. What is in the file is what Drugs@FDA answered.
+
+## strengths.json
+
+- Source: the same FDA NDC product file, `ACTIVE_NUMERATOR_STRENGTH` and `ACTIVE_INGRED_UNIT` columns. Built by `scripts/build-data.mjs`.
+- For each generic: every distinct "strength|dosage form" pair, as FDA writes it ("5 mg/mL|injection, solution"). 8,838 rows for 2,056 generics. Used by the dose check.
+
+## packages.json
+
+- Source: the FDA NDC package file (`package.txt` in the same zip), joined to the product file. Built by `scripts/build-data.mjs`.
+- Kept: packages of prescription products whose dosage form starts with INJECTION, TABLET or CAPSULE. That is 101,760 packages of 46,558 products, in 1.5 MB. The whole file has 219,838 packages; keeping all of them would roughly double the size, and a cabinet pocket mostly holds vials, syringes, tablets and capsules. The page loads this file only when a scan is first used.
+- For liquids, the volume of the innermost container is read from the package description ("2 mL in 1 VIAL").
+- `source.wholeFile` holds counts over the whole FDA package file, made at build time: how many packages use each NDC layout, and how many 10-digit codes stay unclear without the package list.
+
+## rxnorm.json
+
+- Source: RxNorm, through the RxNav API of the US National Library of Medicine. https://lhncbc.nlm.nih.gov/RxNav/APIs/ Built by `scripts/build-rxnorm.mjs` (`npm run data:rxnorm`).
+- Each generic name in `drugs.json` is looked up by name. 1,984 RxNorm concept ids for 1,981 of 2,056 generics (kits are left out). These are ingredient-level ids.
+
+## fhir/
+
+- Made by `scripts/build-fhir.mjs` (`npm run data:fhir`). 8 synthetic patients as HL7 FHIR R4 Bundles: Patient, Encounter, MedicationRequest, and Medication where an order points to one.
+- Nothing here comes from a real person. Each Bundle and each Patient carries the FHIR test-data tag (`HTEST`).
+- Ingredient codes come from `rxnorm.json`. Three orders use product-level RxNorm codes, looked up in RxNav on 2026-11-26, to show the fallback to text.
+
+## test-barcodes.json
+
+- Made by `scripts/build-test-sheet.ts` (`npm run sheet`), with the page `public/test-barcodes.html` and the images in `public/vials/`.
+- The NDCs are real, picked from `packages.json`. Lot numbers, serial numbers and expiry dates are made up.
+
+## confusion/
+
+- Built and described by the name-confusion model part of the project. See `docs/`.

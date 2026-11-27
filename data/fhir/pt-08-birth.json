@@ -1,0 +1,356 @@
+{
+  "resourceType": "Bundle",
+  "id": "pt-08-birth-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-26T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:pickcheck:Patient/pt-08-birth",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-08-birth",
+        "meta": {
+          "tag": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:pickcheck:synthetic-patient",
+            "value": "pt-08-birth"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Test",
+            "given": [
+              "Hana"
+            ],
+            "text": "Hana Test"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1997-09-30"
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:Encounter/pt-08-birth-enc",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "pt-08-birth-enc",
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/pt-08-birth"
+        },
+        "period": {
+          "start": "2026-11-25T08:00:00Z"
+        },
+        "reasonCode": [
+          {
+            "text": "After delivery."
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "display": "Labor and delivery 1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-08-birth-rx-01",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-08-birth-rx-01",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "7824",
+              "display": "oxytocin"
+            }
+          ],
+          "text": "oxytocin"
+        },
+        "subject": {
+          "reference": "Patient/pt-08-birth"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-08-birth-enc"
+        },
+        "authoredOn": "2026-11-26T08:00:00Z",
+        "reasonCode": [
+          {
+            "text": "Bleeding after delivery"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "10 units IM once",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "78421000",
+                  "display": "Intramuscular route"
+                }
+              ],
+              "text": "IM"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 10,
+                  "unit": "units"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-08-birth-rx-02",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-08-birth-rx-02",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "5640",
+              "display": "ibuprofen"
+            }
+          ],
+          "text": "ibuprofen"
+        },
+        "subject": {
+          "reference": "Patient/pt-08-birth"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-08-birth-enc"
+        },
+        "authoredOn": "2026-11-26T09:07:00Z",
+        "reasonCode": [
+          {
+            "text": "Pain"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "600 mg oral every 6 hours",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 600,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-08-birth-rx-03",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-08-birth-rx-03",
+        "status": "active",
+        "intent": "order",
+        "medicationReference": {
+          "reference": "Medication/pt-08-birth-rx-03-med"
+        },
+        "subject": {
+          "reference": "Patient/pt-08-birth"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-08-birth-enc"
+        },
+        "authoredOn": "2026-11-26T10:14:00Z",
+        "reasonCode": [
+          {
+            "text": "High blood pressure in pregnancy"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "4 g IV once",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 4,
+                  "unit": "g",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "g"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-08-birth-rx-04",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-08-birth-rx-04",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Methergine 0.2 mg IM once"
+        },
+        "subject": {
+          "reference": "Patient/pt-08-birth"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-08-birth-enc"
+        },
+        "authoredOn": "2026-11-26T11:21:00Z",
+        "reasonCode": [
+          {
+            "text": "Bleeding after delivery"
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-08-birth-rx-05",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-08-birth-rx-05",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "docusate sodium"
+        },
+        "subject": {
+          "reference": "Patient/pt-08-birth"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-08-birth-enc"
+        },
+        "authoredOn": "2026-11-26T12:28:00Z",
+        "dosageInstruction": [
+          {
+            "text": "100 mg oral twice a day",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 100,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:Medication/pt-08-birth-rx-03-med",
+      "resource": {
+        "resourceType": "Medication",
+        "id": "pt-08-birth-rx-03-med",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6585",
+              "display": "magnesium sulfate"
+            }
+          ],
+          "text": "magnesium sulfate"
+        }
+      }
+    }
+  ]
+}

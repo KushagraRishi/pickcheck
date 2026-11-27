@@ -1,0 +1,444 @@
+{
+  "resourceType": "Bundle",
+  "id": "pt-04-icu-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-26T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:pickcheck:Patient/pt-04-icu",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-04-icu",
+        "meta": {
+          "tag": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:pickcheck:synthetic-patient",
+            "value": "pt-04-icu"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Test",
+            "given": [
+              "Dev"
+            ],
+            "text": "Dev Test"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1972-01-09"
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:Encounter/pt-04-icu-enc",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "pt-04-icu-enc",
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/pt-04-icu"
+        },
+        "period": {
+          "start": "2026-11-25T08:00:00Z"
+        },
+        "reasonCode": [
+          {
+            "text": "Pneumonia. On a ventilator."
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "display": "ICU 2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-04-icu-rx-01",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-04-icu-rx-01",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "8782",
+              "display": "propofol"
+            }
+          ],
+          "text": "propofol"
+        },
+        "subject": {
+          "reference": "Patient/pt-04-icu"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-04-icu-enc"
+        },
+        "authoredOn": "2026-11-26T08:00:00Z",
+        "reasonCode": [
+          {
+            "text": "Sedation on the ventilator"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "20 mcg/kg/min IV continuous",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "rateQuantity": {
+                  "value": 20,
+                  "unit": "mcg/kg/min"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-04-icu-rx-02",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-04-icu-rx-02",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "4337",
+              "display": "fentanyl"
+            }
+          ],
+          "text": "fentanyl"
+        },
+        "subject": {
+          "reference": "Patient/pt-04-icu"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-04-icu-enc"
+        },
+        "authoredOn": "2026-11-26T09:07:00Z",
+        "reasonCode": [
+          {
+            "text": "Pain"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "50 mcg IV every hour as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 50,
+                  "unit": "mcg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "ug"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-04-icu-rx-03",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-04-icu-rx-03",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "68139",
+              "display": "rocuronium"
+            }
+          ],
+          "text": "rocuronium"
+        },
+        "subject": {
+          "reference": "Patient/pt-04-icu"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-04-icu-enc"
+        },
+        "authoredOn": "2026-11-26T10:14:00Z",
+        "reasonCode": [
+          {
+            "text": "Intubation"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "50 mg IV once",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 50,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-04-icu-rx-04",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-04-icu-rx-04",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "7512",
+              "display": "norepinephrine"
+            }
+          ],
+          "text": "norepinephrine"
+        },
+        "subject": {
+          "reference": "Patient/pt-04-icu"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-04-icu-enc"
+        },
+        "authoredOn": "2026-11-26T11:21:00Z",
+        "reasonCode": [
+          {
+            "text": "Low blood pressure"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "5 mcg/min IV continuous",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "rateQuantity": {
+                  "value": 5,
+                  "unit": "mcg/min"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-04-icu-rx-05",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-04-icu-rx-05",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "74169",
+              "display": "piperacillin and tazobactam"
+            }
+          ],
+          "text": "piperacillin / tazobactam (Zosyn)"
+        },
+        "subject": {
+          "reference": "Patient/pt-04-icu"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-04-icu-enc"
+        },
+        "authoredOn": "2026-11-26T12:28:00Z",
+        "dosageInstruction": [
+          {
+            "text": "4.5 g IV every 6 hours",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 4.5,
+                  "unit": "g",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "g"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-04-icu-rx-06",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-04-icu-rx-06",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "48937",
+              "display": "dexmedetomidine"
+            }
+          ],
+          "text": "dexmedetomidine"
+        },
+        "subject": {
+          "reference": "Patient/pt-04-icu"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-04-icu-enc"
+        },
+        "authoredOn": "2026-11-26T13:35:00Z",
+        "reasonCode": [
+          {
+            "text": "Sedation"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "0.4 mcg/kg/h IV continuous",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "rateQuantity": {
+                  "value": 0.4,
+                  "unit": "mcg/kg/h"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "pending"
+          }
+        ]
+      }
+    }
+  ]
+}

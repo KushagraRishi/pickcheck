@@ -1,0 +1,61 @@
+{
+  "note": "Synthetic patients for the PickCheck demo. All made up. No real patient data.",
+  "patients": [
+    {
+      "id": "pt-01-scan",
+      "file": "pt-01-scan.json",
+      "name": "Ana Test",
+      "room": "Room 12",
+      "orders": 5
+    },
+    {
+      "id": "pt-02-hip",
+      "file": "pt-02-hip.json",
+      "name": "Ben Test",
+      "room": "Room 4",
+      "orders": 6
+    },
+    {
+      "id": "pt-03-heart",
+      "file": "pt-03-heart.json",
+      "name": "Cora Test",
+      "room": "Room 7",
+      "orders": 7
+    },
+    {
+      "id": "pt-04-icu",
+      "file": "pt-04-icu.json",
+      "name": "Dev Test",
+      "room": "ICU 2",
+      "orders": 6
+    },
+    {
+      "id": "pt-05-sugar",
+      "file": "pt-05-sugar.json",
+      "name": "Elle Test",
+      "room": "Room 9",
+      "orders": 6
+    },
+    {
+      "id": "pt-06-child",
+      "file": "pt-06-child.json",
+      "name": "Finn Test",
+      "room": "Peds 3",
+      "orders": 6
+    },
+    {
+      "id": "pt-07-chemo",
+      "file": "pt-07-chemo.json",
+      "name": "Gia Test",
+      "room": "Room 15",
+      "orders": 6
+    },
+    {
+      "id": "pt-08-birth",
+      "file": "pt-08-birth.json",
+      "name": "Hana Test",
+      "room": "Labor and delivery 1",
+      "orders": 5
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "resourceType": "Bundle",
+  "id": "pt-03-heart-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-26T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:pickcheck:Patient/pt-03-heart",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-03-heart",
+        "meta": {
+          "tag": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:pickcheck:synthetic-patient",
+            "value": "pt-03-heart"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Test",
+            "given": [
+              "Cora"
+            ],
+            "text": "Cora Test"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1945-11-20"
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:Encounter/pt-03-heart-enc",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "pt-03-heart-enc",
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/pt-03-heart"
+        },
+        "period": {
+          "start": "2026-11-25T08:00:00Z"
+        },
+        "reasonCode": [
+          {
+            "text": "Heart failure."
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "display": "Room 7"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-03-heart-rx-01",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-03-heart-rx-01",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "4603",
+              "display": "furosemide"
+            }
+          ],
+          "text": "furosemide"
+        },
+        "subject": {
+          "reference": "Patient/pt-03-heart"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-03-heart-enc"
+        },
+        "authoredOn": "2026-11-26T08:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "40 mg IV twice a day",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 40,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-03-heart-rx-02",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-03-heart-rx-02",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6918",
+              "display": "metoprolol"
+            }
+          ],
+          "text": "metoprolol tartrate 25 mg tablet"
+        },
+        "subject": {
+          "reference": "Patient/pt-03-heart"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-03-heart-enc"
+        },
+        "authoredOn": "2026-11-26T09:07:00Z",
+        "dosageInstruction": [
+          {
+            "text": "25 mg oral twice a day",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 25,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-03-heart-rx-03",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-03-heart-rx-03",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "8591",
+              "display": "potassium chloride"
+            }
+          ],
+          "text": "potassium chloride"
+        },
+        "subject": {
+          "reference": "Patient/pt-03-heart"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-03-heart-enc"
+        },
+        "authoredOn": "2026-11-26T10:14:00Z",
+        "dosageInstruction": [
+          {
+            "text": "20 mEq oral daily",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 20,
+                  "unit": "mEq"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-03-heart-rx-04",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-03-heart-rx-04",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "235473",
+              "display": "heparin"
+            }
+          ],
+          "text": "heparin"
+        },
+        "subject": {
+          "reference": "Patient/pt-03-heart"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-03-heart-enc"
+        },
+        "authoredOn": "2026-11-26T11:21:00Z",
+        "reasonCode": [
+          {
+            "text": "Clot prevention"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "5000 units subcut every 8 hours",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "34206005",
+                  "display": "Subcutaneous route"
+                }
+              ],
+              "text": "subcut"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 5000,
+                  "unit": "units"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-03-heart-rx-05",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-03-heart-rx-05",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "3407",
+              "display": "digoxin"
+            }
+          ],
+          "text": "digoxin"
+        },
+        "subject": {
+          "reference": "Patient/pt-03-heart"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-03-heart-enc"
+        },
+        "authoredOn": "2026-11-26T12:28:00Z",
+        "dosageInstruction": [
+          {
+            "text": "0.125 mg oral daily",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 0.125,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-03-heart-rx-06",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-03-heart-rx-06",
+        "status": "on-hold",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "11289",
+              "display": "warfarin"
+            }
+          ],
+          "text": "warfarin"
+        },
+        "subject": {
+          "reference": "Patient/pt-03-heart"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-03-heart-enc"
+        },
+        "authoredOn": "2026-11-26T13:35:00Z",
+        "dosageInstruction": [
+          {
+            "text": "5 mg oral daily",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 5,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-03-heart-rx-07",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-03-heart-rx-07",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "5470",
+              "display": "hydralazine"
+            }
+          ],
+          "text": "hydralazine"
+        },
+        "subject": {
+          "reference": "Patient/pt-03-heart"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-03-heart-enc"
+        },
+        "authoredOn": "2026-11-26T14:42:00Z",
+        "reasonCode": [
+          {
+            "text": "High blood pressure"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "10 mg IV every 6 hours as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 10,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "pending"
+          }
+        ]
+      }
+    }
+  ]
+}

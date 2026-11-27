@@ -1,0 +1,413 @@
+{
+  "resourceType": "Bundle",
+  "id": "pt-06-child-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-26T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:pickcheck:Patient/pt-06-child",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-06-child",
+        "meta": {
+          "tag": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:pickcheck:synthetic-patient",
+            "value": "pt-06-child"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Test",
+            "given": [
+              "Finn"
+            ],
+            "text": "Finn Test"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "2017-08-16"
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:Encounter/pt-06-child-enc",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "pt-06-child-enc",
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/pt-06-child"
+        },
+        "period": {
+          "start": "2026-11-25T08:00:00Z"
+        },
+        "reasonCode": [
+          {
+            "text": "Seizure."
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "display": "Peds 3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-06-child-rx-01",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-06-child-rx-01",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "114477",
+              "display": "levetiracetam"
+            }
+          ],
+          "text": "levetiracetam"
+        },
+        "subject": {
+          "reference": "Patient/pt-06-child"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-06-child-enc"
+        },
+        "authoredOn": "2026-11-26T08:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "250 mg oral twice a day",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 250,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-06-child-rx-02",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-06-child-rx-02",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1665188",
+              "display": "1 ML lorazepam 2 MG/ML Injection"
+            }
+          ],
+          "text": "1 ML lorazepam 2 MG/ML Injection"
+        },
+        "subject": {
+          "reference": "Patient/pt-06-child"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-06-child-enc"
+        },
+        "authoredOn": "2026-11-26T09:07:00Z",
+        "reasonCode": [
+          {
+            "text": "Seizure longer than 5 minutes"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "1 mg IV once as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 1,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-06-child-rx-03",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-06-child-rx-03",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "161",
+              "display": "acetaminophen"
+            }
+          ],
+          "text": "acetaminophen"
+        },
+        "subject": {
+          "reference": "Patient/pt-06-child"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-06-child-enc"
+        },
+        "authoredOn": "2026-11-26T10:14:00Z",
+        "reasonCode": [
+          {
+            "text": "Fever"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "15 mg/kg oral every 6 hours as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 15,
+                  "unit": "mg/kg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-06-child-rx-04",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-06-child-rx-04",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "3322",
+              "display": "diazepam"
+            }
+          ],
+          "text": "diazepam"
+        },
+        "subject": {
+          "reference": "Patient/pt-06-child"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-06-child-enc"
+        },
+        "authoredOn": "2026-11-26T11:21:00Z",
+        "reasonCode": [
+          {
+            "text": "Seizure"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "5 mg rectal once as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "37161004",
+                  "display": "Rectal route"
+                }
+              ],
+              "text": "rectal"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 5,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-06-child-rx-05",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-06-child-rx-05",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Magic mouthwash"
+        },
+        "subject": {
+          "reference": "Patient/pt-06-child"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-06-child-enc"
+        },
+        "authoredOn": "2026-11-26T12:28:00Z",
+        "dosageInstruction": [
+          {
+            "text": "5 mL swish and spit"
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-06-child-rx-06",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-06-child-rx-06",
+        "status": "entered-in-error",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "7052",
+              "display": "morphine"
+            }
+          ],
+          "text": "morphine"
+        },
+        "subject": {
+          "reference": "Patient/pt-06-child"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-06-child-enc"
+        },
+        "authoredOn": "2026-11-26T13:35:00Z",
+        "dosageInstruction": [
+          {
+            "text": "2 mg IV once",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 2,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "pending"
+          }
+        ]
+      }
+    }
+  ]
+}

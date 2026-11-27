@@ -1,0 +1,389 @@
+{
+  "resourceType": "Bundle",
+  "id": "pt-01-scan-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-26T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:pickcheck:Patient/pt-01-scan",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-01-scan",
+        "meta": {
+          "tag": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:pickcheck:synthetic-patient",
+            "value": "pt-01-scan"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Test",
+            "given": [
+              "Ana"
+            ],
+            "text": "Ana Test"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1951-03-14"
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:Encounter/pt-01-scan-enc",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "pt-01-scan-enc",
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/pt-01-scan"
+        },
+        "period": {
+          "start": "2026-11-25T08:00:00Z"
+        },
+        "reasonCode": [
+          {
+            "text": "Head injury. Scan today."
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "display": "Room 12"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-01-scan-rx-01",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-01-scan-rx-01",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6960",
+              "display": "midazolam"
+            }
+          ],
+          "text": "Versed 2 mg IV once before the scan"
+        },
+        "subject": {
+          "reference": "Patient/pt-01-scan"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-01-scan-enc"
+        },
+        "authoredOn": "2026-11-26T08:00:00Z",
+        "reasonCode": [
+          {
+            "text": "Anxiety before a scan"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "2 mg IV once",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 2,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-01-scan-rx-02",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-01-scan-rx-02",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "161",
+              "display": "acetaminophen"
+            }
+          ],
+          "text": "acetaminophen"
+        },
+        "subject": {
+          "reference": "Patient/pt-01-scan"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-01-scan-enc"
+        },
+        "authoredOn": "2026-11-26T09:07:00Z",
+        "reasonCode": [
+          {
+            "text": "Pain"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "650 mg oral every 6 hours as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 650,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-01-scan-rx-03",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-01-scan-rx-03",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "114477",
+              "display": "levetiracetam"
+            }
+          ],
+          "text": "levetiracetam"
+        },
+        "subject": {
+          "reference": "Patient/pt-01-scan"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-01-scan-enc"
+        },
+        "authoredOn": "2026-11-26T10:14:00Z",
+        "reasonCode": [
+          {
+            "text": "Seizure prevention"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "500 mg IV every 12 hours",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 500,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-01-scan-rx-04",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-01-scan-rx-04",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1740467",
+              "display": "2 ML ondansetron 2 MG/ML Injection"
+            }
+          ],
+          "text": "2 ML ondansetron 2 MG/ML Injection"
+        },
+        "subject": {
+          "reference": "Patient/pt-01-scan"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-01-scan-enc"
+        },
+        "authoredOn": "2026-11-26T11:21:00Z",
+        "reasonCode": [
+          {
+            "text": "Nausea"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "4 mg IV every 8 hours as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 4,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-01-scan-rx-05",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-01-scan-rx-05",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "40790",
+              "display": "pantoprazole"
+            }
+          ],
+          "text": "pantoprazole"
+        },
+        "subject": {
+          "reference": "Patient/pt-01-scan"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-01-scan-enc"
+        },
+        "authoredOn": "2026-11-26T12:28:00Z",
+        "dosageInstruction": [
+          {
+            "text": "40 mg oral daily",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 40,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    }
+  ]
+}

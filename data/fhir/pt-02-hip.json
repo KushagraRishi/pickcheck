@@ -1,0 +1,420 @@
+{
+  "resourceType": "Bundle",
+  "id": "pt-02-hip-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-26T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:pickcheck:Patient/pt-02-hip",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-02-hip",
+        "meta": {
+          "tag": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:pickcheck:synthetic-patient",
+            "value": "pt-02-hip"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Test",
+            "given": [
+              "Ben"
+            ],
+            "text": "Ben Test"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1958-07-02"
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:Encounter/pt-02-hip-enc",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "pt-02-hip-enc",
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/pt-02-hip"
+        },
+        "period": {
+          "start": "2026-11-25T08:00:00Z"
+        },
+        "reasonCode": [
+          {
+            "text": "Hip replacement, day 1."
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "display": "Room 4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-02-hip-rx-01",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-02-hip-rx-01",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1433251",
+              "display": "0.5 ML hydromorphone hydrochloride 1 MG/ML Prefilled Syringe"
+            }
+          ],
+          "text": "0.5 ML hydromorphone hydrochloride 1 MG/ML Prefilled Syringe"
+        },
+        "subject": {
+          "reference": "Patient/pt-02-hip"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-02-hip-enc"
+        },
+        "authoredOn": "2026-11-26T08:00:00Z",
+        "reasonCode": [
+          {
+            "text": "Severe pain"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "0.5 mg IV every 3 hours as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 0.5,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-02-hip-rx-02",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-02-hip-rx-02",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "67108",
+              "display": "enoxaparin"
+            }
+          ],
+          "text": "enoxaparin"
+        },
+        "subject": {
+          "reference": "Patient/pt-02-hip"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-02-hip-enc"
+        },
+        "authoredOn": "2026-11-26T09:07:00Z",
+        "reasonCode": [
+          {
+            "text": "Clot prevention"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "40 mg subcut daily",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "34206005",
+                  "display": "Subcutaneous route"
+                }
+              ],
+              "text": "subcut"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 40,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-02-hip-rx-03",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-02-hip-rx-03",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "2180",
+              "display": "cefazolin"
+            }
+          ],
+          "text": "cefazolin"
+        },
+        "subject": {
+          "reference": "Patient/pt-02-hip"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-02-hip-enc"
+        },
+        "authoredOn": "2026-11-26T10:14:00Z",
+        "dosageInstruction": [
+          {
+            "text": "2 g IV every 8 hours",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 2,
+                  "unit": "g",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "g"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-02-hip-rx-04",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-02-hip-rx-04",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Percocet"
+        },
+        "subject": {
+          "reference": "Patient/pt-02-hip"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-02-hip-enc"
+        },
+        "authoredOn": "2026-11-26T11:21:00Z",
+        "reasonCode": [
+          {
+            "text": "Pain"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "1 tablet by mouth every 6 hours as needed",
+            "asNeededBoolean": true
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-02-hip-rx-05",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-02-hip-rx-05",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "5553",
+              "display": "hydroxyzine"
+            }
+          ],
+          "text": "hydroxyzine"
+        },
+        "subject": {
+          "reference": "Patient/pt-02-hip"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-02-hip-enc"
+        },
+        "authoredOn": "2026-11-26T12:28:00Z",
+        "reasonCode": [
+          {
+            "text": "Itching"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "25 mg oral every 6 hours as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 25,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-02-hip-rx-06",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-02-hip-rx-06",
+        "status": "stopped",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "35827",
+              "display": "ketorolac"
+            }
+          ],
+          "text": "ketorolac"
+        },
+        "subject": {
+          "reference": "Patient/pt-02-hip"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-02-hip-enc"
+        },
+        "authoredOn": "2026-11-26T13:35:00Z",
+        "dosageInstruction": [
+          {
+            "text": "15 mg IV every 6 hours",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 15,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    }
+  ]
+}

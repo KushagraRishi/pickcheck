@@ -1,0 +1,449 @@
+{
+  "resourceType": "Bundle",
+  "id": "pt-07-chemo-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-26T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:pickcheck:Patient/pt-07-chemo",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-07-chemo",
+        "meta": {
+          "tag": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:pickcheck:synthetic-patient",
+            "value": "pt-07-chemo"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Test",
+            "given": [
+              "Gia"
+            ],
+            "text": "Gia Test"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1964-02-11"
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:Encounter/pt-07-chemo-enc",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "pt-07-chemo-enc",
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/pt-07-chemo"
+        },
+        "period": {
+          "start": "2026-11-25T08:00:00Z"
+        },
+        "reasonCode": [
+          {
+            "text": "Side effects of chemotherapy."
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "display": "Room 15"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-07-chemo-rx-01",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-07-chemo-rx-01",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "26225",
+              "display": "ondansetron"
+            }
+          ],
+          "text": "ondansetron"
+        },
+        "subject": {
+          "reference": "Patient/pt-07-chemo"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-07-chemo-enc"
+        },
+        "authoredOn": "2026-11-26T08:00:00Z",
+        "reasonCode": [
+          {
+            "text": "Nausea"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "8 mg oral every 8 hours",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 8,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-07-chemo-rx-02",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-07-chemo-rx-02",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "3264",
+              "display": "dexamethasone"
+            }
+          ],
+          "text": "dexamethasone"
+        },
+        "subject": {
+          "reference": "Patient/pt-07-chemo"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-07-chemo-enc"
+        },
+        "authoredOn": "2026-11-26T09:07:00Z",
+        "dosageInstruction": [
+          {
+            "text": "4 mg IV daily",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 4,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-07-chemo-rx-03",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-07-chemo-rx-03",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "7052",
+              "display": "morphine"
+            }
+          ],
+          "text": "morphine"
+        },
+        "subject": {
+          "reference": "Patient/pt-07-chemo"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-07-chemo-enc"
+        },
+        "authoredOn": "2026-11-26T10:14:00Z",
+        "reasonCode": [
+          {
+            "text": "Pain"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "1 to 2 mg IV every 2 hours as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "47625008",
+                  "display": "Intravenous route"
+                }
+              ],
+              "text": "IV"
+            },
+            "doseAndRate": [
+              {
+                "doseRange": {
+                  "low": {
+                    "value": 1,
+                    "unit": "mg",
+                    "system": "http://unitsofmeasure.org",
+                    "code": "mg"
+                  },
+                  "high": {
+                    "value": 2,
+                    "unit": "mg",
+                    "system": "http://unitsofmeasure.org",
+                    "code": "mg"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-07-chemo-rx-04",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-07-chemo-rx-04",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6470",
+              "display": "lorazepam"
+            }
+          ],
+          "text": "lorazepam"
+        },
+        "subject": {
+          "reference": "Patient/pt-07-chemo"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-07-chemo-enc"
+        },
+        "authoredOn": "2026-11-26T11:21:00Z",
+        "reasonCode": [
+          {
+            "text": "Anxiety"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "0.5 mg oral every 8 hours as needed",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 0.5,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-07-chemo-rx-05",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-07-chemo-rx-05",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "8640",
+              "display": "prednisone"
+            }
+          ],
+          "text": "prednisone"
+        },
+        "subject": {
+          "reference": "Patient/pt-07-chemo"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-07-chemo-enc"
+        },
+        "authoredOn": "2026-11-26T12:28:00Z",
+        "dosageInstruction": [
+          {
+            "text": "20 mg oral daily",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 20,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:pickcheck:MedicationRequest/pt-07-chemo-rx-06",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "pt-07-chemo-rx-06",
+        "status": "on-hold",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6851",
+              "display": "methotrexate"
+            }
+          ],
+          "text": "methotrexate"
+        },
+        "subject": {
+          "reference": "Patient/pt-07-chemo"
+        },
+        "encounter": {
+          "reference": "Encounter/pt-07-chemo-enc"
+        },
+        "authoredOn": "2026-11-26T13:35:00Z",
+        "dosageInstruction": [
+          {
+            "text": "15 mg oral once a week",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ],
+              "text": "oral"
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 15,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://pickcheck.example/fhir/StructureDefinition/pharmacist-verification",
+            "valueCode": "verified"
+          }
+        ]
+      }
+    }
+  ]
+}
