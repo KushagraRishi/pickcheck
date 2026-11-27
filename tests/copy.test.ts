@@ -78,11 +78,13 @@ describe("every sentence the engine can say is short and plain", () => {
   });
 });
 
-describe("the mix-up threshold is one number in the config", () => {
-  it("a score at the threshold marks a row; a score under it does not", async () => {
+describe("the mix-up rule is one number in the config", () => {
+  it("a pair the rank rule flags marks a row; a pair it does not flag does not", async () => {
     vi.resetModules();
-    let score = 0;
-    vi.doMock("../src/core/confusability", () => ({ confusability: () => ({ score, parts: {} }), neighbors: () => [] }));
+    let flag = false;
+    vi.doMock("../src/core/confusable", () => ({
+      isConfusable: () => ({ flag, rankAinB: flag ? 3 : null, rankBinA: null, mutual: false, score: 0.5, parts: {}, reasons: [], attrs: true }),
+    }));
     const g = await import("../src/core/guard");
     const helpers = await import("./helpers");
     const p = helpers.scanPatient();
@@ -91,19 +93,18 @@ describe("the mix-up threshold is one number in the config", () => {
       const d = g.evaluatePick("venlafaxine", p, g.catalog, { typed: "ve" });
       return d.kind === "stop" ? d.reasons.map((r) => r.code) : [];
     };
-    score = g.CONFIG.confusionFlag;
+    flag = true;
     expect(level()).toBe("caution");
     expect(reasons()).toContain("confusable");
-    score = g.CONFIG.confusionFlag - 0.01;
+    flag = false;
     expect(level()).toBe("none");
     expect(reasons()).not.toContain("confusable");
-    vi.doUnmock("../src/core/confusability");
+    vi.doUnmock("../src/core/confusable");
     vi.resetModules();
   });
 
   it("the config holds every threshold the engine uses", () => {
-    expect(CONFIG.confusionFlag).toBeGreaterThan(0);
-    expect(CONFIG.confusionFlag).toBeLessThanOrEqual(1);
+    expect(CONFIG.confusionTopK).toBe(10);
     expect(CONFIG.intent.fuzzyMinScore).toBeLessThanOrEqual(1);
     expect(CONFIG.dose.tenfold).toBe(10);
     expect(CONFIG.hardStop.timeoutSeconds).toBeGreaterThan(0);

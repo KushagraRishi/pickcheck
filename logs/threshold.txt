@@ -1,0 +1,97 @@
+PickCheck flag rule: why an absolute score threshold was rejected, and the rank rule that replaced it
+Run: npm run calibrate (scripts/calibrate-threshold.ts). Every number below is computed from the files in data/.
+
+SUMMARY
+  The model is a ranker: it was trained to put a true partner above random names, so its 0 to 1 score saturates near 1 and has no fixed meaning.
+  At the old hand-set threshold 0.9, a generic name had 42.1 flagged neighbours on average. To get down to 1 per name the threshold must be 0.9999, and it then flags only 8.1% of the known pairs (in-sample).
+  So the flag is now a RANK rule, the one the pre-registered test measured as hit@10 (see THE RANK RULE below).
+
+PART 1: THE ABSOLUTE THRESHOLD SWEEP (rejected)
+
+DATA USED (all received before 2025-01-01)
+  Known confusion pairs: 879
+    519 on the FDA and ISMP expert lists (tall man lists, ISMP List of Confused Drug Names June 2024), names of 3 or more letters, two spellings of one name left out
+    360 more from FAERS name-confusion reports received up to 2024-12-31 that are on no expert list
+  376 of the 879 pairs have a name with no product attributes, so they were scored on names only.
+  Name universe: 5205 names from the FDA NDC directory (2236 generic, 2969 brand).
+  Alert burden counts every pair of names in that universe (93 s to score), leaving out a brand and its own generic.
+
+CAUTION ON THE RECALL COLUMN
+  The model was trained on these same pairs, so the share of them it flags is an in-sample number and reads a little high.
+  The alert burden does not depend on the known pairs. It is a property of the model and the name list.
+
+THE RULE TRIED
+  Pick the highest share of known pairs flagged, with at most 1 flagged neighbour per generic drug name on average
+  (2 x flagged generic pairs / 2236 generic names). Recall only falls as the threshold rises, so this is the lowest threshold that stays within the limit.
+  The limit of 1 is a round review budget. It was picked after a first look at the burden column, which uses no known pair and no 2025+ data.
+
+SWEEP
+  threshold | known pairs flagged (all) | expert | FAERS-only | flags per generic name | flags per any name | flagged generic pairs
+  0.5       |  759 of 879 (86.3%)    | 91.1%  | 79.4%      |  334.552              |  382.308           | 374029
+  0.55      |  741 of 879 (84.3%)    | 90.0%  | 76.1%      |  280.335              |  309.462           | 313415
+  0.6       |  725 of 879 (82.5%)    | 88.6%  | 73.6%      |  232.239              |  247.373           | 259643
+  0.65      |  712 of 879 (81.0%)    | 87.3%  | 71.9%      |  189.400              |  194.553           | 211749
+  0.7       |  697 of 879 (79.3%)    | 85.4%  | 70.6%      |  151.699              |  150.252           | 169599
+  0.75      |  678 of 879 (77.1%)    | 83.6%  | 67.8%      |  118.977              |  113.484           | 133016
+  0.8       |  654 of 879 (74.4%)    | 81.7%  | 63.9%      |   89.700              |   82.599           | 100285
+  0.85      |  623 of 879 (70.9%)    | 78.6%  | 59.7%      |   64.205              |   56.902           | 71781
+  0.9       |  578 of 879 (65.8%)    | 73.6%  | 54.4%      |   42.131              |   35.324           | 47103  <-- old value
+  0.95      |  499 of 879 (56.8%)    | 63.6%  | 46.9%      |   22.523              |   16.904           | 25181
+  0.96      |  474 of 879 (53.9%)    | 60.7%  | 44.2%      |   18.807              |   13.632           | 21026
+  0.97      |  451 of 879 (51.3%)    | 59.0%  | 40.3%      |   15.107              |   10.490           | 16890
+  0.98      |  410 of 879 (46.6%)    | 53.9%  | 36.1%      |   11.447              |    7.455           | 12798
+  0.99      |  346 of 879 (39.4%)    | 45.9%  | 30.0%      |    7.627              |    4.519           | 8527
+  0.991     |  334 of 879 (38.0%)    | 44.3%  | 28.9%      |    7.198              |    4.213           | 8047
+  0.992     |  330 of 879 (37.5%)    | 44.1%  | 28.1%      |    6.758              |    3.904           | 7556
+  0.993     |  317 of 879 (36.1%)    | 43.2%  | 25.8%      |    6.292              |    3.597           | 7034
+  0.994     |  303 of 879 (34.5%)    | 41.4%  | 24.4%      |    5.834              |    3.290           | 6522
+  0.995     |  280 of 879 (31.9%)    | 38.0%  | 23.1%      |    5.323              |    2.948           | 5951
+  0.996     |  262 of 879 (29.8%)    | 35.6%  | 21.4%      |    4.756              |    2.588           | 5317
+  0.997     |  239 of 879 (27.2%)    | 32.4%  | 19.7%      |    4.081              |    2.183           | 4562
+  0.998     |  211 of 879 (24.0%)    | 28.1%  | 18.1%      |    3.355              |    1.772           | 3751
+  0.999     |  161 of 879 (18.3%)    | 21.4%  | 13.9%      |    2.405              |    1.238           | 2689
+  0.9991    |  157 of 879 (17.9%)    | 21.0%  | 13.3%      |    2.277              |    1.169           | 2546
+  0.9992    |  151 of 879 (17.2%)    | 20.4%  | 12.5%      |    2.140              |    1.096           | 2393
+  0.9993    |  144 of 879 (16.4%)    | 19.7%  | 11.7%      |    1.991              |    1.022           | 2226
+  0.9994    |  135 of 879 (15.4%)    | 18.3%  | 11.1%      |    1.827              |    0.937           | 2043
+  0.9995    |  128 of 879 (14.6%)    | 17.7%  | 10.0%      |    1.663              |    0.849           | 1859
+  0.9996    |  118 of 879 (13.4%)    | 16.2%  |  9.4%      |    1.486              |    0.756           | 1661
+  0.9997    |  105 of 879 (11.9%)    | 14.3%  |  8.6%      |    1.282              |    0.646           | 1433
+  0.9998    |   86 of 879 ( 9.8%)    | 11.0%  |  8.1%      |    1.035              |    0.521           | 1157
+  0.9999    |   71 of 879 ( 8.1%)    |  9.2%  |  6.4%      |    0.743              |    0.374           | 831  <-- best under the budget
+  0.99995   |   46 of 879 ( 5.2%)    |  5.8%  |  4.4%      |    0.508              |    0.260           | 568
+  0.99999   |   18 of 879 ( 2.0%)    |  2.3%  |  1.7%      |    0.178              |    0.095           | 199
+
+RESULT OF PART 1
+  Best threshold under the budget: 0.9999, rejected
+  Known pre-2025 pairs flagged: 71 of 879 (8.1%), in-sample
+  Flagged neighbours per generic name: 0.743 on average; per name of any kind: 0.374
+  Generic names with at least one flagged neighbour: 774 of 2236 (34.6%)
+  For comparison, the old hand-set 0.9 flagged 65.8% of known pairs and 42.1 neighbours per generic name.
+  Why rejected: the score is not calibrated. A threshold either floods every drug with flags or misses most known pairs, and it has no link to a validated test.
+
+PART 2: THE RANK RULE (src/core/confusable.ts, CONFIG.confusionTopK = 10)
+
+DEFINITION, as the pre-registered test counted hit@10 (docs/PREREG.md 4.3 and 4.4, model/evaluate.py)
+  Two names A and B are confusable when B is among the 10 nearest names to A, or A is among the 10 nearest to B (either direction).
+  Nearest = highest model score. Candidates = all 5,205 names of data/confusion/universe.json except the query itself and the other names of the very same drug.
+  Rank = 1 + candidates scoring higher + half the ties. A name outside the universe takes the product attributes of its ingredient; if either name has none, attribute features are zero for the pair and all candidates.
+  K = 10 is fixed by the pre-registration. It was not tuned.
+
+ALERT BURDEN BY CONSTRUCTION
+  Every name has exactly 10 nearest names, so every name flags 10 others by construction, whatever the scores are.
+  Pairs over the whole universe, either drug in the other's top 10: 38373 (14.74 per name); both ways: 13677 (5.26 per name)
+  Generic-vs-generic only: either way 13171 (11.78 per generic name); both ways 5674 (5.08 per generic name)
+
+THE KNOWN PRE-2025 PAIRS CAUGHT AT TOP 10 (in-sample: the model was trained on them)
+  All 879: 556 (63.3%) by the product function isConfusable(); 564 by scoring every candidate, as the test did
+  Expert-list pairs 519: 388 (74.8%); FAERS-only pairs 360: 168 (46.7%)
+  isConfusable() leaves out a pair whose two names are names of one drug, as the product rule says; the locked test did not, so "product" can be lower than "exact" on the known pairs too.
+  For comparison, 5-fold cross-validation on the 360 FAERS pairs (logs/confusion-prereg-dev.txt) gave hit@10 of 46.9% when each pair was held out of training.
+
+AFTER THE FACT, ON THE UNSEEN 2025+ PAIRS (nothing was chosen from them: K = 10 is fixed by the pre-registration)
+  'frozen' = the ranks printed by the locked test (data/confusion/test_2025_results.json). 'product' = isConfusable(). 'exact' = exactRanks(), scoring every candidate.
+  T1, unseen name-confusion pairs: frozen 14 of 21, product 14, exact 14
+  All name-confusion pairs of the test period, seen or not: frozen 25 of 36, product 25, exact 25
+  T2, unseen wrong-product pairs: frozen 25 of 199, product 22, exact 25
+  isConfusable() leaves out a pair whose two names are names of one drug (a brand and its own generic cannot be a wrong-drug mix-up). The locked test did not, so 'product' can be lower than 'frozen' on pairs the FAERS data labelled as two drugs but the FDA file counts as one.

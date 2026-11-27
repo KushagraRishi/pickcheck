@@ -12,6 +12,7 @@ import type { Catalog, MatchVia } from "./catalog";
 import { brandCase } from "./catalog";
 import { CONFIG } from "./config";
 import { confusability } from "./confusability";
+import { isConfusable } from "./confusable";
 import type { MedOrder, PatientRecord } from "./fhir/types";
 import { indicationsFor, type Indication } from "./hardstop";
 import { inferIntent, intentWhy, orderState, type Intent } from "./intent";
@@ -144,24 +145,37 @@ function classesDiffer(a: Drug | undefined, b: Drug | undefined): boolean {
 }
 
 interface ConfusionHit {
+  /** The rank rule says so: one name is among the 10 nearest names of the other (src/core/confusable.ts). */
+  flag: boolean;
   score: number;
-  /** The name of the intended drug that scored highest: its generic or one of its brands. */
+  /** The name of the intended drug that matched best: its generic or one of its brands. */
   against: string;
-  /** Plain reasons from the scoring model, when it gives them. */
+  /** Plain reasons from the scoring model for exactly that pair of names. */
   why: string[];
 }
 
-/** Highest confusion score between one name and any of the names of the intended drug. */
+/**
+ * Is the name easy to mix up with the intended drug? Each name of the intended
+ * drug (its generic, up to 6 brands, the brand the nurse typed) is tested by the
+ * rank rule on its own. A brand outside the FDA universe borrows the product
+ * attributes of its generic. The best flagged name wins; the reasons are for that pair only.
+ */
 function confusionHit(name: string, intended: string, catalog: Catalog, extraBrand?: string): ConfusionHit {
   const names = [intended, ...catalog.brandsOf(intended).slice(0, 6), ...(extraBrand ? [extraBrand] : [])];
-  let best: ConfusionHit = { score: 0, against: intended, why: [] };
+  let best: ConfusionHit = { flag: false, score: 0, against: intended, why: [] };
+  let bestRank = Infinity;
   for (const n of names) {
-    const r = confusability(name, n) as { score: number; reasons?: string[] };
-    if (r.score > best.score) best = { score: r.score, against: n, why: r.reasons ?? [] };
+    const c = isConfusable(name, n, n === intended ? {} : { ingredientB: intended });
+    const rank = Math.min(c.rankAinB ?? Infinity, c.rankBinA ?? Infinity);
+    const better = c.flag ? !best.flag || rank < bestRank : !best.flag && c.score > best.score;
+    if (better) {
+      best = { flag: c.flag, score: c.score, against: n, why: c.reasons };
+      bestRank = rank;
+    }
   }
   return best;
 }
-const confusionWith = (name: string, intended: string, catalog: Catalog, extraBrand?: string) => confusionHit(name, intended, catalog, extraBrand).score;
+const confusionWith = (name: string, intended: string, catalog: Catalog, extraBrand?: string) => confusionHit(name, intended, catalog, extraBrand);
 
 export function assessRisk(drugName: string, typed: string, intent: Intent | null, patient: PatientRecord | null, catalog: Catalog): Risk {
   const drug = catalog.get(drugName);
@@ -173,7 +187,8 @@ export function assessRisk(drugName: string, typed: string, intent: Intent | nul
   const best = intent?.best ?? null;
   const isIntended = best?.drug === name;
   const intended = best && !isIntended ? catalog.get(best.drug) : undefined;
-  const confusionWithIntent = intended ? confusionWith(name, intended.name, catalog, best?.brand) : null;
+  const intentHit = intended ? confusionWith(name, intended.name, catalog, best?.brand) : null;
+  const confusionWithIntent = intentHit ? intentHit.score : null;
   const confusionWithTyped = typed ? confusability(typed, name).score : 0;
   const classDiffers = intended ? classesDiffer(intended, drug) : false;
   const lookalike = intended ? catalog.areLookalikes(intended.name, name) : false;
@@ -181,7 +196,7 @@ export function assessRisk(drugName: string, typed: string, intent: Intent | nul
   let level: RiskLevel = "none";
   if (active) level = "match";
   else if (hardStop) level = "locked";
-  else if (intended && (lookalike || (confusionWithIntent ?? 0) >= CONFIG.confusionFlag)) level = "caution";
+  else if (intended && (lookalike || intentHit?.flag)) level = "caution";
   return { level, highAlert, confusionWithIntent, confusionWithTyped, classDiffers, lookalike, hardStop };
 }
 
@@ -311,7 +326,7 @@ export function evaluatePick(pickedName: string, patient: PatientRecord | null, 
       reasons.push({ code: "lookalike", text: `These names look alike: ${show(best.drug)} and ${show(picked)}.` });
     } else {
       const hit = confusionHit(picked, best.drug, catalog, best.brand);
-      if (hit.score >= CONFIG.confusionFlag) {
+      if (hit.flag) {
         const other = hit.against === best.drug ? show(best.drug) : brandCase(hit.against);
         const why = hit.why.slice(0, 2).join(", ");
         reasons.push({ code: "confusable", text: `${capital(other)} and ${show(picked)} are easy to mix up${why ? `: ${why}` : ""}.` });

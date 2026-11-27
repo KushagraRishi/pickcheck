@@ -2,13 +2,14 @@
 
 export const CONFIG = {
   /**
-   * Name-confusion score (0 to 1, from src/core/confusability) at or above
-   * which two names are called "easy to mix up". This is the one place to
-   * retune when the scoring behind that interface changes. 0.9 is set for the
-   * trained model in data/confusion/model.json, which also scores shared
-   * strength, form and route, so unrelated injectables can reach 0.85.
+   * Two names are "easy to mix up" when one is among the 10 nearest names of
+   * the other, out of the 5,205 names of the FDA universe (src/core/confusable.ts).
+   * That is the definition the pre-registered test measured as hit@10
+   * (docs/PREREG.md, model/evaluate.py), so 10 is fixed by the pre-registration
+   * and is not tuned. An absolute score threshold was tried and rejected,
+   * because the score saturates near 1 (logs/threshold.txt).
    */
-  confusionFlag: 0.9,
+  confusionTopK: 10,
 
   /** Intent inference. */
   intent: {
