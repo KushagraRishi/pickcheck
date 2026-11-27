@@ -1,54 +1,80 @@
 # PickCheck
 
-A second check at the hospital medicine cabinet. It compares the drug a nurse picks with the drug that was ordered. If they do not match, it stops the pick and says why in plain words, before the drawer opens.
+A guard for the override at the hospital medicine cabinet. When a nurse searches the whole cabinet, PickCheck works out which drug she is after, ranks the results, and stops a pick that has no order behind it, before the drawer opens.
 
 ## Why
 
-In December 2017 at Vanderbilt University Medical Center, a nurse was meant to give Versed (midazolam), a sedative, to a patient before a scan. She typed "VE" into the cabinet search, used an override, and pulled vecuronium, a paralytic. The patient died. ([NPR, 2022](https://www.npr.org/sections/health-shots/2022/03/25/1088902487), [KFF Health News, 2022](https://kffhealthnews.org/news/article/medication-cabinet-hospital-drug-errors/))
+In December 2017 at Vanderbilt University Medical Center, a nurse was meant to give Versed (midazolam), a sedative, before a scan. She did not find it at the cabinet, used the override, typed "VE", and took vecuronium, a paralytic. The patient died. ([ISMP, 2019](https://home.ecri.org/blogs/ismp-news/ismp-calls-for-a-system-based-response-to-errors-not-criminal-prosecution), [KFF Health News, 2022](https://kffhealthnews.org/courts/radonda-vaught-fatal-drug-error-vanderbilt-hospital-responsibility/))
 
-Cabinets search by the first few letters of a name. An override skips the pharmacist's review. "Versed" is a brand name, so typing "ve" can never find midazolam. In the FDA drug list, vecuronium is the first thing "ve" brings up.
+Two details matter:
 
-A list of look-alike names would not have helped either. Vecuronium and midazolam are not on the FDA or ISMP look-alike lists. Both are on the ISMP high-alert list, and they are in very different drug classes. So PickCheck checks the class and the high-alert list too, not just the name.
+- The cabinet showed generic names only ([ECRI, 2019](https://blog.ecri.org/avoiding-the-blame-game-in-preventing-medical-errors)). "Versed" is a brand name. Its generic starts with "mi", so "VE" could never find it.
+- An override skips the pharmacist's review of the order ([AHRQ PSNet, quoting ISMP](https://psnet.ahrq.gov/web-mm/verbal-orders-and-medication-overrides-dangerous-combination)).
+
+## What is new in this version
+
+The first version compared the pick with the order. That was too simple, and it missed the point. On the normal path a pharmacist has already checked the order, so that comparison is already made. The error happened on the other path, the override, where the nurse searches everything and nothing checks the pick.
+
+So the demo now has the two cabinet modes, and PickCheck guards the second one:
+
+- **Profile**: only the orders a pharmacist has checked.
+- **Override**: every drug in the cabinet. "Today" is a search on the first letters of the generic name, A to Z, and the drawer opens for whatever is picked. "With PickCheck" is the guard below.
 
 ## How it works
 
-The order is known before the nurse searches. PickCheck uses that.
+1. **Brand and generic search.** Typing "versed" finds midazolam and shows "midazolam (Versed)". Brand names come from the FDA NDC directory. Versed itself is no longer sold under that name, so it is missing there; a short list of old brand names is checked against Drugs@FDA.
+2. **Orders in FHIR.** The patient's orders are read as HL7 FHIR R4 `MedicationRequest` resources: RxNorm codes or free text, status, dose, route, and whether a pharmacist has checked the order yet.
+3. **Intent.** The letters typed are matched against the patient's orders, checked or not. "Did you mean midazolam (Versed)? It is on this patient's orders, waiting for pharmacist review." That drug goes first, with the reason.
+4. **Risk on every row.** A name mix-up score against the intended drug (from a trained model, see `docs/`), the FDA drug class, and the ISMP high-alert list.
+5. **Hard stop.** A high-alert drug with no active order does not open on one tap. It needs a reason from a short list, a second person, and it is logged. If no reason fits, the drawer stays shut. Each stop gives plain reasons:
+   - "The order is for midazolam (Versed). This is vecuronium."
+   - "Versed and vecuronium both start with "ve"."
+   - "The order is for a benzodiazepine. This is a neuromuscular blocker."
+   - "High alert: paralytic. Stops breathing. Only with a ventilator."
+6. **Dose check.** The ordered dose is compared with the real strength of the product. It flags ten times too much or too little, and says so when it cannot compare (a dose per kg, a drip rate, mg against units).
+7. **Scan check.** The camera (or a dropped image) reads the vial barcode: UPC-A or GS1 DataMatrix. The check digit is verified, the NDC is taken out and looked up in the FDA package list. "This vial is vecuronium, not midazolam."
+8. **Log.** Every search, stop, override and scan is kept as a FHIR `AuditEvent`, and can be saved as JSON or CSV.
 
-- Search: the drug that was ordered is pinned to the top, whatever letters were typed. Look-alike names show in tall man letters (hydrOXYzine, hydrALAZINE). High-alert drugs get a tag.
-- Check the pick: same generic as ordered: the drawer opens. Anything else: stop, with every reason that applies.
-  - "You ordered midazolam. This is vecuronium."
-  - "These names look alike: hydrOXYzine and hydrALAZINE."
-  - "You ordered a benzodiazepine. This is a neuromuscular blocker."
-  - "High alert: paralytic. Stops breathing. Only with a ventilator."
-- Override: still possible, but it needs a typed reason and a second person's initials. Each override goes into an audit list.
-
-The check is plain rules over public data. No AI model, no API keys, and the same input always gives the same answer.
+The guard itself is plain rules over public data. The same input always gives the same answer. The only trained part is the name mix-up score.
 
 ## Numbers
 
-Copied from `logs/gap.txt` and `logs/eval.txt`. Run the scripts to get them again.
+Copied from the logs in `logs/`. Run the scripts to get them again.
 
-The gap, with 2,241 generic names from the FDA NDC directory and 121 look-alike pairs:
+**Brand search** (`logs/brand.txt`): 2,766 brand names from the FDA data plus 49 old ones.
 
-| Letters typed | Look-alike pairs that come up together |
-| --- | --- |
-| 2 | 84 of 121 (69.4%) |
-| 3 | 65 of 121 (53.7%) |
-| 4 | 31 of 121 (25.6%) |
-| 5 | 17 of 121 (14.0%) |
+- A nurse types the first 2 letters of a brand name. Today's generic-only search does not show the right drug at all for 2,402 of 2,815 brands (85.3%).
+- In 1,139 of those 2,402 searches (47.4%), the list shows a high-alert drug from another drug class instead.
+- With 5 letters, which ISMP has recommended since 2019, the right generic shows for 106 of 2,815 (3.8%).
+- Brand-aware search shows it every time. That is by design: it searches the same brand list.
 
-- Typing "ve" returns 14 generics. Vecuronium is number 1 of 14. Midazolam is not in the results.
-- A 2-letter search returns 13.24 generics on average, and up to 61 (for "me").
-- 101 of 169 two-letter searches (59.8%) bring up at least one ISMP high-alert drug.
-- Even at 5 letters, which ISMP has recommended since 2019, 64 of 248 high-alert generics (25.8%) still share their first 5 letters with another generic.
+**Intent** (`logs/intent.txt`): 8 synthetic patients, 39 orders, 300 simulated searches (first 2 to 5 letters of the generic or the brand).
 
-The check, on 11,342 wrong picks and 11,342 correct picks:
+| | Today | PickCheck |
+| --- | --- | --- |
+| Intended drug is the first row | 71 of 300 (23.7%) | 287 of 300 (95.7%) |
+| Intended drug is shown at all | 160 of 300 (53.3%) | 300 of 300 (100.0%) |
+| A high-alert drug of another class is above it | 64 of 300 (21.3%) | 2 of 300 (0.7%) |
 
-- Set A, every look-alike pair in both directions: 242 / 242 stopped.
-- Set B, a high-alert drug against every drug that shares its first 2 letters, both directions (not from the look-alike lists): 11100 / 11100 stopped. A name list alone would flag 24 of these. The class or high-alert reason fires on 9622 of them (86.7%).
-- Correct picks (salt form, tall man spelling or capitals of the ordered drug): 11342 / 11342 passed. False alarms: 0.
+The 13 misses are searches where two of the same patient's orders match the same letters. The patients are made up and few, and the test assumes the nurse wants a drug that is on the orders, so part of PickCheck's score is by design. The log says this too.
 
-Every wrong pick is stopped by design, because the rule is "not the generic that was ordered". The numbers that matter are the false alarms, and how often a stop comes with a specific reason.
+**Barcode** (`logs/barcode.txt`): 300 real NDCs, drawn as barcodes and read back.
+
+- Decoded and resolved to the right hyphenated NDC: 300 of 300.
+- 10 digits alone can be split three ways (4-4-2, 5-3-2, 5-4-1). With only a list of labeler codes, 202,532 of 219,834 codes (92.1%) stay unclear. With the FDA package list, each one has a single answer: no two packages share their 10 digits.
+- One changed digit, or a barcode that is not a drug code: 300 of 300 refused, both ways.
+- The barcodes are clean images made by a script. A camera on a real vial was not tested.
+
+**Dose** (`logs/dose.txt`): 8,838 real strength rows.
+
+- 100 of 624 generics (16.0%) have two real tablet or capsule strengths that are 10 times apart or more.
+- Order one strength, pick the other: 606 of 606 such picks are flagged.
+- 7,103 of 8,838 rows (80.4%) can be compared with a dose. The rest are refused and shown as "the dose was not checked".
+- Doses built from a product's own strength pass or flag at 100%. That is by design.
+
+**Tests**: 841 unit tests for the guard (`npm test` also runs the name model's own tests).
+
+The first version's reports still run: `logs/gap.txt` (how crowded a first-letters search is) and `logs/eval.txt`.
 
 ## Run it
 
@@ -56,36 +82,54 @@ Needs Node 22 or newer.
 
 ```sh
 npm install
-npm run data     # download the FDA NDC file and rebuild data/drugs.json
-npm test         # unit tests (Vitest)
-npm run gap      # writes logs/gap.txt
-npm run eval     # writes logs/eval.txt
-npm run dev      # the demo page at http://localhost:5173
-npm run build    # static site in dist/
+npm test             # unit tests (Vitest)
+npm run dev          # the page at http://localhost:5173
+npm run build        # static site in dist/
+
+npm run eval:guard   # writes logs/brand.txt, intent.txt, barcode.txt, dose.txt
+npm run gap          # writes logs/gap.txt
+npm run eval         # writes logs/eval.txt
 ```
 
-`data/drugs.json` is committed, so everything except `npm run data` works offline. Add `?demo=1` to the page address to watch the whole scenario play by itself. The order on the demo screen (2 mg IV) is an example, not a detail from the real case.
+Add `?demo=1` to the page address to watch the story play by itself (about 43 seconds, loops, with a pause button).
+
+To try the scan, open `/test-barcodes.html`, then choose Scan in PickCheck and point a camera at a code, or use the test vial buttons.
+
+To rebuild the data (all files are committed, so this is optional):
+
+```sh
+npm run data         # FDA NDC directory: drugs, brands, strengths, packages
+npm run data:legacy  # old brand names, checked against Drugs@FDA
+npm run data:rxnorm  # RxNorm codes from RxNav
+npm run data:fhir    # the synthetic patients
+npm run sheet        # the barcode test sheet
+```
 
 ## Code
 
-- `src/core/`: the check. `search`, `checkPick`, `override`. No DOM code.
-- `src/web/`: the demo page, plain TypeScript and CSS.
-- `scripts/`: data build, the gap and eval reports.
-- `tests/`: Vitest tests, including the Vanderbilt case.
+- `src/core/`: the guard. No DOM code.
+  - `catalog.ts` brand and generic search. `fhir/` reads orders. `intent.ts` guesses the intended drug. `cabinet.ts` the two modes, ranking, risk and the pick decision. `hardstop.ts` the hard stop state machine. `dose.ts` the dose check. `scan/` barcodes and NDCs. `audit.ts` the log. `config.ts` every threshold.
+  - `confusability/` the name mix-up score (trained model). `pickcheck.ts` the first version's check.
+- `src/web/`: the page, plain TypeScript and CSS.
+- `scripts/`: data builds and the reports.
+- `tests/`: Vitest tests, including the Vanderbilt scenario end to end and a round trip through our own barcode images.
+- `model/`, `docs/`: the name mix-up model and its locked test.
 
 ## Data
 
 All free and public. Details in `data/SOURCES.md`.
 
-- `data/drugs.json`: [FDA National Drug Code Directory](https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory), prescription drugs, one entry per generic, with the FDA Established Pharmacologic Class.
-- `data/lookalike-pairs.json`: [FDA Name Differentiation Project](https://www.fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/fda-name-differentiation-project) and the [ISMP list of look-alike names with tall man letters](https://online.ecri.org/hubfs/ISMP/Resources/ISMP_Look-Alike_Tallman_Letters.pdf) (2023).
-- `data/high-alert.json`: [ISMP List of High-Alert Medications in Acute Care Settings](https://www.ismp.org/system/files/resources/2024-01/ISMP_HighAlert_AcuteCare_List_010924_MS5760.pdf) (2024).
+- [FDA National Drug Code Directory](https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory): generic names, classes, brand names, strengths, packages.
+- [Drugs@FDA through openFDA](https://open.fda.gov/apis/drug/drugsfda/): old brand names.
+- [RxNorm through RxNav](https://lhncbc.nlm.nih.gov/RxNav/APIs/): codes for reading FHIR orders.
+- [FDA Name Differentiation Project](https://www.fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/fda-name-differentiation-project) and the [ISMP look-alike list](https://online.ecri.org/hubfs/ISMP/Resources/ISMP_Look-Alike_Tallman_Letters.pdf) (2023).
+- [ISMP List of High-Alert Medications in Acute Care Settings](https://www.ismp.org/system/files/resources/2024-01/ISMP_HighAlert_AcuteCare_List_010924_MS5760.pdf) (2024).
+
+The patients are synthetic. There is no real patient data anywhere in this project.
 
 ## Limits
 
-- It knows generic names, not brand names, unless the brand is on the look-alike list.
-- Some ISMP high-alert entries depend on strength or bag size (hypertonic saline, dextrose 20% or more). The FDA product file cannot tell those apart, so they are listed but not matched.
-- It is a demo of the check, not connected to a real cabinet or order system.
+See `LIMITS.md`. In short: it is a demo, not connected to a real cabinet; the patients are made up; no nurse has used it; the reason lists for the hard stop were not reviewed by clinicians; and the barcode test used clean images, not a camera on a real vial.
 
 ## License
 
