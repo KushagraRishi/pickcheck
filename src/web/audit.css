@@ -701,3 +701,15 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Finger-sized targets on phones. */
+@media (max-width: 760px) {
+  .chip,
+  .btn,
+  .brand,
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

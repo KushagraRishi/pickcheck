@@ -96,7 +96,9 @@ export async function runDemo(app: AppT) {
     if (!target) return;
     const r0 = target.getBoundingClientRect();
     if (r0.top < 0 || r0.bottom > window.innerHeight) {
-      target.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
+      // Centre it above the floating Pause (about 5rem at the bottom), so Pause never covers it.
+      const top = r0.top + window.scrollY + r0.height / 2 - (window.innerHeight - 80) / 2;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
       await wait(450);
     }
     const r = target.getBoundingClientRect();

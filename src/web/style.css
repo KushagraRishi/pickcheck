@@ -2042,6 +2042,28 @@ input {
     width: 100%;
   }
 
+  /* Finger-sized targets on phones. */
+  .mode-btn,
+  .log-btn,
+  .tab {
+    min-height: 44px;
+  }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Room under the page for the demo's floating Pause, so it never covers the stop card's buttons. */
+  .is-demo {
+    padding-bottom: 5rem;
+  }
+  .demo-pause {
+    min-height: 44px;
+    padding-inline: 1rem;
+  }
+
   .top-right .mode {
     flex: 1;
   }
@@ -2166,6 +2188,13 @@ input {
 /* In the demo the picker leaves room for the progress marks under it. */
 .is-demo .picker {
   max-height: calc(100vh - 10.5rem);
+}
+
+/* On phones the page scrolls, so the picker grows with its stop card. */
+@media (max-width: 760px) {
+  .is-demo .picker {
+    max-height: none;
+  }
 }
 
 .fhir-row .btn {
