@@ -380,7 +380,7 @@ function scanHtml(): string {
       <button type="button" class="btn btn-quiet" data-action="camera">${state.cameraOn ? "Stop camera" : "Use camera"}</button>
       <label class="btn btn-quiet file">Choose image<input type="file" id="file" accept="image/*" hidden /></label>
     </div>
-    <div class="scan-tests"><span>Test vials</span>${items.map((it) => `<button type="button" class="chip" data-action="test-vial" data-id="${esc(it.id)}">${esc(it.label)}</button>`).join("")}<a class="chip link" href="/test-barcodes.html" target="_blank" rel="noopener">Print sheet</a></div>
+    <div class="scan-tests"><span>Test vials</span>${items.map((it) => `<button type="button" class="chip" data-action="test-vial" data-id="${esc(it.id)}">${esc(it.label)}</button>`).join("")}<a class="chip link" href="${import.meta.env.BASE_URL}test-barcodes.html" target="_blank" rel="noopener">Print sheet</a></div>
     ${result}
   </div>`;
 }
@@ -775,7 +775,7 @@ export const app = {
   async scanTestVial(id: string) {
     const item = testBarcodes.items.find((i) => i.id === id);
     if (!item) return;
-    const res = await fetch(`/${item.image}`);
+    const res = await fetch(`${import.meta.env.BASE_URL}${item.image}`);
     await scanBlob(await res.blob());
   },
   scanBlob,

@@ -13,7 +13,7 @@ How each result was produced (the column "Kind"):
 - **a count**: the size of a data set, or of the test suites.
 - **external fact**: something we did not measure. Source, date and quote are given. Not machine-checked.
 
-135 claims: 128 machine-checked against this repo, 7 external facts.
+136 claims: 129 machine-checked against this repo, 7 external facts.
 
 ## The case
 
@@ -63,6 +63,7 @@ The name mix-up model and its locked test (`docs/PREREG.md`, `docs/CONFUSION-RES
 | `model-h2-pairs` | Pairs in the H2 test set. | 174 | a count | log `logs/confusion-test-2025.txt` |
 | `model-h3-verdict` | H3: Most new real-world pairs are on no expert list. | PASS | could have failed | log `logs/confusion-test-2025.txt` |
 | `model-h3-pairs` | Pairs in the H3 test set. | 28 | a count | log `logs/confusion-test-2025.txt` |
+| `model-h3-share` | Share of the new 2025 and 2026 name-confusion pairs that are on no expert list. With 28 pairs, 92.9% is 26 of 28. | 92.9% | could have failed | log `logs/confusion-test-2025.txt` |
 | `model-h4-verdict` | H4: The gain holds for pairs of hospital injectables. | PASS | could have failed | log `logs/confusion-test-2025.txt` |
 | `model-h4-pairs` | Pairs in the H4 test set. | 79 | a count | log `logs/confusion-test-2025.txt` |
 | `model-h5-verdict` | H5: The gain holds for the wider, noisier wrong-product reports. | PASS | could have failed | log `logs/confusion-test-2025.txt` |
