@@ -2,6 +2,8 @@
 
 ## What it is
 
+December 26, 2017. A nurse at Vanderbilt types "VE" for Versed, and the cabinet's first drug is vecuronium, a paralytic. PickCheck is built for that moment.
+
 PickCheck guards the override at a hospital medicine cabinet. That is the path a nurse takes when she needs a drug that the cabinet does not offer for her patient.
 
 It works out which drug she means from the patient's orders, ranks the search results, and stops a pick that has no order behind it. A high-alert drug with no order gets a hard stop: a reason, a second person, and a log entry.

@@ -97,38 +97,21 @@ async function icon(Comp, color) {
   text(s, 'GENHACKS 2026  ·  HEALTHCARE', 0.8, 1.25, 6.0, 0.35, 'a1|eyebrow', { fontSize: 12, bold: true, color: C.accent2, charSpacing: 2 });
   text(s, 'PickCheck', 0.8, 1.8, 5.9, 1.2, 'a1|title', { fontSize: 64, bold: true, color: C.background1, fontFace: 'Georgia' });
   text(s, 'The right drug, before the drawer opens', 0.8, 3.15, 5.9, 1.1, 'a2|tagline', { fontSize: 22, color: 'DDF2EE', fontFace: 'Georgia', italic: true });
-  text(s, 'A guard for the override at the hospital medicine cabinet', 0.8, 4.45, 5.6, 0.9, 'a3|what', { fontSize: 17, color: C.background1 });
+  text(s, [
+    { text: 'December 26, 2017. A nurse types two letters for Versed.', options: { fontSize: 17, color: C.background1, breakLine: true } },
+    { text: 'PickCheck guards that moment: the override at the hospital medicine cabinet.', options: { fontSize: 13, color: 'DDF2EE' } },
+  ], 0.8, 4.35, 5.6, 1.2, 'a3|what', { paraSpaceAfter: 6 });
   text(s, [
     { text: 'Kushagra Chaudhary', options: { bold: true, color: C.background1, breakLine: true } },
     { text: 'github.com/KushagraRishi/pickcheck', options: { color: C.accent2 } },
   ], 0.8, 5.75, 5.6, 0.8, 'a3|presenter', { fontSize: 15 });
 
-  // ============ 2. Two ways to open the drawer ============
-  pres.addSection({ title: 'The problem' });
-  s = content('The problem', 'THE PROBLEM', "The override skips the pharmacist's check");
-  const path2 = (k, x, color, dark, fill, img, head, lines) => {
-    rrect(s, x, 1.8, 5.85, 4.6, fill, `a${k}|path card ${k}`, { r: 0.22 });
-    s.addImage({ path: img, x: x + 0.2, y: 2.0, w: 5.45, h: 2.35, sizing: { type: 'cover', w: 5.45, h: 2.35 }, objectName: `a${k}|real footage ${k}`, altText: head });
-    s.addShape(pres.shapes.RECTANGLE, { x: x + 0.2, y: 4.62, w: 0.09, h: 1.55, fill: { color }, line: { color, width: 0 }, objectName: `a${k}|bar ${k}` });
-    text(s, head, x + 0.5, 4.58, 5.1, 0.5, `a${k}|path head ${k}`, { fontSize: 22, bold: true, color: dark, fontFace: 'Georgia', valign: 'middle' });
-    text(s, bullets(lines), x + 0.5, 5.2, 5.1, 1.1, `a${k}|path bullets ${k}`, { fontSize: 16, color: C.text1, paraSpaceAfter: 6 });
-  };
-  path2(1, 0.7, X.accent1, X.dk2, X.accent6, path.join(ROOT, 'animations/footage/01b-shelf-pexels-6129594.jpg'), 'Profile: the normal path', ['A pharmacist checks the order', "The nurse sees only this patient's drugs"]);
-  path2(2, 6.75, X.accent3, DARK_RED, PALE_RED, A('loops/search.gif'), 'Override: the urgent path', ['Opens a much bigger list, by first letters', "Skips the pharmacist's check"]);
-
   // ============ 3. The real case ============
+  pres.addSection({ title: 'The problem' });
   s = content('The problem', 'VANDERBILT  ·  ' + F.caseYear, 'Two letters. The wrong drug.');
-  text(s, 'She typed', 0.7, 1.95, 4, 0.35, 'a1|typed label', { fontSize: 15, bold: true, color: C.accent5 });
-  rrect(s, 0.7, 2.35, 5.2, 1.35, X.lt1, 'a1|search box', { line: X.accent3, lw: 3, r: 0.25, shadow: true });
-  await circleIcon(s, 1.0, 2.67, 0.72, X.lt2, fa.FaSearch, 'a1|search', X.accent5);
-  text(s, 'VE', 1.95, 2.35, 2.2, 1.35, 'a1|typed VE', { fontSize: 66, bold: true, color: C.text1, fontFace: 'Arial', charSpacing: 6, valign: 'middle' });
-  s.addShape(pres.shapes.RECTANGLE, { x: 3.55, y: 2.62, w: 0.06, h: 0.82, fill: { color: X.accent1 }, line: { color: X.accent1, width: 0 }, objectName: 'a1|cursor' });
-  const rows = [['vecuronium', true], ['vedolizumab', false], ['velaglucerase alfa', false]];
-  rrect(s, 0.7, 3.85, 5.2, 1.6, X.lt2, 'a2|results list');
-  rows.forEach(([r, first], i) => {
-    rrect(s, 0.85, 3.97 + i * 0.48, 4.9, 0.42, first ? PALE_RED : X.lt1, `a2|result ${r} bg`, { r: 0.12 });
-    text(s, (i + 1) + '.  ' + r, 1.05, 3.97 + i * 0.48, 4.6, 0.42, `a2|result ${r}`, { fontSize: 16, bold: first, color: first ? DARK_RED : C.accent5, valign: 'middle' });
-  });
+  rrect(s, 0.7, 1.95, 5.6, 2.75, 'E9F0EF', 'a1|screenshot frame', { r: 0.25, shadow: true });
+  s.addImage({ path: A('screens/case_search_crop.png'), x: 0.85, y: 2.1, w: 5.3, h: 5.3 * 325 / 715, objectName: 'a1|app screenshot ve search', altText: 'PickCheck app: typing ve lists vecuronium first' });
+  text(s, 'Replayed in the PickCheck app, set up like that cabinet', 0.7, 4.8, 5.6, 0.25, 'a2|screenshot caption', { fontSize: 11, color: C.accent5, italic: true });
   const caseCard = (k, y, fill, bar, label, drug, what) => {
     rrect(s, 6.6, y, 6.0, 1.4, fill, `a${k}|${label} card`);
     s.addShape(pres.shapes.RECTANGLE, { x: 6.6, y: y + 0.22, w: 0.1, h: 0.96, fill: { color: bar }, line: { color: bar, width: 0 }, objectName: `a${k}|${label} bar` });
@@ -146,6 +129,18 @@ async function icon(Comp, color) {
   text(s, `Charlene Murphey, ${F.patientAge}, died on ${F.deathDate}.`, 1.0, 5.7, 11.4, 0.7, 'a4|death text', { fontSize: 19, bold: true, color: DARK_RED, valign: 'middle' });
   source(s, 'Sources: ISMP (2019); CMS report via ECRI (2019) and WCPO (2018); NPR and KFF Health News (2022)');
 
+  // ============ 2. Two ways to open the drawer ============
+  s = content('The problem', 'THE PROBLEM', "The override skips the pharmacist's check");
+  const path2 = (k, x, color, dark, fill, img, head, lines) => {
+    rrect(s, x, 1.8, 5.85, 4.6, fill, `a${k}|path card ${k}`, { r: 0.22 });
+    s.addImage({ path: img, x: x + 0.2, y: 2.0, w: 5.45, h: 2.35, sizing: { type: 'cover', w: 5.45, h: 2.35 }, objectName: `a${k}|real footage ${k}`, altText: head });
+    s.addShape(pres.shapes.RECTANGLE, { x: x + 0.2, y: 4.62, w: 0.09, h: 1.55, fill: { color }, line: { color, width: 0 }, objectName: `a${k}|bar ${k}` });
+    text(s, head, x + 0.5, 4.58, 5.1, 0.5, `a${k}|path head ${k}`, { fontSize: 22, bold: true, color: dark, fontFace: 'Georgia', valign: 'middle' });
+    text(s, bullets(lines), x + 0.5, 5.2, 5.1, 1.1, `a${k}|path bullets ${k}`, { fontSize: 16, color: C.text1, paraSpaceAfter: 6 });
+  };
+  path2(1, 0.7, X.accent1, X.dk2, X.accent6, path.join(ROOT, 'animations/footage/01b-shelf-pexels-6129594.jpg'), 'Profile: the normal path', ['A pharmacist checks the order', "The nurse sees only this patient's drugs"]);
+  path2(2, 6.75, X.accent3, DARK_RED, PALE_RED, A('loops/search.gif'), 'Override: the urgent path', ['Opens a much bigger list, by first letters', "Skips the pharmacist's check"]);
+
   // ============ 4. The numbers ============
   s = content('The problem', 'THE NUMBERS', 'Two letters hide the right drug for most brands');
   const stat = (k, x, big, color, cap) => {
@@ -158,23 +153,6 @@ async function icon(Comp, color) {
   stat(2, 4.8, F.ismpLetters, X.accent1, 'asked by safety experts since 2019');
   stat(3, 8.9, F.brandMissed, X.accent3, [{ text: `of ${F.brandTotal} brand names: `, options: { bold: true } }, { text: 'two letters do not show the right drug, on a cabinet that lists generic names only', options: {} }]);
   source(s, 'Sources: FDA; ISMP; our measurement on FDA\'s drug list (code/logs/brand.txt)');
-
-  // ============ 5. The gap ============
-  s = content('The problem', 'THE GAP', "A list only knows yesterday's mistakes");
-  text(s, `New name mix-up pairs reported to FDA in ${F.gapYears}`, 0.7, 1.85, 7, 0.4, 'a1|chart label', { fontSize: 16, bold: true, color: C.accent5 });
-  const T = 0.7, GAP = 0.14, COLS = 7;
-  for (let i = 0; i < F.gapTotal; i++) {
-    const red = i < F.gapNoList;
-    const c = i % COLS, r = Math.floor(i / COLS);
-    rrect(s, 0.7 + c * (T + GAP), 2.4 + r * (T + GAP), T, T, red ? X.accent3 : X.accent1, `a${red ? 2 : 3}|tile ${i + 1} ${red ? 'on no list' : 'on a list'}`, { r: 0.14 });
-  }
-  text(s, `${F.gapNoList} of ${F.gapTotal}`, 7.7, 2.3, 4.9, 1.5, 'a4|big gap number', { fontSize: 80, bold: true, color: X.accent3, fontFace: 'Georgia', valign: 'middle', fit: 'none' });
-  text(s, 'are on no expert list', 7.7, 3.85, 4.9, 0.5, 'a4|gap caption', { fontSize: 22, color: C.text1 });
-  rrect(s, 7.7, 4.75, 0.34, 0.34, X.accent3, 'a4|legend red', { r: 0.08 });
-  text(s, 'On no expert list', 8.2, 4.75, 4.2, 0.34, 'a4|legend red text', { fontSize: 16, color: C.text1, valign: 'middle' });
-  rrect(s, 7.7, 5.3, 0.34, 0.34, X.accent1, 'a4|legend teal', { r: 0.08 });
-  text(s, 'On a list', 8.2, 5.3, 4.2, 0.34, 'a4|legend teal text', { fontSize: 16, color: C.text1, valign: 'middle' });
-  source(s, 'Source: FDA FAERS through openFDA, our count; FDA and ISMP name lists');
 
   // ============ 6. The solution ============
   pres.addSection({ title: 'The solution' });
@@ -207,6 +185,12 @@ async function icon(Comp, color) {
   await outBox(6, 1.95, PALE_RED, fa.FaLock, 'Drawer stays locked, says why', 'outcome stop', X.accent3);
   arrow(s, 8.9, 4.3, 9.9, 4.95, 'a7|arrow to open', X.accent1);
   await outBox(7, 4.2, X.accent6, fa.FaCheck, 'Right drug: drawer opens', 'outcome open', X.accent1);
+  rrect(s, 0.7, 6.0, 11.9, 0.75, X.accent6, 'a8|safety strip', { r: 0.375 });
+  ['Rules make the final call, not the model', 'Override needs a reason and a second person', 'Every step is logged. Nothing leaves the browser.'].forEach((t2, i) => {
+    const x = 0.95 + i * 4.0;
+    if (i) text(s, '·', x - 0.25, 6.0, 0.3, 0.75, `a8|safety dot ${i}`, { fontSize: 30, bold: true, color: C.accent1, align: 'center', valign: 'middle' });
+    text(s, t2, x + 0.2, 6.0, 3.3, 0.75, `a8|safety ${i + 1}`, { fontSize: 13, bold: true, color: X.dk2, align: 'center', valign: 'middle' });
+  });
 
   // ============ 7. Live demo ============
   s = content('The solution', 'LIVE DEMO', 'It stops the wrong drug and says why');
@@ -215,9 +199,27 @@ async function icon(Comp, color) {
   s.addImage({ path: A('screens/hard_stop_v2.png'), x: 0.6 + (7.6 - sw) / 2, y: 1.8 + (4.38 - sh) / 2, w: sw, h: sh, rounding: false, objectName: 'a1|app hard stop screenshot', altText: 'PickCheck hard stop for a paralytic' });
   blist(s, ['Versed finds midazolam', 'A paralytic gets a hard stop', 'The scan catches the wrong vial'], 8.65, 2.1, 3.95, 2.6, 'a2|demo bullets', 19);
   tag(s, 'Real app, real FDA data', 8.65, 4.85, 3.3, X.accent6, 'a3|real tag', X.dk2);
+  text(s, 'Try it: pickcheck.vercel.app/try', 8.65, 5.4, 3.95, 0.3, 'a3|try line', { fontSize: 13, color: C.accent5 });
+
+  // ============ 5. The gap ============
+  pres.addSection({ title: 'Proof' });
+  s = content('Proof', 'WHY A MODEL', "A list only knows yesterday's mistakes");
+  text(s, `New name mix-up pairs reported to FDA in ${F.gapYears}`, 0.7, 1.85, 7, 0.4, 'a1|chart label', { fontSize: 16, bold: true, color: C.accent5 });
+  const T = 0.7, GAP = 0.14, COLS = 7;
+  for (let i = 0; i < F.gapTotal; i++) {
+    const red = i < F.gapNoList;
+    const c = i % COLS, r = Math.floor(i / COLS);
+    rrect(s, 0.7 + c * (T + GAP), 2.4 + r * (T + GAP), T, T, red ? X.accent3 : X.accent1, `a${red ? 2 : 3}|tile ${i + 1} ${red ? 'on no list' : 'on a list'}`, { r: 0.14 });
+  }
+  text(s, `${F.gapNoList} of ${F.gapTotal}`, 7.7, 2.3, 4.9, 1.5, 'a4|big gap number', { fontSize: 80, bold: true, color: X.accent3, fontFace: 'Georgia', valign: 'middle', fit: 'none' });
+  text(s, 'are on no expert list', 7.7, 3.85, 4.9, 0.5, 'a4|gap caption', { fontSize: 22, color: C.text1 });
+  rrect(s, 7.7, 4.75, 0.34, 0.34, X.accent3, 'a4|legend red', { r: 0.08 });
+  text(s, 'On no expert list', 8.2, 4.75, 4.2, 0.34, 'a4|legend red text', { fontSize: 16, color: C.text1, valign: 'middle' });
+  rrect(s, 7.7, 5.3, 0.34, 0.34, X.accent1, 'a4|legend teal', { r: 0.08 });
+  text(s, 'On a list', 8.2, 5.3, 4.2, 0.34, 'a4|legend teal text', { fontSize: 16, color: C.text1, valign: 'middle' });
+  source(s, 'Source: FDA FAERS through openFDA, our count; FDA and ISMP name lists');
 
   // ============ 8. Results ============
-  pres.addSection({ title: 'Proof' });
   s = content('Proof', 'THE LOCKED TEST', 'Tested on mix-ups it had never seen');
   rrect(s, 0.7, 1.85, 6.0, 3.75, X.lt2, 'a1|left card');
   text(s, `The other drug in the top ten, for ${F.hitPairs} new mix-ups`, 1.0, 2.05, 5.5, 0.4, 'a1|compare label', { fontSize: 15, bold: true, color: C.accent5 });
@@ -236,7 +238,8 @@ async function icon(Comp, color) {
   }
   rrect(s, 7.2, 3.9, 5.4, 1.1, PALE_RED, 'a5|missed card');
   text(s, 'Main check missed: the lead was too small to be sure', 7.45, 3.9, 4.9, 1.1, 'a5|missed text', { fontSize: 17, bold: true, color: DARK_RED, valign: 'middle' });
-  tag(s, 'Code locked in git before the data was downloaded', 0.7, 5.8, 6.0, X.accent6, 'a6|lock tag', X.dk2);
+  tag(s, 'Code locked in git before the data was downloaded', 0.7, 5.74, 6.0, X.accent6, 'a6|lock tag', X.dk2);
+  text(s, `A trained ranking model  ·  a locked test  ·  ${F.appTests} app tests and ${F.modelTests} model tests  ·  every number checked by a script`, 0.7, 6.24, 11.9, 0.26, 'a7|engineering line', { fontSize: 11, color: C.accent5 });
   source(s, `Source: code/docs/CONFUSION-RESULTS.md (lock commit ${F.commit})`);
 
   // ============ 9. Close ============
@@ -255,7 +258,7 @@ async function icon(Comp, color) {
   ], 0.8, 4.3, 5.8, 1.0, 'a3|line', { fontSize: 21, fontFace: 'Georgia', paraSpaceAfter: 4 });
   text(s, [
     { text: 'github.com/KushagraRishi/pickcheck', options: { color: C.accent2, breakLine: true, hyperlink: { url: 'https://github.com/KushagraRishi/pickcheck' } } },
-    { text: 'pickcheck.vercel.app', options: { color: C.accent2, hyperlink: { url: 'https://pickcheck.vercel.app' } } },
+    { text: 'Live: pickcheck.vercel.app', options: { color: C.accent2, hyperlink: { url: 'https://pickcheck.vercel.app' } } },
   ], 0.8, 5.7, 5.8, 0.9, 'a3|links', { fontSize: 16, paraSpaceAfter: 4 });
 
   pres._slides.forEach((sl, i) => sl.addNotes(NOTES[i]));

@@ -2,7 +2,7 @@
 import re, shutil, sys, zipfile
 src = sys.argv[1] if len(sys.argv) > 1 else 'PickCheck.pptx'
 tmp = src + '.tmp'
-PUSH = {2, 6, 8, 9}  # PickCheck sections: problem, solution, proof, closing
+PUSH = {2, 5, 7, 9}  # PickCheck sections: problem, solution, proof, closing
 zin = zipfile.ZipFile(src); zout = zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED)
 for item in zin.infolist():
     if item.filename.endswith('/'):

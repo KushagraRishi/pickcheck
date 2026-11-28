@@ -16,5 +16,7 @@
   "commit": "7483524",
   "patientAge": 75,
   "deathDate": "December 27, 2017",
-  "caseYear": "DECEMBER 2017"
+  "caseYear": "DECEMBER 2017",
+  "appTests": "1,250",
+  "modelTests": "277"
 }
