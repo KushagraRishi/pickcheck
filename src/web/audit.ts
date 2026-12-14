@@ -156,7 +156,7 @@ function renderStats(r: AuditResult): void {
   box.replaceChildren(
     stat(num(r.drugs), "drugs checked"),
     stat(num(r.counts.risky), "pairs easy to mix up", `${num(r.counts.mutual)} both ways`),
-    stat(num(r.counts.newFind), "pairs on no expert list", `${num(r.counts.highAlert)} involve a high-alert drug`),
+    stat(num(r.counts.newFind), "pairs not on FDA's look-alike list", `${num(r.counts.highAlert)} involve a high-alert drug`),
     stat(num(r.letterStats.generic[5]), "drugs still shared after 5 letters", `${pct(r.letterStats.generic[5], r.drugs)} of the list`),
   );
 }
