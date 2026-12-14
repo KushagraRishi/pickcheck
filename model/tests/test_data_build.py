@@ -4,6 +4,7 @@ import json
 import pytest
 
 from model import config, faers_pull, ismp, universe
+from model.tests.local_lists import needs_ismp
 
 
 # --- NDC helpers ---
@@ -135,6 +136,7 @@ def test_ismp_rows_to_pairs_removes_mirror_rows_and_self_pairs():
     assert out[2]["new_2024"] is True and out[2]["a_brand"] is True and out[2]["b_brand"] is False
 
 
+@needs_ismp
 def test_committed_ismp_table():
     d = json.loads((config.OUT / "ismp_confused_pairs.json").read_text())
     ids = {(p["a"], p["b"]) for p in d["pairs"]}

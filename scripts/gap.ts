@@ -56,7 +56,7 @@ say('(b) Typing "ve" (today\'s cabinet search, A to Z)');
 const ve = search("ve", { mode: "today" });
 ve.forEach((r, i) => {
   const ha = isHighAlert(r.name);
-  say(`  ${String(i + 1).padStart(2)}. ${r.name}${ha ? `   [ISMP high alert: ${ha.label}]` : ""}`);
+  say(`  ${String(i + 1).padStart(2)}. ${r.name}${ha ? `   [high alert: ${ha.label}]` : ""}`);
 });
 const vecPos = ve.findIndex((r) => r.name === "vecuronium");
 const midPos = ve.findIndex((r) => r.name === "midazolam");
@@ -75,7 +75,7 @@ const withHA = counts.filter((c) => c.hits.some((h) => isHighAlert(h.name)));
 say(`  2-letter prefixes that match at least one generic: ${prefixes.length} (of 676 possible)`);
 say(`  Average generics returned: ${(total / prefixes.length).toFixed(2)}`);
 say(`  Maximum generics returned: ${max.hits.length} (for "${max.p}")`);
-say(`  Prefixes that return at least one ISMP high-alert drug: ${withHA.length} of ${prefixes.length} (${pct(withHA.length, prefixes.length)})`);
+say(`  Prefixes that return at least one high-alert drug: ${withHA.length} of ${prefixes.length} (${pct(withHA.length, prefixes.length)})`);
 const haGenerics = drugs.filter((d) => isHighAlert(d.name)).length;
 say(`  High-alert generics in drugs.json: ${haGenerics}`);
 say("  Busiest 10 prefixes:");

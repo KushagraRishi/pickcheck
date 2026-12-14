@@ -103,8 +103,8 @@ export function markdownReport(r: AuditResult, opts: { title: string; map?: MapR
   L.push(`- Drugs audited: ${r.drugs}`);
   L.push(`- Rule: a pair is flagged when one drug is among the ${r.topK} nearest names of the other, out of the 5,205 names of the FDA list`);
   L.push(`- Risky pairs: ${r.counts.risky}, touching ${r.counts.drugsInRiskyPair} drugs. Both ways: ${r.counts.mutual}`);
-  L.push(`- On an FDA or ISMP list: ${r.counts.onList}. New finds: ${r.counts.newFind}`);
-  L.push(`- With an ISMP high-alert drug: ${r.counts.highAlert}`);
+  L.push(`- On FDA's look-alike list: ${r.counts.onList}. New finds: ${r.counts.newFind}`);
+  L.push(`- With a high-alert drug: ${r.counts.highAlert}`);
   L.push(`- Drugs in different classes: ${r.counts.crossClass}`);
   L.push(`- Keep apart (high-alert and different classes): ${r.counts.separate}`);
   L.push("");

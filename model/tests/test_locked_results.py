@@ -12,6 +12,7 @@ import pytest
 from model import config
 from model import evaluate as E
 from model.dataset import expert_pairs, faers_pairs
+from model.tests.local_lists import needs_ismp
 
 RESULTS = config.OUT / "test_2025_results.json"
 pytestmark = pytest.mark.skipif(not RESULTS.exists(), reason="the locked test has not been run yet")
@@ -44,6 +45,7 @@ def test_dev_and_test_tables_do_not_overlap_in_time():
     assert dev["meta"]["received_to"] < test["meta"]["received_from"]
 
 
+@needs_ismp
 def test_t1_pairs_are_unseen(saved):
     seen = {p["id"] for p in expert_pairs()} | {p["id"] for p in faers_pairs("dev", "primary")} \
         | {p["id"] for p in faers_pairs("dev", "secondary")}
@@ -57,6 +59,7 @@ def test_t1_and_t2_do_not_share_pairs(saved):
     assert not ({r["id"] for r in saved["rows"]["T1all"]} & {r["id"] for r in saved["rows"]["T2"]})
 
 
+@needs_ismp
 def test_saved_rows_match_the_sets_built_from_the_tables(saved, sets):
     for tag in ("T1", "T1all", "T2"):
         assert [r["id"] for r in saved["rows"][tag]] == [p["id"] for p in sets[tag]]
@@ -68,6 +71,7 @@ def test_no_same_ingredient_pair_is_in_a_test_set(saved):
         assert not ({r["id"] for r in saved["rows"][tag]} & same)
 
 
+@needs_ismp
 def test_verdicts_recompute_from_the_saved_rows(saved, sets):
     again = E.hypothesis_verdicts(saved["rows"]["T1"], saved["rows"]["T2"], sets["inj_ids"], sets["h3_flags"])
     assert [(v["hypothesis"], v["status"], v["n"]) for v in again] == \
@@ -97,6 +101,7 @@ def test_every_rank_is_within_the_candidate_count(saved):
                 assert 1 <= r[f"{s}_rank_ba"] <= r["n_ba"]
 
 
+@needs_ismp
 def test_pairs_without_attributes_were_scored_on_names_only(saved, sets):
     # baselines never use attributes; for attribute-less pairs the name-only fit and the full fit may still
     # differ (they are two fits), but the flag must match what the universe knows
@@ -141,6 +146,7 @@ def test_page_h1_numbers_match(saved, page):
     assert f"{v:+.1f} points [{lo:+.1f}, {hi:+.1f}]" in page
 
 
+@needs_ismp
 def test_page_h2_h3_h4_h5_numbers_match(saved, sets, page):
     v, lo, hi = (100 * x for x in saved["summary"]["H2 pooled"]["diff_model_minus"]["model_name_only"]["mrp"])
     assert f"+{v:.1f} points [+{lo:.1f}, +{hi:.1f}]" in page
@@ -166,4 +172,6 @@ def test_frozen_files_are_unchanged():
     import hashlib
     for line in (config.OUT / "FROZEN.sha256").read_text().splitlines():
         digest, path = line.split()
+        if path == "data/confusion/ismp_confused_pairs.json" and not (config.ROOT / path).exists():
+            continue  # ISMP's list is local only; its hash is checked wherever it is present
         assert hashlib.sha256((config.ROOT / path).read_bytes()).hexdigest() == digest, path

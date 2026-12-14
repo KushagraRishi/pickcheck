@@ -99,7 +99,7 @@ say(`  Misses: ${missed.length ? missed.map((m) => `${m.order} -> ${m.picked}`).
 for (const f of falseAlarms) say(`  False alarm: ordered ${f.c.order}, picked "${f.c.picked}": ${f.reasons.join(" ")}`);
 say("");
 for (const [name, t] of bySet) {
-  const title = name === "look-alike pair" ? "Set A: look-alike pairs (FDA and ISMP lists)" : "Set B: high-alert 2-letter collisions (NOT from the look-alike lists)";
+  const title = name === "look-alike pair" ? "Set A: look-alike pairs (FDA list)" : "Set B: high-alert 2-letter collisions (NOT from the look-alike lists)";
   say(title);
   say(`  Stopped: ${t.stopped} / ${t.total} (${pct(t.stopped, t.total)})`);
   say("  Reasons given (a stop can have several):");

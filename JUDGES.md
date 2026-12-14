@@ -78,7 +78,7 @@ The Python tests for the model (Python 3.12, see `model/README.md`) give 277 tes
 | Guard, hard stop, audit log | `src/core/cabinet.ts`, `hardstop.ts`, `audit.ts` | 293 |
 | Dose check | `src/core/dose.ts` | 139 |
 | Barcode scan | `src/core/scan/` | 183 |
-| Cabinet audit (VA formulary) | `src/core/formulary/`, `scripts/audit-formulary.ts` | 270 |
+| Cabinet audit (VA formulary) | `src/core/formulary/`, `scripts/audit-formulary.ts` | 268 |
 | Claims checker | `scripts/verify-claims.ts` | 33 |
 | The page | `src/web/` | none, checked by hand |
 
@@ -97,7 +97,7 @@ On intent, with 8 made-up patients and 300 simulated searches, the intended drug
 
 We also ran the name model over the VA National Formulary (October 2026), a public drug list. After matching its names to FDA names, 971 different drugs were scored against each other. First we tried a score threshold. It did not work: the model's score is a ranking, not a probability, so any threshold either flagged far too many pairs or missed most known ones. We kept that record in `logs/threshold.txt`. The audit now uses the rule the locked test measured: two names are risky when one is among the ten nearest names of the other.
 
-That rule gives every name ten neighbours by construction, so the list is long: 3,509 pairs, touching 965 drugs (99.4% of the list). Of those pairs, 110 (3.1%) are on an FDA or ISMP list. Nobody has checked the rest with pharmacists, and the audit does not flag midazolam and vecuronium. After five typed letters, 264 of 971 (27.2%) drugs still share their letters with another drug when only generic names are searched. The numbers are in `logs/formulary.txt`.
+That rule gives every name ten neighbours by construction, so the list is long: 3,509 pairs, touching 965 drugs (99.4% of the list). Of those pairs, 14 (0.4%) are on FDA's look-alike list (ISMP's lists are not shipped; see LIMITS.md). Nobody has checked the rest with pharmacists, and the audit does not flag midazolam and vecuronium. After five typed letters, 264 of 971 (27.2%) drugs still share their letters with another drug when only generic names are searched. The numbers are in `logs/formulary.txt`.
 
 ## Limits
 

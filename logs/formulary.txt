@@ -78,14 +78,11 @@ THE AUDIT
   Risky pairs, either drug in the other's top 10: 3509, touching 965 drugs (99.4% of the list)
   Stricter, each drug in the other's top 10 ("both ways"): 1516 (43.2% of the either-way pairs)
   Drugs not in the FDA universe, checked in one direction only: 0
-    on an FDA or ISMP list: 110 (3.1%); new finds: 3399 (96.9%)
-      FDA and ISMP lists: 6
-      FDA list: 8
-      ISMP confused names: 31
-      ISMP list: 65
-      new find: 3399
-    with an ISMP high-alert drug: 1042 (29.7%)
-    new finds with an ISMP high-alert drug: 999
+    on FDA's look-alike list: 14 (0.4%); new finds: 3495 (99.6%)
+      FDA list: 14
+      new find: 3495
+    with a high-alert drug: 1042 (29.7%)
+    new finds with a high-alert drug: 1036
     in different drug classes (both classes known): 1727 (49.2%)
     high-alert and different classes ("keep apart"): 607
     storage advice, pairs that should not share a drawer or a screen page: 2162
@@ -102,21 +99,21 @@ LETTERS NEEDED (typed letters until the drug is the only match in this list)
   With brands, drugs by letters needed: 1:0 2:9 3:137 4:366 5:139 6:63 7:22 8:20 9:17 10:7 11:15 12+:68 never unique:108
   Examples still ambiguous after 5 letters (generic): abacavir; abacavir and dolutegravir and lamivudine; abacavir and lamivudine; acetaminophen; acetaminophen and codeine; acetaminophen and hydrocodone; acetaminophen and oxycodone; acetaminophen and tramadol; acetazolamide; acetylcholine; acetylcysteine; albuterol
 
-TALL MAN SUGGESTION AGAINST THE PUBLISHED FDA AND ISMP SPELLINGS (data/lookalike-pairs.json)
-  rule cd3 (the rule the audit uses: ISMP's description of CD3):
-    pair sides reproduced exactly: 38 of 238 (16.0%); both names of a pair: 8 of 119 (6.7%); letters with the right case: 72.1%
+TALL MAN SUGGESTION AGAINST FDA'S PUBLISHED SPELLINGS (data/lookalike-fda.json)
+  rule cd3 (the rule the audit uses: CD3 as ISMP describes it):
+    pair sides reproduced exactly: 8 of 44 (18.2%); both names of a pair: 2 of 22 (9.1%); letters with the right case: 75.0%
       miss: acetazolamide next to acetohexamide: suggested acetAZOLamide, published acetaZOLAMIDE
       miss: acetohexamide next to acetazolamide: suggested acetOHEXamide, published acetoHEXAMIDE
-      miss: alfentanil next to fentanyl: suggested ALFENTANIL, published ALfentanil
-      miss: fentanyl next to alfentanil: suggested FENTANYL, published fentaNYL
-      miss: sufentanil next to alfentanil: suggested SUfentanil, published SUFentanil
-      miss: alprazolam next to clonazepam: suggested alPRAZOLam, published ALPRAZolam
-      miss: clonazepam next to alprazolam: suggested clONAZEPam, published clonazePAM
-      miss: alprazolam next to lorazepam: suggested ALPRAZOLam, published ALPRAZolam
+      miss: bupropion next to buspirone: suggested buprOPIon, published buPROPion
+      miss: buspirone next to bupropion: suggested buspIROne, published busPIRone
+      miss: carboplatin next to cisplatin: suggested cARBOplatin, published CARBOplatin
+      miss: cisplatin next to carboplatin: suggested cISplatin, published CISplatin
+      miss: clomiphene next to clomipramine: suggested clomipHEne, published clomiPHENE
+      miss: clomipramine next to clomiphene: suggested clomipRAMIne, published clomiPRAMINE
   rule mid (for comparison only):
-    pair sides reproduced exactly: 36 of 238 (15.1%); both names of a pair: 7 of 119 (5.9%); letters with the right case: 72.5%
+    pair sides reproduced exactly: 5 of 44 (11.4%); both names of a pair: 1 of 22 (4.5%); letters with the right case: 73.5%
   rule cd3-mid3 (for comparison only):
-    pair sides reproduced exactly: 25 of 238 (10.5%); both names of a pair: 6 of 119 (5.0%); letters with the right case: 71.6%
+    pair sides reproduced exactly: 4 of 44 (9.1%); both names of a pair: 1 of 22 (4.5%); letters with the right case: 69.3%
   Only single-word names of listed pairs are compared. Pairs on the lists keep their published spelling in the audit; the rule is used for the other pairs.
 
 TOP 25 RISKY PAIRS (both ways first, then by rank)
@@ -130,15 +127,15 @@ TOP 25 RISKY PAIRS (both ways first, then by rank)
       shares an ingredient; spelled alike; sound alike; same class (Estrogen); same strength (0.5 mg); same last 25 letters; same first letter; same route (oral); same form (tablet)
    5. isosorbide DInitrate / isosorbide MONOnitrate  both ways  ranks 1 and 1  new find
       spelled alike; sound alike; same class (Nitrate Vasodilator); same first 10 letters; same strength (10 mg); same last 7 letters; same route (oral); same form (tablet)
-   6. acetaminophen and HYDROcodone / acetaminophen and oxyCODONE  both ways  ranks 1 and 1  ISMP list  HIGH-ALERT
+   6. acetaminophen and HYDROcodone / acetaminophen and OXYcodone  both ways  ranks 1 and 1  new find  HIGH-ALERT
       shares an ingredient; spelled alike; sound alike; same class (Opioid Agonist); same first 16 letters; same strength (10 mg); same route (oral); same form (solution); same last 6 letters
    7. emtricitabine and rilpivirine and tenofovir alafenamide / emtricitabine and tenofovir alafenamide  both ways  ranks 1 and 1  new find
       shares an ingredient; spelled alike; same class (Hepatitis B Virus Nucleoside Analog Reverse Transcriptase Inhibitor); sound alike; same first 16 letters; same strength (200 mg); same last 26 letters; same route (oral); same form (tablet)
-   8. BUPivacaine / ROPivacaine  both ways  ranks 1 and 1  ISMP list
+   8. BUpivacaine / ROpivacaine  both ways  ranks 1 and 1  new find
       spelled alike; sound alike; same class (Amide Local Anesthetic); same last 9 letters; same strength (150 mg/30ml); same form (injection); same route (epidural)
    9. vinBLAStine / vinCRIStine  both ways  ranks 1 and 1  FDA list  HIGH-ALERT
       spelled alike; sound alike; same class (Vinca Alkaloid); same strength (1 mg/ml); same form (injection); same first 3 letters; same last 5 letters; same route (intravenous)
-  10. citalopram / EScitalopram  both ways  ranks 1 and 1  ISMP confused names
+  10. citalopram / EScitalopram  both ways  ranks 1 and 1  new find
       spelled alike; sound alike; same class (Serotonin Reuptake Inhibitor); same last 10 letters; same strength (10 mg); same route (oral); same form (capsule)
   11. epinephrine / NORepinephrine  both ways  ranks 1 and 1  new find  HIGH-ALERT
       spelled alike; sound alike; same class (Catecholamine); same strength (1 mg/ml); same last 11 letters; same form (injection); same route (intravenous)
@@ -171,64 +168,64 @@ TOP 25 RISKY PAIRS (both ways first, then by rank)
   25. deSvenlafaxine / venlafaxine  both ways  ranks 1 and 1  new find
       spelled alike; sound alike; same class (Serotonin and Norepinephrine Reuptake Inhibitor); same strength (100 mg); same last 11 letters; same route (oral); same form (tablet)
 
-TOP 25 NEW FINDS THAT INVOLVE A HIGH-ALERT DRUG (on no FDA or ISMP list)
-   1. epinephrine / NORepinephrine  both ways  ranks 1 and 1  high-alert: IV pressor
+TOP 25 NEW FINDS THAT INVOLVE A HIGH-ALERT DRUG (not on FDA's look-alike list)
+   1. acetaminophen and HYDROcodone / acetaminophen and OXYcodone  both ways  ranks 1 and 1  high-alert: Opioid
+      shares an ingredient; spelled alike; sound alike; same class (Opioid Agonist); same first 16 letters; same strength (10 mg); same route (oral); same form (solution); same last 6 letters
+   2. epinephrine / NORepinephrine  both ways  ranks 1 and 1  high-alert: IV pressor
       spelled alike; sound alike; same class (Catecholamine); same strength (1 mg/ml); same last 11 letters; same form (injection); same route (intravenous)
-   2. atracurium / CISatracurium  both ways  ranks 1 and 1  high-alert: Paralytic
+   3. atracurium / CISatracurium  both ways  ranks 1 and 1  high-alert: Paralytic
       spelled alike; sound alike; same class (Nondepolarizing Neuromuscular Blocker); same strength (10 mg/ml); same last 10 letters; same form (injection); same route (intravenous)
-   3. ROcuronium / VEcuronium  both ways  ranks 1 and 1  high-alert: Paralytic
+   4. ROcuronium / VEcuronium  both ways  ranks 1 and 1  high-alert: Paralytic
       spelled alike; sound alike; same class (Nondepolarizing Neuromuscular Blocker); same last 8 letters; same form (injection); same route (intravenous)
-   4. ISoflurane / SEVoflurane  both ways  ranks 1 and 1  high-alert: General anesthetic
+   5. ISoflurane / SEVoflurane  both ways  ranks 1 and 1  high-alert: General anesthetic
       spelled alike; sound alike; same class (General Anesthetic); same strength (1 ml/ml); same last 8 letters; same route (respiratory (inhalation)); same form (liquid)
-   5. buprenorphine / buprenorphine and naloxone  both ways  ranks 1 and 1  high-alert: Opioid
+   6. buprenorphine / buprenorphine and naloxone  both ways  ranks 1 and 1  high-alert: Opioid
       shares an ingredient; spelled alike; same class (Partial Opioid Agonist); same first 13 letters; same strength (12 mg); same route (buccal); same form (film)
-   6. EVErolimus / SIrolimus  both ways  ranks 1 and 1  high-alert: Chemotherapy
+   7. EVErolimus / SIrolimus  both ways  ranks 1 and 1  high-alert: Chemotherapy
       spelled alike; sound alike; same class (Kinase Inhibitor); same strength (0.5 mg); same last 7 letters; same route (oral); same form (tablet)
-   7. DIazepam / LORazepam  both ways  ranks 1 and 1  high-alert: IV sedative
+   8. DIazepam / LORazepam  both ways  ranks 1 and 1  high-alert: IV sedative
       spelled alike; same class (Benzodiazepine); sound alike; same strength (2 mg); same form (injection); same last 6 letters; same route (intramuscular)
-   8. decitabine / geMcitabine  both ways  ranks 1 and 1  high-alert: Chemotherapy
+   9. decitabine / geMcitabine  both ways  ranks 1 and 1  high-alert: Chemotherapy
       spelled alike; sound alike; same class (Nucleoside Metabolic Inhibitor); same form (injection); same last 8 letters; same route (intravenous)
-   9. BISoprolol / METoprolol  both ways  ranks 1 and 1  high-alert: IV beta blocker
+  10. FENTANYL / SUFENTANIL  both ways  ranks 1 and 1  high-alert: Opioid
+      spelled alike; sound alike; same class (Opioid Agonist); same strength (50 ug/ml); same form (injection); same route (intravenous)
+  11. BISoprolol / METoprolol  both ways  ranks 1 and 1  high-alert: IV beta blocker
       spelled alike; sound alike; same class (beta-Adrenergic Blocker); same last 7 letters; same route (oral); same form (tablet)
-  10. LENalidomide / POMalidomide  both ways  ranks 1 and 1  high-alert: Chemotherapy
+  12. oxycoDone / oxymoRPHone  both ways  ranks 1 and 1  high-alert: Opioid
+      spelled alike; same class (Opioid Agonist); sound alike; same strength (10 mg); same first 3 letters; same route (oral); same last 3 letters; same form (tablet)
+  13. LENalidomide / POMalidomide  both ways  ranks 1 and 1  high-alert: Chemotherapy
       spelled alike; sound alike; same class (Thalidomide Analog); same last 9 letters; same route (oral); same form (capsule)
-  11. laPAtinib / laZERtinib  both ways  ranks 1 and 1  high-alert: Chemotherapy
+  14. laPAtinib / laZERtinib  both ways  ranks 1 and 1  high-alert: Chemotherapy
       spelled alike; same class (Kinase Inhibitor); sound alike; same last 5 letters; same first 2 letters; same route (oral); same form (tablet)
-  12. ACALAbrutinib / PIRTObrutinib  both ways  ranks 1 and 1  high-alert: Chemotherapy
+  15. ACALAbrutinib / PIRTObrutinib  both ways  ranks 1 and 1  high-alert: Chemotherapy
       spelled alike; same class (Kinase Inhibitor); sound alike; same strength (100 mg); same last 8 letters; same route (oral); same form (tablet)
-  13. PALbociclib / RIbociclib  both ways  ranks 1 and 1  high-alert: Chemotherapy
+  16. PALbociclib / RIbociclib  both ways  ranks 1 and 1  high-alert: Chemotherapy
       spelled alike; sound alike; same class (Kinase Inhibitor); same last 8 letters; same route (oral); same form (tablet)
-  14. streptoMYcin / streptoZOcin  both ways  ranks 1 and 1  different classes  high-alert: Chemotherapy
+  17. streptoMYcin / streptoZOcin  both ways  ranks 1 and 1  different classes  high-alert: Chemotherapy
       spelled alike; sound alike; same first 7 letters; same last 3 letters
-  15. DALTeparin / Heparin  both ways  ranks 1 and 1  high-alert: Blood thinner
+  18. DALTeparin / Heparin  both ways  ranks 1 and 1  high-alert: Blood thinner
       spelled alike; same class (Anti-coagulant); same form (injection); same last 6 letters; same route (subcutaneous)
-  16. METHOtrexate / PRALAtrexate  both ways  ranks 1 and 1  high-alert: Chemotherapy
+  19. METHOtrexate / PRALAtrexate  both ways  ranks 1 and 1  high-alert: Chemotherapy
       same class (Folate Analog Metabolic Inhibitor); sound alike; same form (injection); same last 7 letters; same route (intravenous)
-  17. AMIOdarone / DRONEdarone  both ways  ranks 1 and 1  high-alert: IV heart rhythm drug
+  20. AMIOdarone / DRONEdarone  both ways  ranks 1 and 1  high-alert: IV heart rhythm drug
       same class (Antiarrhythmic); sound alike; same strength (400 mg); same last 6 letters; same route (oral); same form (tablet)
-  18. tAPENTadol / tRAMadol  both ways  ranks 1 and 1  high-alert: Opioid
+  21. tAPENTadol / tRAMadol  both ways  ranks 1 and 1  high-alert: Opioid
       same class (Opioid Agonist); same strength (100 mg); same last 4 letters; same first letter; same route (oral); same form (solution)
-  19. EDoxaban / RIVARoxaban  both ways  ranks 1 and 1  high-alert: Blood thinner
+  22. EDoxaban / RIVARoxaban  both ways  ranks 1 and 1  high-alert: Blood thinner
       same class (Factor Xa Inhibitor); sound alike; same strength (15 mg); same last 6 letters; same route (oral); same form (tablet)
-  20. phenTOLAMine / phenYLEPHRine  both ways  ranks 1 and 1  different classes  high-alert: IV pressor
+  23. phenTOLAMine / phenYLEPHRine  both ways  ranks 1 and 1  different classes  high-alert: IV pressor
       spelled alike; sound alike; same first 4 letters; same strength (10 mg/ml); same form (injection); same route (intravenous); same last 3 letters
-  21. KEtamine / PROtamine  both ways  ranks 1 and 1  different classes  high-alert: General anesthetic
+  24. KEtamine / PROtamine  both ways  ranks 1 and 1  different classes  high-alert: General anesthetic
       spelled alike; sound alike; same strength (10 mg/ml); same form (injection); same last 6 letters; same route (intravenous)
-  22. IRINotecan / TOPotecan  both ways  ranks 1 and 1  high-alert: Chemotherapy
+  25. IRINotecan / TOPotecan  both ways  ranks 1 and 1  high-alert: Chemotherapy
       spelled alike; same class (Topoisomerase Inhibitor); sound alike; same form (injection); same last 6 letters; same route (intravenous)
-  23. mEPERIDine / mORPHine  both ways  ranks 1 and 1  high-alert: Opioid
-      same class (Opioid Agonist); same strength (100 mg); same form (injection); same first letter; same route (intramuscular); same last 3 letters
-  24. DAcarbazine / PROcarbazine  both ways  ranks 1 and 1  high-alert: Chemotherapy
-      spelled alike; sound alike; same class (Alkylating Drug); same last 9 letters
-  25. BENDAmustine / CARmustine  both ways  ranks 1 and 1  high-alert: Chemotherapy
-      same class (Alkylating Drug); sound alike; same last 7 letters; same route (intravenous)
 
 DETERMINISM
   Audit run twice, the second time with the drugs in reverse order: identical output (same SHA-256 of the result)
-  SHA-256 of the result: d683fbf3afd6ea7a9004d61e153b7cc3e9872d8c52a3bd6e99ba73ef40a1f847
+  SHA-256 of the result: 1212522d7eecbc2e8b5b0a495f1c0e148e166657684ee95eb49ed0bcfc6e20c4
 
 TIMING (varies by machine and run; Node on the machine that built this log)
-  Pair search (table lookup), reasons and letters for 971 drugs: 0.28 s
+  Pair search (table lookup), reasons and letters for 971 drugs: 0.26 s
 
 BROWSER TIMING (measured once with Puppeteer, text from data/formulary/browser-timing.txt)
   Audit page (audit.html) in headless Chrome, built site served by vite preview, Puppeteer, one run each at 1440 and 375 wide, same machine.

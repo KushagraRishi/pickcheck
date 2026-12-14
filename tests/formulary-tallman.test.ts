@@ -1,6 +1,6 @@
 // Tall man suggestions, and how they compare with the published FDA and ISMP spellings.
 import { describe, expect, it } from "vitest";
-import lookalikes from "../data/lookalike-pairs.json";
+import lookalikes from "../data/lookalike-fda.json";
 import { agreementWithLists, suggestTallMan, tallMan, tallManPair } from "../src/core/formulary/tallman.ts";
 
 describe("tallMan (CD3 as ISMP describes it)", () => {
@@ -91,7 +91,7 @@ describe("agreement with the published lists", () => {
   const cd3 = agreementWithLists(file, "cd3");
   it("compares every side of each single-word listed pair", () => {
     expect(cd3.sides).toBe(2 * cd3.pairs);
-    expect(cd3.pairs).toBeGreaterThan(100);
+    expect(cd3.pairs).toBeGreaterThan(15);
   });
   it("reproduces some published spellings exactly, but not most of them", () => {
     expect(cd3.exact).toBeGreaterThan(0);

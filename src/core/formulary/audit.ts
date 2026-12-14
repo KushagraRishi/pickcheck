@@ -14,10 +14,9 @@ import { ingredientsOf } from "./letters.ts";
 
 const key2 = (x: string, y: string) => (x < y ? `${x}|${y}` : `${y}|${x}`);
 
-/** Look-alike pairs from the FDA and ISMP lists, as name|name keys. */
+/** Look-alike pairs from FDA's list, as name|name keys. */
 export interface ListIndex {
   tall: Map<string, Set<string>>;
-  confused: Set<string>;
 }
 
 export function listIndex(k: Knowledge): ListIndex {
@@ -28,9 +27,7 @@ export function listIndex(k: Knowledge): ListIndex {
     for (const l of p.lists) set.add(l);
     tall.set(key, set);
   }
-  const confused = new Set<string>();
-  for (const p of k.confused) confused.add(key2(p.a.toLowerCase(), p.b.toLowerCase()));
-  return { tall, confused };
+  return { tall };
 }
 
 /** Every name a pair on a list may use for the drug: the generic, its ingredients, its brands. */
@@ -38,25 +35,20 @@ function variants(drug: Pick<FormularyDrug, "name" | "brands">): string[] {
   return [...new Set([drug.name, ...ingredientsOf(drug.name), ...drug.brands.map((b) => b.toLowerCase())])];
 }
 
-/** Is the pair on an FDA or ISMP list, and which? */
+/** Is the pair on FDA's look-alike list? */
 export function statusOf(a: Pick<FormularyDrug, "name" | "brands">, b: Pick<FormularyDrug, "name" | "brands">, ix: ListIndex): { status: ListStatus; tallList: boolean } {
   const va = variants(a);
   const vb = variants(b);
   const lists = new Set<string>();
-  let confused = false;
   for (const x of va) {
     for (const y of vb) {
       if (x === y) continue;
       const key = key2(x, y);
       const t = ix.tall.get(key);
       if (t) for (const l of t) lists.add(l);
-      if (ix.confused.has(key)) confused = true;
     }
   }
-  if (lists.has("FDA") && lists.has("ISMP")) return { status: "FDA and ISMP lists", tallList: true };
   if (lists.has("FDA")) return { status: "FDA list", tallList: true };
-  if (lists.has("ISMP")) return { status: "ISMP list", tallList: true };
-  if (confused) return { status: "ISMP confused names", tallList: false };
   return { status: "new find", tallList: false };
 }
 

@@ -23,11 +23,11 @@ describe("statusOf", () => {
   it("knows a pair on the FDA list", () => {
     expect(statusOf(drug("prednisolone"), drug("prednisone"), ix)).toEqual({ status: "FDA list", tallList: true });
   });
-  it("knows a pair on both lists", () => {
-    expect(statusOf(drug("carboplatin"), drug("cisplatin"), ix).status).toBe("FDA and ISMP lists");
+  it("knows another pair on the FDA list", () => {
+    expect(statusOf(drug("carboplatin"), drug("cisplatin"), ix).status).toBe("FDA list");
   });
-  it("knows a pair on the ISMP tall man list only", () => {
-    expect(statusOf(drug("bupivacaine"), drug("ropivacaine"), ix).status).toBe("ISMP list");
+  it("does not carry ISMP's lists, so a pair only ISMP lists is a new find here", () => {
+    expect(statusOf(drug("bupivacaine"), drug("ropivacaine"), ix).status).toBe("new find");
   });
   it("calls a pair on no list a new find", () => {
     expect(statusOf(drug("atracurium"), drug("cisatracurium"), ix)).toEqual({ status: "new find", tallList: false });
@@ -35,17 +35,9 @@ describe("statusOf", () => {
   it("does not care about the order of the two names", () => {
     expect(statusOf(drug("prednisone"), drug("prednisolone"), ix)).toEqual(statusOf(drug("prednisolone"), drug("prednisone"), ix));
   });
-  it("finds a pair through a brand name", () => {
-    // OxyContin and oxymorphone are on the ISMP tall man list; oxycodone is the generic of OxyContin.
-    expect(k.catalog.brandsOf("oxycodone")).toContain("oxycontin");
-    expect(statusOf(drug("oxycodone"), drug("oxymorphone"), ix).status).toBe("ISMP list");
-  });
   it("finds a pair through an ingredient of a combination", () => {
-    // hydralazine and hydroxyzine are on both lists; the combination holds hydralazine.
-    expect(statusOf(drug("hydralazine and isosorbide dinitrate"), drug("hydroxyzine"), ix).status).toBe("FDA and ISMP lists");
-  });
-  it("uses the ISMP List of Confused Drug Names when a pair is on no tall man list", () => {
-    expect(statusOf(drug("citalopram"), drug("escitalopram"), ix).status).toBe("ISMP confused names");
+    // hydralazine and hydroxyzine are on the FDA list; the combination holds hydralazine.
+    expect(statusOf(drug("hydralazine and isosorbide dinitrate"), drug("hydroxyzine"), ix).status).toBe("FDA list");
   });
 });
 
@@ -194,7 +186,7 @@ describe("the real VA formulary", () => {
     expect(log).toContain(`("both ways"): ${r.counts.mutual} `);
     expect(log).toContain(`Matched to an FDA name PickCheck knows: ${mapped.mapped} of ${mapped.distinct}`);
     expect(log).toContain(`Drugs audited: ${r.drugs}`);
-    expect(log).toContain(`with an ISMP high-alert drug: ${r.counts.highAlert}`);
+    expect(log).toContain(`with a high-alert drug: ${r.counts.highAlert}`);
   });
   it("matches the letters table in logs/formulary.txt", () => {
     expect(log).toContain(`After 5 letters, ${r.letterStats.generic[5]} drugs of this list are still ambiguous by generic name, and ${r.letterStats.withBrands[5]} with brand names.`);

@@ -35,7 +35,7 @@ PickCheck is a TypeScript library (`src/core/`, no DOM code) plus a thin page (`
 flowchart TD
   subgraph build [Built once, committed]
     FDA[FDA NDC directory] --> DATA[data/*.json: drugs, brands, strengths, packages]
-    LISTS[FDA and ISMP lists] --> DATA
+    LISTS[FDA look-alike list, our high-alert tags] --> DATA
     PY[model/ in Python: train and locked test] --> W[data/confusion: weights and names]
   end
   subgraph core [src/core, runs in the browser]

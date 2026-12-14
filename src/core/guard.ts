@@ -6,7 +6,7 @@ import brands from "../../data/brands.json";
 import drugs from "../../data/drugs.json";
 import highAlert from "../../data/high-alert.json";
 import legacyBrands from "../../data/legacy-brands.json";
-import lookalikes from "../../data/lookalike-pairs.json";
+import lookalikes from "../../data/lookalike-fda.json";
 import rxnorm from "../../data/rxnorm.json";
 import { createCatalog, type BrandsFile, type CatalogData, type LegacyBrandsFile } from "./catalog";
 import { productFromRow, type Product } from "./dose";

@@ -28,13 +28,12 @@ export interface LookalikeFile {
 
 export interface HighAlertEntry {
   id: string;
-  ismp: string;
   label: string;
   danger: string;
   epc: string[];
   names: string[];
   routes: string[];
-  /** Generics that have a matching class but are not what ISMP means. */
+  /** Generics that have a matching class but are not what the tag means. */
   exclude?: string[];
   excludeWhy?: string;
   mapped: boolean;
@@ -76,7 +75,7 @@ export interface SearchResult {
   ordered: boolean;
   /** The name is a known look-alike of the ordered drug. */
   lookalike: boolean;
-  /** Set when the drug is on the ISMP high-alert list. */
+  /** Set when the drug has a high-alert tag. */
   highAlert: HighAlertFlag | null;
 }
 

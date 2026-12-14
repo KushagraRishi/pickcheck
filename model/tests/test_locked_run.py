@@ -10,6 +10,7 @@ import pytest
 from model import evaluate as E
 from model import faers_pull
 from model.dataset import faers_pairs as real_faers_pairs
+from model.tests.local_lists import needs_ismp
 
 
 def test_locked_run_is_refused_without_the_tag(monkeypatch, tmp_path):
@@ -51,6 +52,7 @@ def dry_run(tmp_path_factory):
     return out, tmp
 
 
+@needs_ismp
 def test_dry_run_builds_the_sets_by_the_rules(dry_run):
     out, _ = dry_run
     t1 = {r["id"] for r in out["rows"]["T1"]}
@@ -61,6 +63,7 @@ def test_dry_run_builds_the_sets_by_the_rules(dry_run):
     assert len(t1) + 1 == len(out["rows"]["T1all"])
 
 
+@needs_ismp
 def test_dry_run_rows_have_ranks_for_every_scorer(dry_run):
     out, _ = dry_run
     for r in out["rows"]["T1"]:
@@ -69,6 +72,7 @@ def test_dry_run_rows_have_ranks_for_every_scorer(dry_run):
         assert 5000 < r["n_ab"] <= 5206 and 5000 < r["n_ba"] <= 5206
 
 
+@needs_ismp
 def test_dry_run_missing_attributes_are_handled(dry_run):
     out, _ = dry_run
     by = {r["id"]: r for r in out["rows"]["T1"]}
@@ -77,6 +81,7 @@ def test_dry_run_missing_attributes_are_handled(dry_run):
     assert by["atorvastatin|atomoxetinex"]["attrs_on"] is False # ingredient unknown: attributes off for this pair
 
 
+@needs_ismp
 def test_dry_run_small_sets_get_no_verdict_and_files_are_written(dry_run):
     out, tmp = dry_run
     status = {v["hypothesis"]: v["status"] for v in out["verdicts"]}
@@ -88,6 +93,7 @@ def test_dry_run_small_sets_get_no_verdict_and_files_are_written(dry_run):
     assert set(saved) == {"summary", "verdicts", "rows"}
 
 
+@needs_ismp
 def test_dry_run_a_look_alike_ranks_high_for_the_model(dry_run):
     out, _ = dry_run
     r = next(r for r in out["rows"]["T2"] if r["id"] == "rocuronium|vecuronium")

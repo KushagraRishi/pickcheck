@@ -82,9 +82,9 @@ describe("a claim against a log", () => {
   });
 
   it("recomputes a count from committed data and fails on a wrong one", () => {
-    const check = { kind: "compute", fn: "jsonLength", args: { file: "data/lookalike-pairs.json", path: "pairs" } } as const;
-    expect(checkClaim(claim({ id: "t5", value: 121, check }), { fast: true }).status).toBe("ok");
-    expect(checkClaim(claim({ id: "t6", value: 120, check }), { fast: true }).status).toBe("mismatch");
+    const check = { kind: "compute", fn: "jsonLength", args: { file: "data/lookalike-fda.json", path: "pairs" } } as const;
+    expect(checkClaim(claim({ id: "t5", value: 22, check }), { fast: true }).status).toBe("ok");
+    expect(checkClaim(claim({ id: "t6", value: 21, check }), { fast: true }).status).toBe("mismatch");
   });
 
   it("skips claims that need a test run when asked to go fast", () => {

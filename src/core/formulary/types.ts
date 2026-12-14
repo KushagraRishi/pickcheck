@@ -80,7 +80,7 @@ export interface Reason {
   text: string;
 }
 
-export type ListStatus = "FDA list" | "ISMP list" | "FDA and ISMP lists" | "ISMP confused names" | "new find";
+export type ListStatus = "FDA list" | "new find";
 
 export interface RiskyPair {
   a: string;
@@ -97,11 +97,11 @@ export interface RiskyPair {
   percentile: number;
   reasons: Reason[];
   status: ListStatus;
-  /** True when the pair is on an FDA or ISMP list. */
+  /** True when the pair is on FDA's look-alike list. */
   onList: boolean;
   highAlertA: string | null;
   highAlertB: string | null;
-  /** True when either drug is on the ISMP high-alert list. */
+  /** True when either drug has a high-alert tag. */
   highAlert: boolean;
   classA: string[];
   classB: string[];

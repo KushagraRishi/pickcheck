@@ -15,7 +15,7 @@ export interface Indication {
 /** The last choice on every list. Choosing it closes the hard stop without opening the drawer. */
 export const NONE_OF_THESE: Indication = { id: "none", text: "None of these" };
 
-// Reasons a drug in each ISMP high-alert class could be needed with no order
+// Reasons a drug in each high-alert tag could be needed with no order
 // on the screen. These lists are examples for the demo. They were not written
 // or reviewed by clinicians.
 const INDICATIONS: Record<string, Indication[]> = {

@@ -43,7 +43,7 @@ Six checks were written in advance. **Five passed and one failed, and the one th
 1. **Brand and generic search.** Typing "versed" finds midazolam and shows "midazolam (Versed)". Brand names come from the FDA NDC directory. Versed itself is no longer sold under that name, so it is missing there; a short list of old brand names is checked against Drugs@FDA.
 2. **Orders in FHIR.** The patient's orders are read as HL7 FHIR R4 `MedicationRequest` resources: RxNorm codes or free text, status, dose, route, and whether a pharmacist has checked the order yet.
 3. **Intent.** The letters typed are matched against the patient's orders, checked or not. "Did you mean midazolam (Versed)? It is on this patient's orders, waiting for pharmacist review." That drug goes first, with the reason.
-4. **Risk on every row.** A name mix-up score against the intended drug (from a trained model, see `docs/`), the FDA drug class, and the ISMP high-alert list.
+4. **Risk on every row.** A name mix-up score against the intended drug (from a trained model, see `docs/`), the FDA drug class, and a high-alert tag (our own tags on FDA drug classes, after ISMP's high-alert list).
 5. **Hard stop.** A high-alert drug with no active order does not open on one tap. It needs a reason from a short list, a second person, and it is logged. If no reason fits, the drawer stays shut. Each stop gives plain reasons:
    - "The order is for midazolam (Versed). This is vecuronium."
    - "Versed and vecuronium both start with "ve"."
@@ -138,20 +138,21 @@ npm run sheet        # the barcode test sheet
 
 ## Data
 
-All free and public. Details in `data/SOURCES.md`.
+All public. Details in `data/SOURCES.md`.
 
 - [FDA National Drug Code Directory](https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory): generic names, classes, brand names, strengths, packages.
 - [Drugs@FDA through openFDA](https://open.fda.gov/apis/drug/drugsfda/): old brand names.
 - [RxNorm through RxNav](https://lhncbc.nlm.nih.gov/RxNav/APIs/): codes for reading FHIR orders.
-- [FDA Name Differentiation Project](https://www.fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/fda-name-differentiation-project) and the [ISMP look-alike list](https://online.ecri.org/hubfs/ISMP/Resources/ISMP_Look-Alike_Tallman_Letters.pdf) (2023).
-- [ISMP List of High-Alert Medications in Acute Care Settings](https://www.ismp.org/system/files/resources/2024-01/ISMP_HighAlert_AcuteCare_List_010924_MS5760.pdf) (2024).
+- [FDA Name Differentiation Project](https://www.fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/fda-name-differentiation-project): the look-alike list the app uses.
+- Cited, not copied: the [ISMP look-alike list](https://online.ecri.org/hubfs/ISMP/Resources/ISMP_Look-Alike_Tallman_Letters.pdf) and the [ISMP List of Confused Drug Names](https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ConfusedDrugNames.pdf). ISMP allows copies only for internal use inside healthcare organizations, so they are not in this repo. The model was trained with them (see `model/README.md`).
+- [ISMP List of High-Alert Medications in Acute Care Settings](https://www.ismp.org/system/files/resources/2024-01/ISMP_HighAlert_AcuteCare_List_010924_MS5760.pdf) (2024): the idea behind our own high-alert tags. Cited, not copied.
 - FDA adverse event reports (FAERS) through openFDA, for the model and for the scale count in `docs/faers/`.
 
 The patients are synthetic. There is no real patient data anywhere in this project.
 
 ## Limits
 
-See [`LIMITS.md`](LIMITS.md). In short: it is a demo, not connected to a real cabinet; the patients are made up; no nurse has used it; the reason lists for the hard stop were not reviewed by clinicians; and the barcode test used clean images, not a camera on a real vial.
+See [`LIMITS.md`](LIMITS.md). In short: it is a demo, not connected to a real cabinet; the patients are made up; no nurse has used it; the reason lists for the hard stop were not reviewed by clinicians; and the barcode test used clean images, not a camera on a real vial. ISMP's name lists are not shipped (ISMP allows copies only for internal use inside healthcare organizations), so the app uses FDA's look-alike list only.
 
 ## Built with
 

@@ -13,7 +13,7 @@ How each result was produced (the column "Kind"):
 - **a count**: the size of a data set, or of the test suites.
 - **external fact**: something we did not measure. Source, date and quote are given. Not machine-checked.
 
-136 claims: 129 machine-checked against this repo, 7 external facts.
+134 claims: 127 machine-checked against this repo, 7 external facts.
 
 ## The case
 
@@ -142,14 +142,11 @@ Numbers from the cabinet audit (`logs/formulary.txt`, `logs/threshold.txt`).
 | `audit-risky-share` | Share of the drug list that touches a risky pair. | 99.4% | partly true by design | log `logs/formulary.txt` |
 | `audit-both-ways` | Stricter rule, each drug in the other's top 10: pairs. | 1516 | partly true by design | log `logs/formulary.txt` |
 | `audit-both-ways-share` | The same, as a share of the either-way pairs. | 43.2% | partly true by design | log `logs/formulary.txt` |
-| `audit-on-lists` | Risky pairs on an FDA or ISMP list. | 110 (3.1%) | measured | log `logs/formulary.txt` |
-| `audit-new-finds` | Risky pairs on no FDA or ISMP list (new finds). The model finds these. Nobody has checked with pharmacists that they are real hazards. | 3399 (96.9%) | measured | log `logs/formulary.txt` |
-| `audit-both-lists` | Risky pairs on both the FDA and the ISMP lists. | 6 | a count | log `logs/formulary.txt` |
-| `audit-fda-list` | Risky pairs on the FDA list only. | 8 | a count | log `logs/formulary.txt` |
-| `audit-ismp-list` | Risky pairs on the ISMP tall man list only. | 65 | a count | log `logs/formulary.txt` |
-| `audit-on-ismp-confused` | Risky pairs on the ISMP List of Confused Drug Names only. | 31 | a count | log `logs/formulary.txt` |
-| `audit-highalert-pairs` | Risky pairs with an ISMP high-alert drug. | 1042 (29.7%) | measured | log `logs/formulary.txt` |
-| `audit-newfinds-highalert` | New finds with an ISMP high-alert drug. | 999 | a count | log `logs/formulary.txt` |
+| `audit-on-lists` | Risky pairs on FDA's look-alike list. | 14 (0.4%) | measured | log `logs/formulary.txt` |
+| `audit-new-finds` | Risky pairs not on FDA's look-alike list (new finds). The model finds these. Nobody has checked with pharmacists that they are real hazards. | 3495 (99.6%) | measured | log `logs/formulary.txt` |
+| `audit-fda-list` | Risky pairs on the FDA list only. | 14 | a count | log `logs/formulary.txt` |
+| `audit-highalert-pairs` | Risky pairs with a high-alert drug. | 1042 (29.7%) | measured | log `logs/formulary.txt` |
+| `audit-newfinds-highalert` | New finds with a high-alert drug. | 1036 | a count | log `logs/formulary.txt` |
 | `audit-different-classes` | Risky pairs in different drug classes (both classes known). | 1727 (49.2%) | measured | log `logs/formulary.txt` |
 | `audit-keep-apart` | Pairs that are high-alert and in different classes (keep apart). | 607 | a count | log `logs/formulary.txt` |
 | `audit-storage-advice` | Pairs whose storage advice is to not share a drawer or screen page. | 2162 | a count | log `logs/formulary.txt` |
@@ -187,16 +184,17 @@ Numbers from the cabinet audit (`logs/formulary.txt`, `logs/threshold.txt`).
 | `audit-letters-5-generic` | Drugs still shared with another drug after 5 typed letters, generic names only. | 264 of 971 (27.2%) | measured | log `logs/formulary.txt` |
 | `audit-letters-5-brands` | Drugs still shared with another drug after 5 typed letters, with brand names and ingredients. | 320 of 971 (33.0%) | measured | log `logs/formulary.txt` |
 | `audit-never-unique` | Drugs that are never unique by generic name. | 56 | a count | log `logs/formulary.txt` |
-| `audit-tallman-cd3-sides` | Tall man rule cd3 (the rule the audit uses): pair sides reproduced exactly. | 38 of 238 (16.0%) | measured | log `logs/formulary.txt` |
-| `audit-tallman-cd3-both` | Tall man rule cd3 (the rule the audit uses): both names of a pair reproduced. | 8 of 119 (6.7%) | measured | log `logs/formulary.txt` |
-| `audit-tallman-cd3-letters` | Tall man rule cd3 (the rule the audit uses): share of letters with the right case. | 72.1% | measured | log `logs/formulary.txt` |
-| `audit-tallman-mid-sides` | Tall man rule mid (for comparison): pair sides reproduced exactly. | 36 of 238 (15.1%) | measured | log `logs/formulary.txt` |
-| `audit-tallman-mid-both` | Tall man rule mid (for comparison): both names of a pair reproduced. | 7 of 119 (5.9%) | measured | log `logs/formulary.txt` |
-| `audit-tallman-mid-letters` | Tall man rule mid (for comparison): share of letters with the right case. | 72.5% | measured | log `logs/formulary.txt` |
-| `audit-tallman-cd3-mid3-sides` | Tall man rule cd3-mid3 (for comparison): pair sides reproduced exactly. | 25 of 238 (10.5%) | measured | log `logs/formulary.txt` |
-| `audit-tallman-cd3-mid3-both` | Tall man rule cd3-mid3 (for comparison): both names of a pair reproduced. | 6 of 119 (5.0%) | measured | log `logs/formulary.txt` |
-| `audit-tallman-cd3-mid3-letters` | Tall man rule cd3-mid3 (for comparison): share of letters with the right case. | 71.6% | measured | log `logs/formulary.txt` |
-| `audit-tallman-pairs` | Pairs in data/lookalike-pairs.json used to test the tall man rule. | 119 | a count | log `logs/formulary.txt` |
+| `audit-tallman-cd3-sides` | Tall man rule cd3 (the rule the audit uses): pair sides reproduced exactly. | 8 of 44 (18.2%) | measured | log `logs/formulary.txt` |
+| `audit-tallman-cd3-both` | Tall man rule cd3 (the rule the audit uses): both names of a pair reproduced. | 2 of 22 (9.1%) | measured | log `logs/formulary.txt` |
+| `audit-tallman-cd3-letters` | Tall man rule cd3 (the rule the audit uses): share of letters with the right case. | 75.0% | measured | log `logs/formulary.txt` |
+| `audit-tallman-mid-sides` | Tall man rule mid (for comparison): pair sides reproduced exactly. | 5 of 44 (11.4%) | measured | log `logs/formulary.txt` |
+| `audit-tallman-mid-both` | Tall man rule mid (for comparison): both names of a pair reproduced. | 1 of 22 (4.5%) | measured | log `logs/formulary.txt` |
+| `audit-tallman-mid-letters` | Tall man rule mid (for comparison): share of letters with the right case. | 73.5% | measured | log `logs/formulary.txt` |
+| `audit-tallman-cd3-mid3-sides` | Tall man rule cd3-mid3 (for comparison): pair sides reproduced exactly. | 4 of 44 (9.1%) | measured | log `logs/formulary.txt` |
+| `audit-tallman-cd3-mid3-both` | Tall man rule cd3-mid3 (for comparison): both names of a pair reproduced. | 1 of 22 (4.5%) | measured | log `logs/formulary.txt` |
+| `audit-tallman-cd3-mid3-letters` | Tall man rule cd3-mid3 (for comparison): share of letters with the right case. | 69.3% | measured | log `logs/formulary.txt` |
+| `audit-tallman-pairs` | Pairs in data/lookalike-fda.json used to test the tall man rule. | 22 | a count | log `logs/formulary.txt` |
+| `lookalike-fda-pairs` | Look-alike pairs on FDA's list, the only name list the app ships. | 22 | a count | recomputed (`jsonLength` of `data/lookalike-fda.json`) |
 
 ## Engineering
 
@@ -212,7 +210,7 @@ Sizes of the data and the test suites. The test counts come from a real run of t
 | `tests-area-dose` | Tests of the dose check. | 139 | a count | recomputed (`vitestTests` over `tests/dose`) |
 | `tests-area-scan` | Tests of the barcode scan. | 183 | a count | recomputed (`vitestTests` over `tests/scan, tests/gs1, tests/ndc, tests/barcode-roundtrip`) |
 | `tests-area-claims` | Tests of the claims checker. | 33 | a count | recomputed (`vitestTests` over `tests/claims`) |
-| `tests-area-formulary` | Tests of the cabinet audit (formulary reading, name matching, rank rule, tall man rule, report). | 270 | a count | recomputed (`vitestTests` over `tests/formulary, tests/confusable.test`) |
+| `tests-area-formulary` | Tests of the cabinet audit (formulary reading, name matching, rank rule, tall man rule, report). | 268 | a count | recomputed (`vitestTests` over `tests/formulary, tests/confusable.test`) |
 
 ## Numbers the scanner is told to ignore
 

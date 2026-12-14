@@ -14,8 +14,13 @@ Cleaning of a cell:
 Pairs whose two cleaned names are equal are dropped (for example the two
 Afrin products, which differ only by the text in brackets).
 
-Output: data/confusion/ismp_confused_pairs.json
+Output: data/confusion/ismp_confused_pairs.json (LOCAL ONLY, in .gitignore:
+ISMP allows copies only for internal use inside healthcare organizations).
 Usage:  python -m model.ismp [path/to/ISMP_ConfusedDrugNames.pdf]
+        python -m model.ismp --fetch   downloads the PDF from ISMP's own URL
+                                       into model/cache/ first
+The result is checked against data/confusion/FROZEN.sha256 by the tests, so a
+fetch that gives a different table (a newer edition of the PDF) is caught.
 """
 from __future__ import annotations
 
@@ -75,8 +80,22 @@ def read_pdf_rows(pdf_path: Path) -> list[tuple[str, str]]:
     return rows
 
 
+def fetch(dest: Path) -> Path:
+    """Downloads the PDF from ISMP's own URL. Nothing of ISMP's is stored in git."""
+    import urllib.request
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(URL, headers={"User-Agent": "pickcheck-model-build"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        dest.write_bytes(r.read())
+    return dest
+
+
 if __name__ == "__main__":
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else config.RESEARCH_DOWNLOADS / "pdfs" / "ISMP_ConfusedDrugNames.pdf"
+    if len(sys.argv) > 1 and sys.argv[1] == "--fetch":
+        src = fetch(config.ROOT / "model" / "cache" / "ISMP_ConfusedDrugNames.pdf")
+    else:
+        src = Path(sys.argv[1]) if len(sys.argv) > 1 else config.RESEARCH_DOWNLOADS / "pdfs" / "ISMP_ConfusedDrugNames.pdf"
     rows = read_pdf_rows(src)
     pairs = rows_to_pairs(rows)
     out = config.OUT / "ismp_confused_pairs.json"

@@ -9,6 +9,7 @@ from model.dataset import Universe, expert_pairs, faers_pairs
 from model.features import ATTR_FEATURES, FEATURES, NAME_FEATURES
 from model.names import key
 from model.rank import N_NAME, candidate_mask
+from model.tests.local_lists import needs_ismp
 
 
 def row(name, kind="generic", generics=None, **kw):
@@ -144,6 +145,7 @@ def test_constant_feature_gets_scale_one_not_zero():
 
 
 # --- what the real training set may contain ---
+@needs_ismp
 def test_training_positives_respect_the_cutoff_date():
     pos = train.training_positives("20221231", True)
     faers = [p for p in pos if p["source"].startswith("faers")]
@@ -153,12 +155,14 @@ def test_training_positives_respect_the_cutoff_date():
     assert all(p["first_received"] <= config.DEV_END for p in full)
 
 
+@needs_ismp
 def test_training_positives_have_no_duplicate_pairs():
     pos = train.training_positives(config.DEV_END, True)
     ids = [p["id"] for p in pos]
     assert len(ids) == len(set(ids))
 
 
+@needs_ismp
 def test_validation_pairs_are_unseen_and_from_2023_2024():
     pos = train.training_positives("20221231", True)
     ids = {p["id"] for p in pos}
@@ -171,6 +175,7 @@ def test_validation_pairs_are_unseen_and_from_2023_2024():
     assert not {p["id"] for p in v1} & {p["id"] for p in v2}
 
 
+@needs_ismp
 def test_expert_pairs_combine_tall_man_and_ismp_lists():
     ex = expert_pairs()
     ids = {p["id"] for p in ex}

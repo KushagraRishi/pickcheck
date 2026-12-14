@@ -23,6 +23,8 @@ Read this before you trust a number or a screen.
 
 ## Names and brands
 
+- **ISMP's name lists are not shipped.** ISMP allows copies of its lists only for internal use inside healthcare organizations. So the app and the cabinet audit use only FDA's look-alike list (22 pairs). ISMP's tall man list and its List of Confused Drug Names are not in the repo or the live app. The app loses some official tall man spellings and the look-alike pairs only ISMP lists (for example bupivacaine and ropivacaine), and the audit calls those pairs "new finds". The trained model and the locked test were made with ISMP's lists; their results stand, and rerunning them needs local copies (see `model/README.md`).
+
 - Generic names, classes, strengths and packages come from one copy of the FDA NDC directory. Drugs that are not prescription drugs are left out, so over the counter drugs (plain acetaminophen tablets, docusate) cannot be matched or dose checked.
 - Brand names come from the same file. It lists only what is sold now. For old brand names that people still say, such as Versed, we keep a short list (49 names) that we checked one by one against Drugs@FDA. It is not complete.
 - RxNorm codes are read at the ingredient level only. A product-level code falls back to the order's text.
@@ -32,8 +34,8 @@ Read this before you trust a number or a screen.
 
 - The lists of reasons ("patient is intubated or being intubated now", and so on) are examples. Clinicians did not write or review them.
 - The second person types initials. Nothing checks who they are. A real cabinet would use a badge or a fingerprint.
-- A hard stop fires for every drug on the ISMP high-alert list that has no active order. On a real ward that may be too many stops. We did not measure alert fatigue.
-- Some ISMP entries depend on strength or bag size (strong salt water, strong dextrose, big bags of sterile water). The FDA product file cannot tell those apart, so they are not matched.
+- A hard stop fires for every drug with a high-alert tag that has no active order. On a real ward that may be too many stops. We did not measure alert fatigue.
+- The high-alert tags are our own, built on FDA drug classes, after the idea of ISMP's List of High-Alert Medications (2024). We cite ISMP's list but do not copy it. Groups on ISMP's list that depend on strength or bag size (strong salt water, strong dextrose, big bags of sterile water) are not tagged, because the FDA product file cannot tell them apart.
 
 ## The dose check
 

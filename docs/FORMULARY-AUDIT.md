@@ -49,10 +49,10 @@ A sample of what did not match (every twelfth, in list order): abobotulinumtoxin
 | Drugs audited | 971 (all in the FDA universe) |
 | **Pairs, either drug in the other's top 10** | **3,509**, touching 965 drugs (99.4% of the list) |
 | **Stricter: each drug in the other's top 10 ("both ways")** | **1,516** (43.2% of the either-way pairs) |
-| On an FDA or ISMP list | 110 (3.1%): 6 on both, 8 FDA, 65 ISMP tall man, 31 ISMP confused names |
-| **New finds, on no list** | **3,399 (96.9%)** |
-| With an ISMP high-alert drug | 1,042 (29.7%) |
-| New finds with a high-alert drug | 999 |
+| On FDA's look-alike list | 14 (0.4%) |
+| **New finds, not on FDA's list** | **3,495 (99.6%)** |
+| With a high-alert drug | 1,042 (29.7%) |
+| New finds with a high-alert drug | 1,036 |
 | In different drug classes (both known) | 1,727 (49.2%) |
 | High-alert and different classes ("keep apart") | 607 |
 | Pairs that should not share a drawer or screen page | 2,162 |
@@ -76,7 +76,7 @@ Five letters still leave 264 drugs ambiguous in this real list. Many are combina
 
 ### Ten notable pairs
 
-All are on no FDA or ISMP list and involve an ISMP high-alert drug. "Ranks" are the place of each drug in the other's top 10 (1 is the nearest of all 5,205 names).
+None is on FDA's look-alike list, and each involves a high-alert drug. "Ranks" are the place of each drug in the other's top 10 (1 is the nearest of all 5,205 names).
 
 | Pair (suggested spelling) | Ranks | Why it matters |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ All are on no FDA or ISMP list and involve an ISMP high-alert drug. "Ranks" are 
 | mEPERIDine / mORPHine | 1 and 1 | Two opioids, same first letter, same last 3 letters |
 | METHOtrexate / PRALAtrexate | 1 and 1 | Two chemotherapy drugs, same last 7 letters |
 | KEtamine / PROtamine | 1 and 1 | Different classes, both injected into a vein, same strength |
-| phenTOLAMine / phenYLEPHRine | 1 and 1 | Different classes, both IV pressors on ISMP's list, same first 4 letters |
+| phenTOLAMine / phenYLEPHRine | 1 and 1 | Different classes, both tagged as IV pressors, same first 4 letters |
 
 Not flagged: midazolam and vecuronium as generic names. Vecuronium is number 89 among midazolam's nearest names. The rule does flag Versed and vecuronium when Versed takes the attributes of midazolam (rank 6), which is what the cabinet guard uses (`logs/confusion-vecuronium.txt`). The audit pairs generic names only, so that brand pair does not show here.
 
@@ -98,12 +98,12 @@ Not flagged: midazolam and vecuronium as generic names. Vecuronium is number 89 
 The audit suggests capital letters for each risky pair with the CD3 rule, as ISMP describes it: work from the left and capitalise everything to the right once two or more dissimilar letters are met, then return two or more shared letters at the right end to lowercase; with no shared end, capitalise the centre.
 
 - Rule: Gerrett D, Gale AG, Darker IT, Filik R, Purdy KJ. *Tall man lettering. Final report of the use of tall man lettering to minimise selection errors of medicine names in computer prescribing and dispensing systems.* Loughborough University Enterprises Ltd, 2009. ISMP's description of how it applies the rule: [FDA and ISMP Lists of Look-Alike Drug Names with Recommended Tall Man Letters (2023)](https://online.ecri.org/hubfs/ISMP/Resources/ISMP_Look-Alike_Tallman_Letters.pdf), page 1. Two other readings (the "mid" rule, and a three-letter version) are kept in the code for comparison.
-- **Agreement with the official spellings: low.** Tested on single-word names of the 119 pairs in `data/lookalike-pairs.json` (238 pair sides): the rule reproduces **38 of 238 (16.0%)** exactly, and both names of a pair in 8 of 119 (6.7%). The case of 72.1% of letters is right. The "mid" rule gives 36 of 238 (15.1%) and the three-letter version 25 of 238 (10.5%). ISMP says it uses the rule "whenever possible"; the published lists contain many choices it does not give (for example acetaZOLAMIDE, where the rule suggests acetAZOLamide).
-- So the audit shows the official spelling for pairs on the FDA or ISMP lists, and a CD3 suggestion only for the others. Treat the suggestions as a starting point for a pharmacist, not as a standard. Combinations with several different ingredients are shown without suggestion.
+- **Agreement with the official spellings: low.** Tested on the 22 pairs of FDA's list in `data/lookalike-fda.json` (44 pair sides): the rule reproduces **8 of 44 (18.2%)** exactly, and both names of a pair in 2 of 22 (9.1%). The case of 75.0% of letters is right. The "mid" rule gives 5 of 44 (11.4%) and the three-letter version 4 of 44 (9.1%). ISMP says it uses the rule "whenever possible"; the published lists contain many choices it does not give (for example acetaZOLAMIDE, where the rule suggests acetAZOLamide).
+- So the audit shows FDA's official spelling for pairs on FDA's list, and a CD3 suggestion for the others. Treat the suggestions as a starting point for a pharmacist, not as a standard. Combinations with several different ingredients are shown without suggestion.
 
 ## Storage advice
 
-A pair is "keep apart" (different drawers and screen pages) when a drug is ISMP high-alert and the two are in different FDA classes: 607 pairs, led by hydrocorTISone / hydromorPHone. It is "keep apart if you can" with only one of those facts. With the rank rule the full list is long (2,162 pairs), so the audit page shows the worst eight and the CSV has all.
+A pair is "keep apart" (different drawers and screen pages) when a drug has a high-alert tag and the two are in different FDA classes: 607 pairs, led by hydrocorTISone / hydromorPHone. It is "keep apart if you can" with only one of those facts. With the rank rule the full list is long (2,162 pairs), so the audit page shows the worst eight and the CSV has all.
 
 ## Speed
 
@@ -116,8 +116,8 @@ The rank rule is a table lookup. Node: 0.28 s for the 971 drugs. Browser (headle
 - **A rank rule flags 10 neighbours per name by construction.** The pair list is long. It is ranked, but nobody should read all 3,509 pairs. The rule does not flag midazolam and vecuronium as generics.
 - **Matching is partial.** 382 names did not match, mostly over-the-counter products, vaccines and biologics. They are not audited.
 - **Generic names only.** Brand-versus-generic pairs (like Versed and vecuronium) are not scored in the audit. Brands count only in the letters-needed table.
-- **"New find" means on no FDA or ISMP list we hold.** It is not proof of a real mix-up. Nobody has checked these pairs with nurses.
-- **Tall man agreement is 16%.** See above.
+- **"New find" means not on FDA's look-alike list.** ISMP's longer lists are not checked, because ISMP allows copies of them only for internal use inside healthcare organizations, so some "new finds" are already on an ISMP list. A new find is not proof of a real mix-up. Nobody has checked these pairs with nurses.
+- **Tall man agreement is 18.2%.** See above.
 - Not a clinical tool. Nothing here has been tested with pharmacists or nurses.
 
 ## Files

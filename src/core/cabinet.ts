@@ -108,7 +108,7 @@ export interface Risk {
   confusionWithTyped: number;
   /** The FDA class differs from the intended drug's class. */
   classDiffers: boolean;
-  /** On the FDA or ISMP look-alike list with the intended drug. */
+  /** On FDA's look-alike list with the intended drug. */
   lookalike: boolean;
   /** A pick would be a hard stop: high alert, and no active order. */
   hardStop: boolean;

@@ -15,23 +15,20 @@ Every file here is built from free, public sources. Nothing needs an API key.
 
 FDA also publishes the same directory as JSON through openFDA (https://download.open.fda.gov/drug/ndc/drug-ndc-0001-of-0001.json.zip). We use the text file because it is smaller and has the class column on every row.
 
-## lookalike-pairs.json
+## lookalike-fda.json
 
-- Source: FDA and ISMP Lists of Look-Alike Drug Names with Recommended Tall Man Letters.
-- FDA list: FDA Name Differentiation Project page, content current as of 2026-06-12. https://www.fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/fda-name-differentiation-project
-- ISMP list: Table 2 of "FDA and ISMP Lists of Look-Alike Drug Names with Recommended Tall Man (Mixed Case) Letters", 2023 edition (PDF code MS5087). https://online.ecri.org/hubfs/ISMP/Resources/ISMP_Look-Alike_Tallman_Letters.pdf
-- Accessed 2026-11-26. Transcribed by hand into `../research/lookalike-pairs.json` (23 FDA groups, 106 ISMP pairs), then converted by `scripts/import-lookalikes.mjs`. Every group becomes one pair per two names in it, so the file has 175 names and 121 pairs. Brand names are marked `"brand": true`.
+- Source: FDA Name Differentiation Project page, content current as of 2026-06-12. https://www.fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/fda-name-differentiation-project (a US government work).
+- Accessed 2026-11-26. Transcribed by hand into `../research/lookalike-pairs.json`, then converted by `scripts/import-lookalikes.mjs`. Every group becomes one pair per two names in it: 43 names and 22 pairs.
 - FDA lists hydromorphone and mitoxantrone with no partner name. They are in `names` but in no pair.
-- Neither vecuronium nor midazolam is on either list. A name list alone would not catch the Vanderbilt mix-up. That is why the check also compares drug class and the high-alert list.
+- Neither vecuronium nor midazolam is on the list. A name list alone would not catch the Vanderbilt mix-up. That is why the check also compares drug class and the high-alert tags.
+- Not included: Table 2 of ISMP's "FDA and ISMP Lists of Look-Alike Drug Names with Recommended Tall Man (Mixed Case) Letters" (2023, MS5087) and the ISMP List of Confused Drug Names (June 2024). ISMP allows copies only for internal use inside healthcare organizations. The same script writes the full FDA plus ISMP list to `data/lookalike-pairs.json`, which is in `.gitignore`; the model build reads it (see `model/README.md`).
 
 ## high-alert.json
 
-- Source: ISMP List of High-Alert Medications in Acute Care Settings, 2024 edition (PDF code MS5760, dated 01/09/24).
-- PDF: https://www.ismp.org/system/files/resources/2024-01/ISMP_HighAlert_AcuteCare_List_010924_MS5760.pdf
-- Landing page: https://home.ecri.org/blogs/guidance-insights-tools/high-alert-medications-in-acute-care-settings
-- Every class and specific drug on the list is in the file, in ISMP's words (`ismp`). We added a short label and a one-line danger in plain English. Both drugs in the Vanderbilt case are on it: vecuronium (neuromuscular blocking agents) and midazolam (moderate sedation agents, IV).
-- Matching to drugs.json uses the FDA class names (`epc`), exact generic names (`names`), and routes (`routes`) for the entries ISMP limits to a route, like IV. Entries marked `"mapped": false` depend on strength, volume or setting (hypertonic saline, dextrose 20% or more, sterile water 100 mL or more), which the NDC product file cannot tell apart, so they never match.
-- Loperamide is left out of the opioid class: it has the FDA opioid agonist class, but it is an antidiarrheal that acts in the gut.
+- Our own high-alert tags, written in our own words. The idea of a short list of medicines that cause the most harm when used in error comes from ISMP's List of High-Alert Medications in Acute Care Settings (2024, https://home.ecri.org/blogs/guidance-insights-tools/high-alert-medications-in-acute-care-settings). We cite it but do not copy its text.
+- Each tag has a short label and a one-line danger in plain English. Both drugs in the Vanderbilt case are tagged: vecuronium (paralytic) and midazolam (IV sedative).
+- Matching to drugs.json uses the FDA class names (`epc`), exact generic names (`names`), and routes (`routes`) where a tag is for one route, like IV. Groups that depend on strength, volume or setting (strong salt water, strong dextrose, big bags of sterile water) are not tagged, because the NDC product file cannot tell them apart.
+- Loperamide is left out of the opioid tag: it has the FDA opioid agonist class, but it is an antidiarrheal that acts in the gut.
 - The FDA Kinase Inhibitor class also tags a few kinase inhibitors used outside cancer care (for example nintedanib). We kept them under chemotherapy.
 
 ## brands.json

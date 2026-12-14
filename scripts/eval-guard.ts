@@ -113,7 +113,7 @@ function brand() {
   say("Two letters, today's search, in detail");
   say(`  Brand names where the right generic is not shown at all: ${frac(fail, all.length)}`);
   say(`  Of those, the list is empty: ${frac(failEmpty, fail)}`);
-  say(`  Of those, the list shows at least one ISMP high-alert drug: ${frac(failWithHighAlert, fail)}`);
+  say(`  Of those, the list shows at least one high-alert drug: ${frac(failWithHighAlert, fail)}`);
   say(`  Of those, the list shows a high-alert drug from another drug class than the one wanted: ${frac(failWithHighAlertOtherClass, fail)}`);
   say(`  Median number of other generics shown instead: ${listLengths[Math.floor(listLengths.length / 2)] ?? 0}`);
   say("");

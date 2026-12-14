@@ -1218,7 +1218,7 @@
       "id": "tests-area-formulary",
       "topic": "engineering",
       "text": "Tests of the cabinet audit (formulary reading, name matching, rank rule, tall man rule, report).",
-      "value": 270,
+      "value": 268,
       "nature": "count",
       "docs": [
         "JUDGES.md"
@@ -1450,8 +1450,8 @@
     {
       "id": "audit-on-lists",
       "topic": "audit",
-      "text": "Risky pairs on an FDA or ISMP list.",
-      "value": "110 (3.1%)",
+      "text": "Risky pairs on FDA's look-alike list.",
+      "value": "14 (0.4%)",
       "nature": "measurement",
       "docs": [
         "JUDGES.md",
@@ -1460,15 +1460,15 @@
       "check": {
         "kind": "log",
         "file": "logs/formulary.txt",
-        "pattern": "on an FDA or ISMP list: (\\d+ \\([\\d.]+%\\)); new finds",
+        "pattern": "on FDA's look-alike list: (\\d+ \\([\\d.]+%\\)); new finds",
         "group": 1
       }
     },
     {
       "id": "audit-new-finds",
       "topic": "audit",
-      "text": "Risky pairs on no FDA or ISMP list (new finds).",
-      "value": "3399 (96.9%)",
+      "text": "Risky pairs not on FDA's look-alike list (new finds).",
+      "value": "3495 (99.6%)",
       "nature": "measurement",
       "docs": [
         "docs/FORMULARY-AUDIT.md"
@@ -1482,26 +1482,10 @@
       }
     },
     {
-      "id": "audit-both-lists",
-      "topic": "audit",
-      "text": "Risky pairs on both the FDA and the ISMP lists.",
-      "value": "6",
-      "nature": "count",
-      "docs": [
-        "docs/FORMULARY-AUDIT.md"
-      ],
-      "check": {
-        "kind": "log",
-        "file": "logs/formulary.txt",
-        "pattern": "FDA and ISMP lists: (\\d+)",
-        "group": 1
-      }
-    },
-    {
       "id": "audit-fda-list",
       "topic": "audit",
       "text": "Risky pairs on the FDA list only.",
-      "value": "8",
+      "value": 14,
       "nature": "count",
       "docs": [
         "docs/FORMULARY-AUDIT.md"
@@ -1514,41 +1498,9 @@
       }
     },
     {
-      "id": "audit-ismp-list",
-      "topic": "audit",
-      "text": "Risky pairs on the ISMP tall man list only.",
-      "value": "65",
-      "nature": "count",
-      "docs": [
-        "docs/FORMULARY-AUDIT.md"
-      ],
-      "check": {
-        "kind": "log",
-        "file": "logs/formulary.txt",
-        "pattern": "^\\s+ISMP list: (\\d+)",
-        "group": 1
-      }
-    },
-    {
-      "id": "audit-on-ismp-confused",
-      "topic": "audit",
-      "text": "Risky pairs on the ISMP List of Confused Drug Names only.",
-      "value": "31",
-      "nature": "count",
-      "docs": [
-        "docs/FORMULARY-AUDIT.md"
-      ],
-      "check": {
-        "kind": "log",
-        "file": "logs/formulary.txt",
-        "pattern": "^\\s+ISMP confused names: (\\d+)",
-        "group": 1
-      }
-    },
-    {
       "id": "audit-highalert-pairs",
       "topic": "audit",
-      "text": "Risky pairs with an ISMP high-alert drug.",
+      "text": "Risky pairs with a high-alert drug.",
       "value": "1042 (29.7%)",
       "nature": "measurement",
       "docs": [
@@ -1557,15 +1509,15 @@
       "check": {
         "kind": "log",
         "file": "logs/formulary.txt",
-        "pattern": "with an ISMP high-alert drug: (\\d+ \\([\\d.]+%\\))",
+        "pattern": "with a high-alert drug: (\\d+ \\([\\d.]+%\\))",
         "group": 1
       }
     },
     {
       "id": "audit-newfinds-highalert",
       "topic": "audit",
-      "text": "New finds with an ISMP high-alert drug.",
-      "value": "999",
+      "text": "New finds with a high-alert drug.",
+      "value": 1036,
       "nature": "count",
       "docs": [
         "docs/FORMULARY-AUDIT.md"
@@ -1573,7 +1525,7 @@
       "check": {
         "kind": "log",
         "file": "logs/formulary.txt",
-        "pattern": "new finds with an ISMP high-alert drug: (\\d+)",
+        "pattern": "new finds with a high-alert drug: (\\d+)",
         "group": 1
       }
     },
@@ -2184,7 +2136,7 @@
       "id": "audit-tallman-cd3-sides",
       "topic": "audit",
       "text": "Tall man rule cd3 (the rule the audit uses): pair sides reproduced exactly.",
-      "value": "38 of 238 (16.0%)",
+      "value": "8 of 44 (18.2%)",
       "nature": "measurement",
       "docs": [
         "docs/FORMULARY-AUDIT.md"
@@ -2200,7 +2152,7 @@
       "id": "audit-tallman-cd3-both",
       "topic": "audit",
       "text": "Tall man rule cd3 (the rule the audit uses): both names of a pair reproduced.",
-      "value": "8 of 119 (6.7%)",
+      "value": "2 of 22 (9.1%)",
       "nature": "measurement",
       "docs": [
         "docs/FORMULARY-AUDIT.md"
@@ -2216,7 +2168,7 @@
       "id": "audit-tallman-cd3-letters",
       "topic": "audit",
       "text": "Tall man rule cd3 (the rule the audit uses): share of letters with the right case.",
-      "value": "72.1%",
+      "value": "75.0%",
       "nature": "measurement",
       "docs": [
         "docs/FORMULARY-AUDIT.md"
@@ -2232,7 +2184,7 @@
       "id": "audit-tallman-mid-sides",
       "topic": "audit",
       "text": "Tall man rule mid (for comparison): pair sides reproduced exactly.",
-      "value": "36 of 238 (15.1%)",
+      "value": "5 of 44 (11.4%)",
       "nature": "measurement",
       "docs": [
         "docs/FORMULARY-AUDIT.md"
@@ -2248,7 +2200,7 @@
       "id": "audit-tallman-mid-both",
       "topic": "audit",
       "text": "Tall man rule mid (for comparison): both names of a pair reproduced.",
-      "value": "7 of 119 (5.9%)",
+      "value": "1 of 22 (4.5%)",
       "nature": "measurement",
       "check": {
         "kind": "log",
@@ -2261,7 +2213,7 @@
       "id": "audit-tallman-mid-letters",
       "topic": "audit",
       "text": "Tall man rule mid (for comparison): share of letters with the right case.",
-      "value": "72.5%",
+      "value": "73.5%",
       "nature": "measurement",
       "check": {
         "kind": "log",
@@ -2274,7 +2226,7 @@
       "id": "audit-tallman-cd3-mid3-sides",
       "topic": "audit",
       "text": "Tall man rule cd3-mid3 (for comparison): pair sides reproduced exactly.",
-      "value": "25 of 238 (10.5%)",
+      "value": "4 of 44 (9.1%)",
       "nature": "measurement",
       "docs": [
         "docs/FORMULARY-AUDIT.md"
@@ -2290,7 +2242,7 @@
       "id": "audit-tallman-cd3-mid3-both",
       "topic": "audit",
       "text": "Tall man rule cd3-mid3 (for comparison): both names of a pair reproduced.",
-      "value": "6 of 119 (5.0%)",
+      "value": "1 of 22 (4.5%)",
       "nature": "measurement",
       "check": {
         "kind": "log",
@@ -2303,7 +2255,7 @@
       "id": "audit-tallman-cd3-mid3-letters",
       "topic": "audit",
       "text": "Tall man rule cd3-mid3 (for comparison): share of letters with the right case.",
-      "value": "71.6%",
+      "value": "69.3%",
       "nature": "measurement",
       "check": {
         "kind": "log",
@@ -2315,8 +2267,8 @@
     {
       "id": "audit-tallman-pairs",
       "topic": "audit",
-      "text": "Pairs in data/lookalike-pairs.json used to test the tall man rule.",
-      "value": "119",
+      "text": "Pairs in data/lookalike-fda.json used to test the tall man rule.",
+      "value": 22,
       "nature": "count",
       "docs": [
         "docs/FORMULARY-AUDIT.md"
@@ -2326,6 +2278,24 @@
         "file": "logs/formulary.txt",
         "pattern": "both names of a pair: \\d+ of (\\d+)",
         "group": 1
+      }
+    },
+    {
+      "id": "lookalike-fda-pairs",
+      "topic": "audit",
+      "text": "Look-alike pairs on FDA's list, the only name list the app ships.",
+      "value": 22,
+      "nature": "count",
+      "docs": [
+        "LIMITS.md"
+      ],
+      "check": {
+        "kind": "compute",
+        "fn": "jsonLength",
+        "args": {
+          "file": "data/lookalike-fda.json",
+          "path": "pairs"
+        }
       }
     }
   ],

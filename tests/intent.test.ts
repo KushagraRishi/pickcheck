@@ -135,7 +135,7 @@ describe("intent with several orders in play", () => {
     const hip = patient("pt-02-hip.json");
     expect(inferIntent("perc", hip, catalog).best).toMatchObject({ drug: "acetaminophen and oxycodone", match: "brand" });
     expect(inferIntent("oxyc", hip, catalog).best).toMatchObject({ drug: "acetaminophen and oxycodone", match: "ingredient" });
-    expect(explainIntent(inferIntent("oxyc", hip, catalog), catalog)).toBe('You typed "oxyc". Acetaminophen and oxyCODONE has oxycodone in it.');
+    expect(explainIntent(inferIntent("oxyc", hip, catalog), catalog)).toBe('You typed "oxyc". Acetaminophen and oxycodone has oxycodone in it.');
   });
 
   it("the same drug ordered twice gives one suggestion, from its best order", () => {

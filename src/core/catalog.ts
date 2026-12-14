@@ -1,5 +1,5 @@
-// The drug catalog: generic names, brand names, FDA classes and the ISMP
-// high-alert list, with the two kinds of search a cabinet can do.
+// The drug catalog: generic names, brand names, FDA classes and the
+// high-alert tags, with the two kinds of search a cabinet can do.
 //
 //   searchToday(): what a cabinet does now. First letters of the generic name, A to Z.
 //   searchNames(): brand-aware. First letters of a generic, of any ingredient

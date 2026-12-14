@@ -1,50 +1,38 @@
 PickCheck gap report
 Drugs: 2241 generic names from the FDA NDC directory (built 2026-11-26).
-Look-alike list: 121 pairs from FDA and ISMP Lists of Look-Alike Drug Names with Recommended Tall Man Letters.
+Look-alike list: 22 pairs from FDA Name Differentiation Project: look-alike drug names with recommended tall man letters.
 
 (a) Look-alike pairs that a first-letters search lists together
   Context: Omnicell allowed 1 letter by default (2022), BD raised Pyxis to a 3-letter default in 2019,
   and ISMP has recommended at least the first 5 letters since 2019.
-  2 letters: 84 of 121 pairs (69.4%)
-  3 letters: 65 of 121 pairs (53.7%)
-  4 letters: 31 of 121 pairs (25.6%)
-  5 letters: 17 of 121 pairs (14.0%)
-  Pairs where both names are generics in drugs.json: 97 of 121. Checked with the real search:
-  2 letters: 67 of 97 pairs (69.1%)
-  3 letters: 50 of 97 pairs (51.5%)
-  4 letters: 21 of 97 pairs (21.6%)
-  5 letters: 12 of 97 pairs (12.4%)
+  2 letters: 19 of 22 pairs (86.4%)
+  3 letters: 12 of 22 pairs (54.5%)
+  4 letters: 8 of 22 pairs (36.4%)
+  5 letters: 5 of 22 pairs (22.7%)
+  Pairs where both names are generics in drugs.json: 18 of 22. Checked with the real search:
+  2 letters: 15 of 18 pairs (83.3%)
+  3 letters: 8 of 18 pairs (44.4%)
+  4 letters: 5 of 18 pairs (27.8%)
+  5 letters: 4 of 18 pairs (22.2%)
   Pairs still listed together at 5 letters:
-    chlor: chlordiazePOXIDE / chlorproMAZINE
     chlor: chlorproMAZINE / chlorproPAMIDE
     clomi: clomiPHENE / clomiPRAMINE
-    cyclo: cycloPHOSphamide / cycloSERINE
-    cyclo: cycloPHOSphamide / cycloSPORINE
     cyclo: cycloSERINE / cycloSPORINE
-    hydro: hydroCHLOROthiazide / hydrOXYzine
-    idaru: IDArubicin / idaruCIZUmab
     methy: methylPREDNISolone / methylTESTOSTERone
-    metyr: metyraPONE / metyroSINE
-    novol: NovoLIN / NovoLOG
-    oxyco: oxyCODONE / OxyCONTIN
-    penic: penicillAMINE / penicillin
     predn: prednisoLONE / predniSONE
-    quini: quiNIDine / quiNINE
-    solu-: Solu-CORTEF / SOLU-Medrol
-    sulfa: sulfADIAZINE / sulfaSALAzine
   Vanderbilt pair on the look-alike lists? vecuronium: no, midazolam: no.
   Both are on the ISMP 2024 high-alert list (neuromuscular blocking agents; moderate sedation agents, IV),
   but neither is on the FDA or ISMP look-alike lists. A name list alone misses this case,
   which is why checkPick also compares the drug class.
 
 (b) Typing "ve" (today's cabinet search, A to Z)
-   1. vecuronium   [ISMP high alert: Paralytic]
+   1. vecuronium   [high alert: Paralytic]
    2. vedolizumab
    3. velaglucerase alfa
    4. veligrotug
    5. velmanase alfa-tycv
-   6. vemurafenib   [ISMP high alert: Chemotherapy]
-   7. venetoclax   [ISMP high alert: Chemotherapy]
+   6. vemurafenib   [high alert: Chemotherapy]
+   7. venetoclax   [high alert: Chemotherapy]
    8. venglustat
    9. venlafaxine
   10. vepdegestrant
@@ -60,7 +48,7 @@ Look-alike list: 121 pairs from FDA and ISMP Lists of Look-Alike Drug Names with
   2-letter prefixes that match at least one generic: 169 (of 676 possible)
   Average generics returned: 13.24
   Maximum generics returned: 61 (for "me")
-  Prefixes that return at least one ISMP high-alert drug: 101 of 169 (59.8%)
+  Prefixes that return at least one high-alert drug: 101 of 169 (59.8%)
   High-alert generics in drugs.json: 248
   Busiest 10 prefixes:
     me: 61 generics, 6 high alert

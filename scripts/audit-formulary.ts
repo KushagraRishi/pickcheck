@@ -89,12 +89,12 @@ if (writeLog) {
   L.push(`  Stricter, each drug in the other's top ${result.topK} ("both ways"): ${c.mutual} (${pct(c.mutual, c.risky)} of the either-way pairs)`);
   const notInUniverse = mapped.drugs.filter((d) => universeIndex(d.name) < 0).map((d) => d.name);
   L.push(`  Drugs not in the FDA universe, checked in one direction only: ${notInUniverse.length}${notInUniverse.length ? ` (${notInUniverse.join("; ")})` : ""}`);
-  L.push(`    on an FDA or ISMP list: ${c.onList} (${pct(c.onList, c.risky)}); new finds: ${c.newFind} (${pct(c.newFind, c.risky)})`);
+  L.push(`    on FDA's look-alike list: ${c.onList} (${pct(c.onList, c.risky)}); new finds: ${c.newFind} (${pct(c.newFind, c.risky)})`);
   const lists = new Map<string, number>();
   for (const p of result.pairs) lists.set(p.status, (lists.get(p.status) ?? 0) + 1);
   for (const [s, n] of [...lists].sort()) L.push(`      ${s}: ${n}`);
-  L.push(`    with an ISMP high-alert drug: ${c.highAlert} (${pct(c.highAlert, c.risky)})`);
-  L.push(`    new finds with an ISMP high-alert drug: ${result.pairs.filter((p) => !p.onList && p.highAlert).length}`);
+  L.push(`    with a high-alert drug: ${c.highAlert} (${pct(c.highAlert, c.risky)})`);
+  L.push(`    new finds with a high-alert drug: ${result.pairs.filter((p) => !p.onList && p.highAlert).length}`);
   L.push(`    in different drug classes (both classes known): ${c.crossClass} (${pct(c.crossClass, c.risky)})`);
   L.push(`    high-alert and different classes ("keep apart"): ${c.separate}`);
   const keep = storagePairs(result);
@@ -114,12 +114,12 @@ if (writeLog) {
   const worst = [...result.letters].filter((l) => l.generic === null || l.generic > 5).slice(0, 12);
   L.push(`  Examples still ambiguous after 5 letters (generic): ${worst.map((l) => l.name).join("; ")}`);
   L.push("");
-  L.push("TALL MAN SUGGESTION AGAINST THE PUBLISHED FDA AND ISMP SPELLINGS (data/lookalike-pairs.json)");
+  L.push("TALL MAN SUGGESTION AGAINST FDA'S PUBLISHED SPELLINGS (data/lookalike-fda.json)");
   const lookalikes = k.lookalikes as unknown as { names: { name: string; tallMan: string }[]; pairs: { a: string; b: string }[] };
   const rules: TallManRule[] = ["cd3", "mid", "cd3-mid3"];
   for (const rule of rules) {
     const a = agreementWithLists(lookalikes, rule);
-    L.push(`  rule ${rule}${rule === "cd3" ? " (the rule the audit uses: ISMP's description of CD3)" : " (for comparison only)"}:`);
+    L.push(`  rule ${rule}${rule === "cd3" ? " (the rule the audit uses: CD3 as ISMP describes it)" : " (for comparison only)"}:`);
     L.push(`    pair sides reproduced exactly: ${a.exact} of ${a.sides} (${pct(a.exact, a.sides)}); both names of a pair: ${a.bothExact} of ${a.pairs} (${pct(a.bothExact, a.pairs)}); letters with the right case: ${pct(a.lettersMatching, a.letters)}`);
     if (rule === "cd3") for (const e of a.examples) L.push(`      miss: ${e.name} next to ${e.partner}: suggested ${e.suggested}, published ${e.published}`);
   }
@@ -131,7 +131,7 @@ if (writeLog) {
     L.push(`      ${p.reasons.map((r) => r.text).join("; ")}`);
   });
   L.push("");
-  L.push("TOP 25 NEW FINDS THAT INVOLVE A HIGH-ALERT DRUG (on no FDA or ISMP list)");
+  L.push("TOP 25 NEW FINDS THAT INVOLVE A HIGH-ALERT DRUG (not on FDA's look-alike list)");
   result.pairs
     .filter((p) => !p.onList && p.highAlert)
     .slice(0, 25)

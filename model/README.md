@@ -9,7 +9,7 @@ A model that scores how likely two drug names are to be mixed up. It is trained 
 | `config.py` | The fixed settings: FAERS terms, the cut-off dates, the lock tag, the random seed. |
 | `names.py` | Name cleaning. Salt removal is a port of `src/core/normalize.ts`. |
 | `universe.py` | Builds `data/confusion/universe.json` from the FDA NDC directory. |
-| `ismp.py` | Parses the ISMP List of Confused Drug Names (PDF) into pairs. |
+| `ismp.py` | Downloads and parses the ISMP List of Confused Drug Names (PDF) into pairs. Local only. |
 | `faers_pull.py` | Downloads FAERS reports from openFDA. Refuses the test period until the lock tag exists. |
 | `pairs.py` | The rule that turns one report into one name pair. |
 | `phonetics.py` | Letter-to-sound rules, Soundex and Editex groups, ALINE phoneme features. |
@@ -36,8 +36,9 @@ model/.venv/bin/pip install -r model/requirements.txt
 # 2. Name universe. Give it the FDA product file (unzip https://www.accessdata.fda.gov/cder/ndctext.zip).
 model/.venv/bin/python -m model.universe path/to/product.txt
 
-# 3. Expert list. Give it the ISMP PDF
-#    (https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ConfusedDrugNames.pdf).
+# 3. Expert lists (local only, see "ISMP's lists" below). Download ISMP's PDF from
+#    ISMP's own URL and parse it, or give it a copy you already have.
+model/.venv/bin/python -m model.ismp --fetch
 model/.venv/bin/python -m model.ismp path/to/ISMP_ConfusedDrugNames.pdf
 
 # 4. FAERS reports received up to 2024-12-31 (about 180 API calls, no key needed), then the pair tables.
@@ -67,6 +68,15 @@ npx vitest run tests/confusability*
 
 Steps 2 and 3 default to the copies in `../research/downloads/` when no path is given.
 
-Raw downloads go to `model/cache/` (not in git). The derived tables in `data/confusion/` are in git, so steps 5 to 8 work without any download.
+Raw downloads go to `model/cache/` (not in git). The derived tables in `data/confusion/` are in git, so steps 5 to 8 work without any download, except where they need ISMP's lists.
+
+## ISMP's lists are local only
+
+ISMP allows copies of its lists only for internal use inside healthcare organizations, so this repo does not hold them. Two files are in `.gitignore`:
+
+- `data/confusion/ismp_confused_pairs.json`: the ISMP List of Confused Drug Names, June 2024. Rebuild it with `python -m model.ismp --fetch`. Its SHA-256 is in `data/confusion/FROZEN.sha256`, and the tests check it whenever the file is present, so a newer edition of the PDF is caught.
+- `data/lookalike-pairs.json`: FDA's look-alike list plus Table 2 of ISMP's tall man PDF (2023, MS5087, https://online.ecri.org/hubfs/ISMP/Resources/ISMP_Look-Alike_Tallman_Letters.pdf). `scripts/import-lookalikes.mjs` builds it from a hand transcription of both sources, which is kept outside this repo. The FDA half is published as `data/lookalike-fda.json`, and that is the only list the app uses.
+
+The trained model (`data/confusion/model.json`), the locked test's saved rows and its logs were made with both lists and are in git unchanged. Training again, or rebuilding the locked test's sets, needs the two local files. The pytest tests that need them skip when they are missing (CI skips 15 of 277).
 
 Note on reproducibility: FAERS is updated every quarter and old reports can be revised. A fresh download later may give slightly different counts. The pair tables in `data/confusion/` are the ones every number in the docs comes from.

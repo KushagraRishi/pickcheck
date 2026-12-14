@@ -9,3 +9,8 @@ model/cache/
 __pycache__/
 .pytest_cache/
 .vitest/
+
+# ISMP lists: local only. ISMP allows copies only for internal use inside
+# healthcare organizations. See model/README.md, "ISMP's lists are local only".
+data/lookalike-pairs.json
+data/confusion/ismp_confused_pairs.json

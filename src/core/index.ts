@@ -1,7 +1,7 @@
 // Ready-to-use check built from the data files in data/.
 
 import drugs from "../../data/drugs.json";
-import lookalikes from "../../data/lookalike-pairs.json";
+import lookalikes from "../../data/lookalike-fda.json";
 import highAlert from "../../data/high-alert.json";
 import { createPickCheck } from "./pickcheck";
 import type { DrugsFile, HighAlertFile, LookalikeFile, PickCheckData } from "./types";
