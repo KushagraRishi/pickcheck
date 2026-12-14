@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/KushagraRishi/pickcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/KushagraRishi/pickcheck/actions/workflows/ci.yml)
 
+**A nurse types two letters into the hospital drug cabinet's emergency search and gets a deadly drug. PickCheck adds a safety check at that moment.**
+
 December 26, 2017. A nurse at Vanderbilt needs Versed for a patient waiting at a scanner. She types "VE" into the medicine cabinet, and the first drug is vecuronium, a paralytic. PickCheck is built for that moment.
 
 It is a guard for the override at the hospital medicine cabinet. When a nurse searches the whole cabinet, PickCheck works out which drug she is after, ranks the results, and stops a pick that has no order behind it, before the drawer opens.
